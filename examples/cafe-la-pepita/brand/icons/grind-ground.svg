@@ -1,9 +1,0 @@
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E2A3B" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ground coffee">
-  <!-- grind/ground: a contained mound of grounds (particles), paired sibling to grind-bean. -->
-  <path d="M4 18 Q12 9 20 18 Z" />
-  <line x1="3" y1="18" x2="21" y2="18" />
-  <circle cx="9" cy="15.5" r="0.5" fill="#0E2A3B" />
-  <circle cx="12" cy="13.5" r="0.5" fill="#0E2A3B" />
-  <circle cx="15" cy="15.5" r="0.5" fill="#0E2A3B" />
-  <circle cx="12" cy="16.5" r="0.5" fill="#0E2A3B" />
-</svg>

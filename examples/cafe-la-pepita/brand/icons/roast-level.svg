@@ -1,9 +1,0 @@
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E2A3B" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Roast level">
-  <!-- roast level: a graduated scale of three seeds, light→dark fill. Calibrated, documentary. -->
-  <ellipse cx="5" cy="12" rx="2.4" ry="3.4" />
-  <line x1="5" y1="9" x2="5" y2="15" />
-  <ellipse cx="12" cy="12" rx="2.4" ry="3.4" fill="#0E2A3B" fill-opacity="0.45" />
-  <line x1="12" y1="9" x2="12" y2="15" />
-  <ellipse cx="19" cy="12" rx="2.4" ry="3.4" fill="#0E2A3B" />
-  <line x1="19" y1="9" x2="19" y2="15" stroke="#F2EAD8" />
-</svg>

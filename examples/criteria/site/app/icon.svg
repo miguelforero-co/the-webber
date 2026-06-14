@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 232">
-  <!-- [•] isotype — extracted from the traced canonical lockup (brand/assets) -->
-  <rect width="232" height="232" rx="52" fill="#F2F1EC"/>
-  <g transform="translate(10,226.5) scale(0.1,-0.1)" fill="#161310" stroke="none">
-    <path d="M120 1010 l0 -890 265 0 265 0 0 120 0 119 -137 3 -138 3 -3 648 -2 647 140 0 140 0 0 120 0 120 -265 0 -265 0 0 -890z"/>
-    <path d="M1460 1780 l0 -120 140 0 140 0 0 -650 0 -650 -140 0 -140 0 0 -120 0 -120 265 0 265 0 0 890 0 890 -265 0 -265 0 0 -120z"/>
-    <path d="M1033 1203 l-173 -3 0 -190 0 -190 195 0 195 0 0 195 0 195 -22 -2 c-13 -1 -101 -4 -195 -5z"/>
-  </g>
-</svg>
