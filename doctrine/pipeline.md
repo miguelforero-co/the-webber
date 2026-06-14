@@ -4,6 +4,8 @@ This is the ONE place the pipeline is defined. `CLAUDE.md`, every skill, and `RE
 
 The pipeline is **enforced, not advisory**. A phase may not start until the prior gate's artifact exists on disk (`doctrine/gates.md`; enforced by hooks). Every phase ends with an automated **verifier** (does the output meet its contract?); human checkpoints are preserved where marked. Two approval roles: the agent-verifier (automated, per phase) and the human OK (owner/client at checkpoints).
 
+**Two run modes, same phases & gates:** (1) **attended** — the main session runs it and the owner approves at each human checkpoint; (2) **unattended** — `/webber`, the conductor (`.claude/skills/webber/SKILL.md`), drives assessment→retro after an approved brief, the skeptical evaluator standing in for the owner at checkpoints, notifying on done. The brief's human OK is required in both — it is where the owner's intent enters.
+
 | # | Phase (skill) | What happens | Output (in `$WORKSPACE/<slug>/` unless noted) | Verifier gate | Human checkpoint |
 |---|---|---|---|---|---|
 | 0 | intake | someone says "I want a website about X" → routes to brief | — | — | — |

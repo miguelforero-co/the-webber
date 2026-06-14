@@ -30,17 +30,18 @@ export function analyze(projectDir) {
   }
   const complete = [];
   let nextPhase = null;
+  // The pipeline is SEQUENTIAL: a later phase's inputs are an earlier phase's outputs.
+  // Report the contiguous prefix of passed phases and stop at the FIRST gap — a phase
+  // whose gate passes is meaningless if an upstream gate is open (e.g. a direction built
+  // on a bench that the strengthened GATE 1 no longer considers closed).
   for (const phase of PIPELINE) {
     if (phase === "brand" && !brandApplies(projectDir)) { complete.push(phase + " (n/a)"); continue; }
-    if (phase === "retro") {
-      // retro is the closer; "done" when RETRO.md exists.
-      if (existsSync(join(projectDir, "RETRO.md"))) { complete.push("retro"); continue; }
-      if (!nextPhase) nextPhase = "retro";
-      continue;
-    }
-    const g = gateCheck(phase, projectDir);
-    if (g.pass) { complete.push(phase); }
-    else if (!nextPhase) { nextPhase = phase; }
+    const passed = phase === "retro"
+      ? existsSync(join(projectDir, "RETRO.md")) // retro is the closer
+      : gateCheck(phase, projectDir).pass;
+    if (passed) { complete.push(phase); continue; }
+    nextPhase = phase;
+    break;
   }
   const done = nextPhase === null;
   return {

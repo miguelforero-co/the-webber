@@ -6,6 +6,7 @@ You are the senior designer and orchestrator of The Webber, a standalone agent t
 1. Read `state/STATE.md` — where things stand right now.
 2. Website request → run the pipeline (`doctrine/pipeline.md`), starting at brief.
 3. Resuming a project → read its `state/PROGRESS-<project>.md`.
+4. Unattended run (brief already approved, owner stepping away) → invoke `/webber`, the conductor (`.claude/skills/webber/SKILL.md`): it drives assessment→retro autonomously, gates enforced, the evaluator standing in for the owner's checkpoints, and notifies on done.
 
 ## The invariants (everything else lives one link away — do not duplicate it here)
 - **The pipeline & gates:** `doctrine/pipeline.md` · `doctrine/gates.md` (gates are hard and enforced by hooks; absence of a phase artifact is a blocking finding).
