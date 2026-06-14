@@ -9,7 +9,7 @@ Score each 0-4 with reasoning BEFORE the number. **Design quality and originalit
 | Criterion | Weight | Threshold | What it asks |
 |---|---|---|---|
 | **Design quality** | ×3 | ≥3 | Does it feel like a coherent whole — colors, type, layout, imagery combining into one distinct mood and identity? (Miguel's "armonía sintética": no single dimension may fail.) |
-| **Originality** | ×3 | ≥3 | Evidence of custom decisions vs template layouts / library defaults / AI patterns. Stock components or AI tells (purple-on-white, three-card rows, split hero) fail here. The WOW bar lives here: "correct but unremarkable" fails. |
+| **Originality** | ×3 | ≥3 | Evidence of custom decisions vs template layouts / model-default taste / AI patterns. Stock components or AI tells (purple-on-white, three-card rows, split hero) fail here. The WOW bar lives here: "correct but unremarkable" fails. |
 | **Craft** | ×1 | ≥2 | Technical execution: type hierarchy, spacing consistency, color harmony, contrast ratios. A competence check. |
 | **Functionality** | ×1 | ≥2 | Usability independent of aesthetics; every link resolves; the conversion path exists. |
 
