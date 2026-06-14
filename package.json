@@ -1,8 +1,8 @@
 {
-  "name": "the-studio",
+  "name": "the-webber",
   "private": true,
   "type": "module",
-  "description": "Agentic website-creation harness. See docs/SPEC.md.",
+  "description": "The Webber — standalone, model-agnostic agentic website-creation harness. See README.md.",
   "engines": {
     "node": ">=23"
   },
