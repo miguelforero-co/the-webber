@@ -12,15 +12,17 @@ Roles are defined by the **capability a task demands**, never by a model name. E
 
 Before every dispatch, score the task on three axes — **creative judgment** (follows a spec ↔ invents/interprets style), **ambiguity** (inputs fully specified ↔ require taste to resolve), **blast radius** (cheaply redoable ↔ anchors later work) — and pick the capability.
 
-| Capability | Job | Default tier | Axis read |
-|---|---|---|---|
-| **orchestrator** (main loop) | art direction, bench synthesis, hero, craft judgment, owns checkpoints — never in fan-out | highest | creative + anchoring |
-| **builder** | implements ONE section from the contract | high | taste even with a contract |
-| **analyst** | reads ONE reference, writes the 5-dimensional analysis | mid | spec'd reading |
-| **evaluator** / **critic** | adversarial scoring vs the rubric + slop detection | high | adversarial |
-| **verifier** | checks a phase output meets its contract (the per-phase gate) | mid | spec'd checking |
-| **maker** | brand / illustration / motion / product-photography generation | varies (anchoring = high) | creative |
-| **mechanic** | captures, extraction, indexing, deterministic checks | low | all-low |
+| Capability | Job | Tier | Concrete model (today) | Axis read |
+|---|---|---|---|---|
+| **orchestrator** (main loop) | art direction, bench synthesis, hero, craft judgment, owns checkpoints — never in fan-out | highest | the senior (main loop) | creative + anchoring |
+| **builder** | implements ONE section from the contract | high | Opus | taste even with a contract |
+| **critic** / **evaluator** | adversarial scoring vs the rubric + slop detection | high | Opus | adversarial |
+| **maker** | brand / illustration / motion / product-photography generation | high↔mid | Opus when anchoring (style.json, brand kit, hero motion); Sonnet for mechanical expansion of an approved spec | creative |
+| **analyst** | reads ONE reference, writes the 5-dimensional analysis | mid | Sonnet | spec'd reading |
+| **verifier** | checks a phase output meets its contract (the per-phase gate) | mid | Sonnet | spec'd checking |
+| **mechanic** | captures, extraction, indexing, deterministic checks | low | Haiku | all-low |
+
+The **Concrete model** column is the single source for what runs each capability today (model-agnostic by construction: swap a value here and the whole role re-binds). The model names belong ONLY in this column and in each agent's frontmatter `model:` field, kept in sync by `engine/verify/` — never restated in agent bodies or skills.
 
 **Routing rule:** all-low → lowest tier · mostly-low → mid · any-high → high · creative-AND-anchoring (style interpretation, brand identity, hero art direction) → the orchestrator in the main loop, or the highest tier with the orchestrator reviewing before anything consumes the output.
 
