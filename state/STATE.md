@@ -1,19 +1,26 @@
 # The Webber — current state
 
-**Last updated: 2026-06-14.** Read this first when resuming. Doctrine: `doctrine/`. History: `state/runs/`. Roadmap: `state/roadmap.md`.
+**Last updated: 2026-06-14.** Read this FIRST when resuming. Full session account: `state/runs/2026-06-14-session.md`. Doctrine: `doctrine/`. Roadmap: `state/roadmap.md`.
 
-## Where things stand
-- **CONDUCTOR BUILT (2026-06-14): `/webber`.** The autonomous run skill (`.claude/skills/webber/SKILL.md`) — takes an approved brief, drives assessment→retro unattended (state.mjs eyes + gate-check authority + gate-guard Stop-hook), evaluator stands in for the owner's checkpoints, notifies on done, escalates instead of spinning. state.mjs now reports the contiguous prefix of passed phases (sequential pipeline); + engine/state.test.mjs. All 4 engine suites pass. Two run modes documented: attended (main session) vs unattended (/webber).
-- **FLOW-FIX EXECUTED (2026-06-14): no library bias.** The cumulative reference library + examples were deleted (they biased toward past aesthetics). `library/` now holds ONLY aesthetically-neutral primitives (process patterns + the hunt map); references are hunted FRESH every project into `$WORKSPACE/<slug>/bench/refs/`. Bench rewritten to the 3-ring loop (in-industry · adjacent-premium · same-use-case-cross-industry) with findings organized by build-dimension; GATE 1 now mechanically requires ≥6 fresh ingested analyses. Decisions-log / cross-project anti-convergence removed (moot without memory). Rationale: `docs/genesis/flow-fix-no-library-bias.md`.
-- **The Webber is being built** as a standalone rebuild of the predecessor "The Studio" (left frozen at `~/Documents/Websites/`). Design rationale carried in `docs/genesis/`.
-- **Phase 1 (skeleton + migration with dedup): DONE & validated.** Skeleton + config, lean CLAUDE.md/README, single-source `doctrine/`, centralized `criterion/profiles/miguel/`, migrated `library/` brain (31 refs), `research/` + lean `state/`, archived `examples/`, `migration-audit.mjs` PASS. Two independent verifiers ran; all findings fixed (8 stale refs, robust index, imagery doctrine).
-- **Phase 2 (role layer + thin skills): DONE & validated.** 9 capability-based agent contracts (no model names in bodies — verified), the capability→model table with concrete bindings (one edit re-binds everything), 9 thin skills linking to single-source. Role-layer verifier ran; fixed the major (migrated missing mechanics scripts) + minor lived gotchas.
-- **Phase 3 (deterministic gates): DONE & validated.** `engine/slop-detector/detect.mjs` (12 tests; calibrated against 5 shipped sites — all read clean, em-dash delegated to the critic on rendered text, emoji range narrowed to exclude legit dingbats), `engine/verify/gate-check.mjs` (7 tests; the mechanical half of the verifier), `.claude/hooks/gate-guard.mjs` (Stop hook, tested idle/fail/pass) + `.claude/settings.json` wiring + enforcement README.
-- **Phases 4-5 (engine + tooling): DONE.** Evaluator helpers (12 tests), slop-detector + gate-check + gate-guard hook, Playwright MCP wired (`.mcp.json`), `npm install` + chromium done. The harness build is complete and validated.
+## The standing agreements (Miguel's operating rules — honor these)
+1. **No library bias** — every project hunts references FRESH (3-ring); `primitives/` holds only neutral HOW; no stored reference corpus. (`docs/genesis/flow-fix-no-library-bias.md`.)
+2. **Autonomous runs, no checkpoints** — brief in → site out; the evaluator + gates stand in for the owner; he reviews the finished site. (`/webber`.)
+3. **Test-driven harness loop** — the website is a DISPOSABLE TEST. Every site flaw = a HARNESS flaw. Fix harness → DELETE project → re-run from the brief. Feedback is ALWAYS about the system. (memory: `harness-test-driven-loop`.)
+4. **Instructions live in the harness, not in projects** — `$WORKSPACE` artifacts hold content+decisions+sources only; never restate a harness law/tell/gate. (`doctrine/principles.md` #8.)
 
-## ACTIVE RUN — gin-premium (first validation site), at **Brand phase** (Phase 4)
-**Last updated: 2026-06-14.** Brief ✓ · Assessment ✓ · Bench GATE 1 ✓ · Direction GATE 2 ✓ (specimen rendered, no slop tells). Synthesis (`bench-directions.md`, `direction.md`, `brand/`) is INTACT in the workspace. NOTE (flow-fix): this run's raw bench ingests lived in the now-deleted `library/references/` (old path); if a later phase needs a per-site analysis, re-ingest it fresh into `$WORKSPACE/gin-premium/bench/refs/` per the new bench skill. **Next: brand phase** — invoke `brand` skill. Generate: wordmark + isotype (gpt-image-2 via Composio), botanical engravings for age-gate + ledger (fal-ai/flux/dev via Composio), packaging canonical (gpt-image-2). No existing brand — full creation. Direction: B hybrid "Vitrine de Objeto". See `state/PROGRESS-gin-premium.md` for full resume instructions including image generation prompts and routing.
+## Harness status: BUILT + HARDENED (this session)
+- Flow-fix executed (primitives-only, 3-ring bench, GATE 1 ≥6 fresh analyses). Conductor `/webber` live. Critique hardened after the BRAVA-v1 false-PASS: slop-detector now catches **em-dashes in copy** + the **Claude-coral/famous-brand palette** (both critical); `critic` runs as a SEPARATE dispatch with a forced checklist (hero-not-split · no famous-brand palette · every direction anti-list item verified absent); single-source-of-truth guard added.
+- All 4 engine test suites PASS (`engine/slop-detector`, `engine/verify`, `engine/state.test.mjs`, `engine/evaluator`).
+- Tooling: fal_ai via Composio (`FAL_AI_RUN_MODEL_SYNC` flux/dev + `fal-ai/birefnet` bg-removal — verified); Playwright/dembrandt/designlang installed; capture.ts/extract.ts require `--out`.
 
-## The 4-site validation is the proof-in-progress
-The harness rebuild already surfaced 2 live improvements during this run (fresh-references law, brief purity) — the meta-loop working. Each site: bench → brand → direction → build → critique → retro, one at a time.
-The first real run will be the opposed-context validation (e.g. one for kids, one for adults). Prior test sites (the old `examples/`) were deleted by the flow-fix — past builds biased the look; the calibration LESSONS survive distilled in `criterion/profiles/miguel/rubric.md`.
+## Validation projects (in `../webber-projects/`, PROGRESS in `state/`)
+- **dental-kids (BRAVA)** — RESET to `brief.md` only (2026-06-14). It was the run that exposed the 3 critique holes (now fixed). **NEXT ACTION: re-run autonomously from the brief** to validate the hardened harness.
+- **consulting-agency (LODESTAR), streetwear-store (PARCERO)** — brief + assessment done; awaiting runs (one at a time).
+- **gin-premium (MERIDIANO)** — brief + assessment + (stale) design exist; its old bench refs were in the deleted `library/references` → needs a fresh bench if resumed.
+
+## The cautionary tales (keep visible)
+- **Portfolio-2026** — pipeline skipped → slop (why the hard gates exist; `doctrine/gates.md`).
+- **BRAVA v1** — critique self-certified PASS against memory → shipped em-dashes + split hero + Anthropic palette. The fix pattern for ANY tell that slips through: make the check CONCRETE + ENFORCED (detector rule + forced critic checklist), never trust the autonomous evaluator's recall.
+
+## NEXT
+Re-run **dental-kids** autonomously from its brief (the test-driven loop). It should now produce a clean site or surface the next harness hole. Then the remaining validation projects.
