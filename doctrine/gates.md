@@ -21,11 +21,12 @@ Portfolio-2026 (a run of The Studio, the predecessor): the most ambitious brief 
 ### GATE 0 — Frustration doctrine (overrides everything)
 Client frustrated, disappointed, or pushing for speed → **STOP and return to the process. NEVER build faster, never skip a phase to "show something."** Frustration signals that the LAST shortcut failed — the answer is more rigor, not more velocity. A quick wrong thing deepens the hole every time.
 
-### GATE 1 — Bench is not CLOSED until depth exists
-Hunting URLs (breadth) ≠ benching (depth). Closed ONLY when:
-- ≥6 winner references INGESTED: `library/references/<slug>/analysis.md` (5-dimensional) + DESIGN.md tokens via extract (or a multimodal token block if extract failed — failure is not permission to skip tokens);
-- a **per-section reference map**: every planned section/interaction assigned a named reference to steal from, by dimension;
-- `library-index` has been run.
+### GATE 1 — Bench is not CLOSED until a FRESH 3-ring hunt has depth
+Hunting URLs (breadth) ≠ benching (depth). There is no stored corpus to lean on — references are hunted FRESH every project (`docs/genesis/flow-fix-no-library-bias.md`); a "library hit" is never a closure shortcut. Closed ONLY when:
+- the hunt covered **3 concentric rings** (in-industry · adjacent-premium · same-use-case-cross-industry);
+- ≥6 winner references INGESTED into the project workspace: `$WORKSPACE/<slug>/bench/refs/<site>/analysis.md` (5-dimensional) + DESIGN.md tokens via extract (or a multimodal token block if extract failed — failure is not permission to skip tokens);
+- **≥1 finding per REQUIRED build-dimension** (the dimensions this project's downstream phases consume, derived from brief/assessment — conditional: a consultancy has no packaging). A required dimension with no finding = not closed for it;
+- a **steal map** (`bench-directions.md`): findings organized by build-dimension AND every planned section/interaction assigned a named fresh reference to steal from, by dimension.
 Build is BLOCKED until GATE 1 passes. Multi-agent hunts are research INPUT to ingestion, never a substitute.
 
 ### GATE 2 — Direction is not LOCKED until verified by eye

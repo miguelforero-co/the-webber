@@ -18,7 +18,7 @@ This is the automated half of the two-role approval model (`doctrine/pipeline.md
 2. Confirm each required artifact EXISTS on disk (`ls`/Read) and is non-trivial (not a stub/placeholder).
 3. Run the phase's contract checks. Examples by phase:
    - **brief:** all 10 domains answered or N/A, a score map present, ≥1 audience insight (`doctrine/pipeline.md` §A).
-   - **bench:** ≥6 `library/references/<slug>/analysis.md` (5-dimensional), a per-section steal map in `bench-directions.md`, index regenerated (GATE 1).
+   - **bench:** 3-ring hunt, ≥6 `$WORKSPACE/<project>/bench/refs/<site>/analysis.md` (5-dimensional), ≥1 finding per required build-dimension, a steal map in `bench-directions.md` (GATE 1).
    - **direction:** every value traces to a FRESH ingested token; `direction-specimen.html` exists; checked vs the owner's `slop-tells.md` (GATE 2).
    - **build:** GATE 0/3 satisfied (bench closed, direction verified, `motion.md` exists, imagery declared); every link resolves; the conversion path exists.
    - **critique:** a `slop-report-<n>.md` at zero criticals exists (GATE 4).

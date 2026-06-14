@@ -14,10 +14,14 @@ const MIN_BYTES = 40; // smaller than this = a stub, not a real artifact
 
 // Phase → required artifacts (project-relative). dir:true means "a non-empty directory".
 // glob:true means "at least one file matching the prefix in that subdir".
+// minCount + match means "at least N files named <match> exist recursively under path".
 const REQUIRED = {
   brief: [{ path: "brief.md" }],
   assessment: [{ path: "assessment.md" }],
-  bench: [{ path: "bench-directions.md", note: "the per-section steal map; ≥6 ingested analyses is the verifier agent's semantic check against library/references" }],
+  bench: [
+    { path: "bench-directions.md", note: "findings by build-dimension + per-section steal map (GATE 1)" },
+    { path: "bench/refs", minCount: 6, match: "analysis.md", note: "≥6 FRESH winners ingested (5-dim analyses), hunted THIS project — no stored corpus shortcut (GATE 1)" },
+  ],
   brand: [{ path: "brand/BRAND.md", note: "only when the project creates a new identity; marks are generated-then-traced, never hand-SVG" }],
   direction: [{ path: "direction.md" }, { path: "direction-specimen.html", note: "GATE 2: rendered + looked at" }],
   build: [{ path: "site", dir: true }, { path: "SOURCES.md" }, { path: "motion.md", note: "GATE 3: no designed motion = no build" }],
@@ -35,6 +39,20 @@ function nonEmptyDir(p) {
 function globHit(dir, prefix) {
   try { return readdirSync(dir).some((f) => f.startsWith(prefix)); } catch { return false; }
 }
+function countMatches(dir, filename) {
+  let n = 0;
+  const walk = (d) => {
+    let entries;
+    try { entries = readdirSync(d, { withFileTypes: true }); } catch { return; }
+    for (const e of entries) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name === filename) n++;
+    }
+  };
+  walk(dir);
+  return n;
+}
 
 export function gateCheck(phase, projectDir) {
   const reqs = REQUIRED[phase];
@@ -44,6 +62,7 @@ export function gateCheck(phase, projectDir) {
     let ok;
     if (r.dir) ok = nonEmptyDir(full);
     else if (r.glob) ok = existsSync(full) && globHit(full, r.glob);
+    else if (r.minCount) ok = countMatches(full, r.match) >= r.minCount;
     else ok = nonTrivialFile(full);
     return { artifact: r.path, status: ok ? "PASS" : "FAIL", note: r.note || "" };
   });

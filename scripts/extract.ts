@@ -1,5 +1,7 @@
-// Design-token extraction via dembrandt → library/references/<slug>/DESIGN.md
-// Usage: node scripts/extract.ts --url <url> --name <slug> [--mobile] [--dark-mode]
+// Design-token extraction via dembrandt → <out>/DESIGN.md
+// Usage: node scripts/extract.ts --url <url> --name <slug> --out <dir> [--mobile] [--dark-mode]
+// --out is REQUIRED: fresh bench refs live in $WORKSPACE/<slug>/bench/refs/<site>/,
+// never accumulated inside this organism (docs/genesis/flow-fix-no-library-bias.md).
 // On failure exits 2 with {"ok":false,...,"fallback":"multimodal"} so the bench
 // skill knows to fall back to screenshot-based multimodal token reading.
 
@@ -15,11 +17,12 @@ const get = (flag: string) => {
 };
 const url = get("url");
 const name = get("name");
-if (!url || !name) {
-  console.error("Usage: node scripts/extract.ts --url <url> --name <slug> [--mobile] [--dark-mode]");
+const out = get("out");
+if (!url || !name || !out) {
+  console.error("Usage: node scripts/extract.ts --url <url> --name <slug> --out <dir> [--mobile] [--dark-mode]\n--out is required — fresh bench refs live in $WORKSPACE/<slug>/bench/refs/<site>/, never in the organism.");
   process.exit(1);
 }
-const refDir = join("library", "references", name);
+const refDir = out;
 mkdirSync(refDir, { recursive: true });
 const bin = resolve("node_modules", ".bin", "dembrandt");
 const workDir = mkdtempSync(join(tmpdir(), `dembrandt-${name}-`));

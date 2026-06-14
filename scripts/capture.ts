@@ -1,6 +1,8 @@
 // Multi-viewport screenshot capture for reference sites and built projects.
-// Usage: node scripts/capture.ts --url <url> --name <slug> [--out <dir>]
+// Usage: node scripts/capture.ts --url <url> --name <slug> --out <dir>
 // Output: <out>/{desktop,mobile}-{fold,full}.png + JSON summary on stdout.
+// --out is REQUIRED: fresh bench references live in $WORKSPACE/<slug>/bench/refs/<site>/,
+// never accumulated inside this organism (docs/genesis/flow-fix-no-library-bias.md).
 
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
@@ -13,11 +15,11 @@ const args = Object.fromEntries(
     .filter(Boolean) as [string, string][]
 );
 const { url, name } = args;
-if (!url || !name) {
-  console.error("Usage: node scripts/capture.ts --url <url> --name <slug> [--out <dir>]");
+if (!url || !name || !args.out) {
+  console.error("Usage: node scripts/capture.ts --url <url> --name <slug> --out <dir>\n--out is required — fresh bench refs live in $WORKSPACE/<slug>/bench/refs/<site>/screenshots, never in the organism.");
   process.exit(1);
 }
-const outDir = args.out ?? join("library", "references", name, "screenshots");
+const outDir = args.out;
 mkdirSync(outDir, { recursive: true });
 
 const VIEWPORTS = [

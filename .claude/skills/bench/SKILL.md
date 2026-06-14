@@ -1,34 +1,50 @@
 ---
 name: bench
-description: Use after assessment to gather and analyze design references before any design decision — steal with criterion, never design from memory
+description: Use after assessment to hunt and analyze FRESH design references every project (3 concentric rings) before any design decision — steal with criterion, never from memory or a stored corpus
 ---
 
-# Bench — steal with criterion (the heart of The Webber)
+# Bench — fresh hunt, steal with criterion (the heart of The Webber)
 
-Taste comes from real, human-celebrated references. Never substitute model-internal taste for this phase.
+Taste comes from real, human-celebrated references, **hunted fresh every single project**. There is no accumulated reference corpus to lean on — a stored library biases the agent toward past aesthetics (proven: a prior run pulled 7 refs, ALL from the library, 0 fresh). The process is always the same fresh loop; the cost (each project pays the full bench, no amortization) is accepted as the price of zero bias. Never substitute model-internal taste for this phase.
 
-**The contract for this phase** (in/out artifacts, the per-section steal map, the closure gate): `doctrine/pipeline.md` phase 3 + §B (the five-dimensional spine). **The closure gate is law:** `doctrine/gates.md` GATE 1 — build is BLOCKED until it passes. **Hunting URLs ≠ a closed bench** (the Portfolio-2026 failure: breadth without depth → slop). This skill is the procedure; the gate and the spine are not restated here, they are linked.
+**The contract** (in/out artifacts, the closure gate): `doctrine/pipeline.md` phase 3 + §B. **The closure gate is law:** `doctrine/gates.md` GATE 1 — build is BLOCKED until it passes. **Hunting URLs ≠ a closed bench** (the Portfolio-2026 failure: breadth without depth → slop). This skill is the procedure; the gate and the spine are linked, not restated.
 
-## 0. Freshness sweep (mandatory — `doctrine/principles.md` #6)
-Before anything: (a) one pass over current design forums/communities for where good references live NOW (the map changes constantly); (b) check `analyzed:` dates of library references you'll lean on — >90 days → quick re-fetch to confirm the site still matches its analysis; (c) one targeted "did a new tool/technique appear?" search. Update `library/sources.md` statuses. Minutes, not a phase.
+## 0. Derive the REQUIRED build-dimensions (from brief + assessment)
+Before hunting, decide what this project actually needs. Read the brief + assessment and list the downstream phases → the dimensions whose findings they consume. The menu:
 
-## 1. Library = candidates to RE-VERIFY, never assumed current (owner law: references are always consulted)
-Read `library/INDEX.md` to find references that MIGHT be relevant — but a library hit is a **candidate to re-open and re-confirm against its live source**, never a settled answer or a substitute for the fresh hunt. **Nothing is assumed current.** Re-verify any candidate you intend to use (does the live site still look like its analysis? is the analysis 5-dimensional and current?); a stale or thin analysis gets re-ingested. The library saves you from re-analyzing from scratch — it does NOT save you from looking. A fresh wide hunt (§2) runs every run regardless of how many library candidates exist.
+`branding` · `photography (art direction)` · `packaging` · `product-photography` · `web design (layout/UI)` · `motion` · `typography` · `color` · `voice/copy` · `illustration`
 
-## 2. Wide hunt, deep analysis (owner law: `criterion/profiles/<owner>/criterion.md` — massive referencing)
-"Buscar 2-3 referencias me parece perezoso… a veces referencio 12 websites." Skim dozens cheaply (gallery thumbnails, quick fetches). Full ingestion goes to the 6-8 WINNERS. Start at `library/sources.md` (the owner's source list is first); verified URL patterns in `research/sources-verified.md`. Select by two tracks: same-industry (steal structure/copy/conversion) AND pure design referents matching the brief's tone (steal by sensation). The owner's loved references from the brief always enter the set.
+**This is CONDITIONAL on the project.** A consultancy has no packaging or product-photography; a SaaS has no packaging; a one-pager may not need illustration. Only hunt the dimensions this project's downstream phases will actually consume. Write the required list at the top of `bench-directions.md` — it defines what GATE 1 must cover.
 
-## 3. Ingest each winner (the five dimensions)
-Per site, via the `mechanic` then `analyst` capabilities (`doctrine/orchestration.md`):
-- `mechanic`: `node scripts/capture.ts --url <u> --name <slug>` + `node scripts/extract.ts --url <u> --name <slug>` (dembrandt tokens; on failure → screenshots-only, mark `visual estimate`).
-- For the 2-3 sites whose MOTION/system you intend to steal: `designlang <url>` for real easings/icon-system stats. **Budget rule:** designlang is the bench long pole (8-16 min/site) — winners-only, never every site.
-- **Code-theft (standard when motion/shader/3D is the value):** fetch the live JS bundles (curl/Playwright/Apify for bot-walled sites), identify the stack, extract the rebuildable technique. This is dimension 2 — see `doctrine/pipeline.md` §B.
-- Then ONE `analyst` per site writes the 5-dimensional `analysis.md` (`.claude/agents/analyst.md`). Run `node scripts/library-index.ts` after. Agents write incrementally; the orchestrator verifies file existence at every completion (a crash loses in-flight inline content, not disk).
+## 1. Freshness sweep (mandatory — `doctrine/principles.md` #6)
+Where good references live NOW changes constantly. One pass over current design forums/galleries/communities to refresh the hunt map; one targeted "did a new tool/technique appear for what this project needs?" search. Start from `library/sources.md` (the owner's source list) and update its statuses. Minutes, not a phase. There are no "library candidates to re-verify" — every reference is hunted fresh.
+
+## 2. The 3-ring hunt (fresh, wide, every project)
+Skim dozens cheaply (gallery thumbnails, quick fetches; `scripts/hunt.ts` for fold-only boards) across **three concentric rings**, then ingest the 6-8 WINNERS that best cover the required dimensions:
+
+1. **Ring 1 — In-industry.** The project's own category (gin → gin sites; architecture → architecture studios). Steal structure/copy/conversion decisions ("they already tested what works").
+2. **Ring 2 — Adjacent-premium.** The neighbouring category at the same quality tier (gin → premium spirits/liquor; SaaS → adjacent dev-tools). Steal positioning and craft moves the direct industry under-uses.
+3. **Ring 3 — Same use-case, different industry / state-of-the-art.** Premium consumer in general, award-winners, pure design referents matching the brief's tone. Steal by sensation, cross-industry.
+
+The owner's loved references from the brief ALWAYS enter the winner set. Select winners so that **every required build-dimension (§0) is covered by at least one strong reference** — aim for 2-3 per dimension so the direction has choices.
+
+## 3. Ingest each winner — 5 dimensions, into the PROJECT workspace
+Fresh references live with the project, NEVER in this organism (no accumulation). Write everything under `$WORKSPACE/<slug>/bench/refs/<site>/`:
+- `mechanic`: `node scripts/capture.ts --url <u> --name <site> --out $WORKSPACE/<slug>/bench/refs/<site>/screenshots` + `node scripts/extract.ts --url <u> --name <site> --out $WORKSPACE/<slug>/bench/refs/<site>` (dembrandt tokens → `DESIGN.md`; on failure → screenshots-only, mark `visual estimate`).
+- For the 2-3 sites whose MOTION/system you intend to steal: `designlang <url>` for real easings/icon-system stats. **Budget rule:** designlang is the bench long pole (8-16 min/site) — winners-only.
+- **Code-theft (standard when motion/shader/3D is the value):** fetch the live JS bundles (curl/Playwright/Apify for bot-walled sites), identify the stack, extract the rebuildable technique (`doctrine/pipeline.md` §B, dimension 2).
+- Then ONE `analyst` per site writes the 5-dimensional `analysis.md` into that site's folder (`.claude/agents/analyst.md`). Agents write incrementally; the orchestrator verifies file existence at each completion.
 
 Component & motion benchmark (every project): pull component-level patterns (Magic MCP / 21st.dev, shadcn, React Bits — `library/sources.md`) for the specific components the site needs; audit anything stolen against the owner's `slop-tells.md` BEFORE it enters the project.
 
-## 4. Synthesis (orchestrator, main loop — never delegated)
-Read every analysis. Distil **2-3 candidate directions**, each: a name + one-paragraph stance (the extreme it commits to); its reference DNA by dimension ("structure of X, motion from Y's code, restraint in color from Z"); palette + type tendencies pointing to real DESIGN.md tokens; what it would NOT look like. Write the per-section steal map into `bench-directions.md` (every section/interaction → named reference, by dimension — the GATE 1 deliverable).
+## 4. Synthesis → findings BY BUILD-DIMENSION (orchestrator, main loop — never delegated)
+Read every analysis. Write `$WORKSPACE/<slug>/bench-directions.md` (project root; the per-site ingests stay in `bench/refs/`):
 
-## Gate — Checkpoint 1
-Present the shortlist (key screenshots) + the 2-3 directions with their reference DNA. The owner picks (or remixes) a direction before the direction phase begins. Confirm GATE 1 closure first (`doctrine/gates.md`).
+- **Findings organized by the build-dimension that consumes them** (only the required dimensions from §0). Each finding = **a fresh reference + the stealable move + the twist** (steal with a twist, never verbatim), tagged to its downstream phase. Example: `branding → monkey47: heritage engraving wordmark over newspaper grid · twist: our gin is botanical-modern, keep the engraving line-weight but set it in a contemporary grotesk`.
+- **2-3 candidate directions**, each: a name + one-paragraph stance (the extreme it commits to); its reference DNA by dimension; palette + type tendencies pointing to real `DESIGN.md` tokens; what it would NOT look like.
+- **The per-section steal map** (every planned section/interaction → named reference, by dimension).
+
+If a REQUIRED dimension produced no finding, a later phase has nothing to steal from → **GATE 1 is not closed for that dimension.** Go hunt it.
+
+## Gate — GATE 1 then Checkpoint 1
+GATE 1 closure (`doctrine/gates.md`): fresh 3-ring hunt + ≥6 winners ingested (5-dimensional analyses, in the project workspace) + **≥1 finding per required build-dimension** + the per-section/per-dimension steal map + (no "library hit" shortcut exists). Then present the shortlist (key screenshots) + the 2-3 directions with their reference DNA; the owner picks (or remixes) a direction before the direction phase begins.
