@@ -1,0 +1,7 @@
+{
+  "name": "the-webber",
+  "workspace": "../webber-projects",
+  "activeProfile": "criterion/profiles/miguel",
+  "modelTable": "doctrine/orchestration.md#capability-model-table",
+  "notes": "workspace is where generated websites are written, OUTSIDE this organism. Override per environment as needed."
+}
