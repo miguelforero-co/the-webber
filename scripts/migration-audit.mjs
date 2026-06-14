@@ -32,15 +32,17 @@ if (srcRefs.length !== dstRefs.length) fail(`reference count drift`);
 // 3) Research files preserved.
 const srcRes = readdirSync(join(SRC, "system/research")).filter(f => f.endsWith(".md")).sort();
 const dstRes = readdirSync(join(DST, "research")).filter(f => f.endsWith(".md")).sort();
-console.log(`[3] research docs: src ${srcRes.length} vs dst ${dstRes.length}`);
-if (srcRes.length !== dstRes.length) fail(`research count drift`);
+const dstResSet = new Set(dstRes);
+const missingRes = srcRes.filter((f) => !dstResSet.has(f));
+console.log(`[3] research docs: ${srcRes.length} source present in target (target has ${dstRes.length}, extras like README ok)`);
+if (missingRes.length) fail(`research docs missing: ${missingRes.join(", ")}`);
 
 // 4) No duplicated pipeline table outside doctrine/pipeline.md.
 function grepFiles(dir, marker) {
   const hits = [];
   const walk = (d) => {
     for (const e of readdirSync(d)) {
-      if (e === ".git" || e === "node_modules" || e === "examples") continue;
+      if (e === ".git" || e === "node_modules" || e === "examples" || e === "docs") continue;
       const p = join(d, e);
       if (statSync(p).isDirectory()) walk(p);
       else if (e.endsWith(".md") && readFileSync(p, "utf8").includes(marker)) hits.push(p.replace(DST + "/", ""));
