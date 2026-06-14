@@ -22,5 +22,7 @@ Interview the client the way a senior designer does: extract everything needed t
 ## Output — `$WORKSPACE/<project>/brief.md`
 Frontmatter (`project`, `date`, `mode: new|change`), one digested section per domain (not transcribed), the SCORE MAP, the written audience insight, and a final **Design implications** section (3-6 bullets translating answers into design constraints).
 
+**The brief records CLIENT content only** — what the client wants, loves, hates, as territories/sensations. Do NOT restate system laws (e.g. "consult references fresh") or pre-name library references inside it: those are the system's job, brought automatically by the bench per `doctrine/principles.md`. A system law repeated in a project artifact is the duplication this harness exists to kill.
+
 ## Gate
 Verifier confirms the completeness contract (§A). Then present the brief to the human (client role) for OK. Record approval date in frontmatter. Do not proceed to assessment until approved.
