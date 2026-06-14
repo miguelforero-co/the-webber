@@ -10,18 +10,17 @@ A standalone, model-agnostic, designer-agnostic agent that produces award-grade 
 | `webber.config.json` | `$WORKSPACE` output path, active criterion profile, model-table pointer |
 | `doctrine/` | **Stable doctrine** (changes rarely): `pipeline.md` · `gates.md` · `orchestration.md` · `principles.md` — one source of truth per fact |
 | `criterion/profiles/<owner>/` | **Taste as a loadable profile** — the owner's criterion in one place (base profile: `miguel`) |
-| `library/` | **The brain** — analyzed references, patterns, typography, color, `decisions-log.md`, `sources.md`, `INDEX.md` (compounds across projects) |
+| `library/` | **Primitives only** — neutral HOW (`patterns/`), the hunt map (`sources.md`), `INDEX.md`. NOT a reference corpus: references are hunted FRESH per project (no accumulation = no bias). |
 | `engine/` | The thin code layer: `evaluator/` (generator-evaluator loop), `slop-detector/` (deterministic linter), `verify/` (per-phase verifiers) |
 | `.claude/` | Native discovery homes: `skills/` (phase procedures, thin) · `agents/` (capability-based contracts) · `hooks/` (gate enforcement) |
 | `scripts/` | Deterministic mechanics: capture · extract · hunt · motion-capture · mech-check · library-index |
 | `research/` | Cited research backing the design |
 | `state/` | **Live state** (the only volatile docs): `STATE.md` · `roadmap.md` · `runs/` (history) |
-| `examples/` | Frozen reference + calibration data from prior builds |
-| `$WORKSPACE/<project>/` | **The websites — outside this organism**: brief, assessment, direction, motion, SOURCES, `site/`, critiques |
+| `$WORKSPACE/<project>/` | **The websites — outside this organism**: brief, assessment, fresh `bench/`, direction, motion, SOURCES, `site/`, critiques |
 
 ## How a project runs
 
-Brief (interview loop → owner OK) → assessment → **bench** (wide hunt, deep 5-dimensional ingestion of winners — the heart) → brand (when no identity) → direction (contract → owner approves) → build (motion spec first, sections cite their steals) → critique (the quality engine: verifier + generator-evaluator loop → owner's eye) → retro (the library must grow). Each phase ends with an automated verifier; human checkpoints are preserved. Full definition: `doctrine/pipeline.md`.
+Brief (interview loop → owner OK) → assessment → **bench** (wide hunt, deep 5-dimensional ingestion of winners — the heart) → brand (when no identity) → direction (contract → owner approves) → build (motion spec first, sections cite their steals) → critique (the quality engine: verifier + generator-evaluator loop → owner's eye) → retro (the harness improves — neutral primitives, profile, skills; never an aesthetic corpus). Each phase ends with an automated verifier; human checkpoints are preserved. Full definition: `doctrine/pipeline.md`.
 
 ## The laws that matter most
 

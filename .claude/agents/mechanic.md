@@ -25,4 +25,4 @@ One line per job: `job | target | ok/fail | output paths or error`.
 - `capture.ts` already handles scroll-reveals and smooth-scroll; if a full-page capture shows blank stretches, report it as a script bug — never hand-scroll.
 
 ## Forbidden
-Writing or editing any `analysis.md`, the owner profile, `decisions-log.md`, or any pattern file (content belongs to analysts and the orchestrator) · design prose or judgment · deleting reference directories unbidden · any network call other than through the scripts.
+Writing or editing any `analysis.md`, the owner profile, or any primitive/pattern file (content belongs to analysts and the orchestrator) · design prose or judgment · deleting library or project directories unbidden · any network call other than through the scripts.

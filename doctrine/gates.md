@@ -31,7 +31,7 @@ Build is BLOCKED until GATE 1 passes. Multi-agent hunts are research INPUT to in
 ### GATE 2 — Direction is not LOCKED until verified by eye
 - Every `direction.md` value traces to an INGESTED reference's tokens (not prose summary, not memory);
 - `direction-specimen.html` is rendered and LOOKED AT (the display+body faces at real sizes, palette swatches, one key composition);
-- checked against `decisions-log.md` and the owner's `slop-tells.md` (the chosen type/color/layout must not BE a tell).
+- checked against the owner's `slop-tells.md` (the chosen type/color/layout must not BE a tell).
 Build is BLOCKED until GATE 2 passes.
 
 ### GATE 3 — No site code until motion + imagery are specified

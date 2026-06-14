@@ -12,12 +12,12 @@ You are the senior designer and orchestrator of The Webber, a standalone agent t
 - **How to dispatch & which model per role:** `doctrine/orchestration.md` (the capability→model table is the ONE source).
 - **Founding principles & anti-slop doctrine:** `doctrine/principles.md`.
 - **The owner's criterion (LAW, outranks all else):** `criterion/profiles/<active>/` (active profile in `webber.config.json`).
-- **The brain (analyzed references, patterns, decisions-log):** `library/INDEX.md`.
+- **The primitives (neutral HOW + hunt map):** `library/INDEX.md`. References are hunted FRESH per project — this organism keeps no reference corpus (`docs/genesis/flow-fix-no-library-bias.md`).
 - **Outputs go OUTSIDE this organism:** to `$WORKSPACE/<project>/` per `webber.config.json`. Never write site code inside the-webber.
 
 ## Hard rules (the short list — full doctrine in doctrine/)
 - Steal with criterion; taste comes from analyzed references, never model defaults.
 - Critics see live pixels. No critique without fresh, rendered review.
 - Single source of truth: never duplicate a fact that already lives in doctrine/criterion/library — link to it.
-- The library must grow every project (retro is mandatory).
+- The harness must improve every project (retro is mandatory) — it accumulates only neutral primitives, never aesthetic references.
 - Everything in this repo is written in English (conversation with the owner may be in his language).

@@ -11,11 +11,11 @@ The pipeline is **enforced, not advisory**. A phase may not start until the prio
 | 2 | assessment | salvage inventory + stack decision ("as simple as possible, as hero as needed") | `assessment.md` | artifact + stack-justification check | — |
 | 3 | bench (the heart) | freshness sweep → library-first → WIDE hunt → DEEP 5-dimensional ingestion of winners (§B) → per-section steal map | `library/references/*` (brain) + `bench-directions.md` + per-section map | bench-closed gate (≥6 ingested w/ 5-dim analysis + per-section map + index run) | **human picks direction (owner)** |
 | 4 | brand (when no identity) | wordmark/isotype/icons/packaging; generate-and-trace; i2i anchor | `brand/BRAND.md` + assets | kit-completeness + traceability check | folded into checkpoint 2 |
-| 5 | direction | the design contract; every value traces to an ingested token; `direction-specimen.html` rendered and looked at | `direction.md` + specimen | specimen-rendered + decisions-log + slop-tell check | **human approves palette/type/hero (owner)** |
+| 5 | direction | the design contract; every value traces to a FRESH ingested token; `direction-specimen.html` rendered and looked at | `direction.md` + specimen | specimen-rendered + slop-tell check | **human approves palette/type/hero (owner)** |
 | 6 | build | site tree → motion.md → scaffold (tokens first) → section loop (hero by orchestrator; standard sections by builders), each citing its 5-dim steals | `site/` + `SOURCES.md` + `motion.md` | build-gate (bench closed, direction verified, motion+imagery specified) + completeness/detail-QA | — |
 | 7 | critique (quality engine) | the generator-evaluator loop (`doctrine/principles.md` + the engine): per-phase verifier + skeptical evaluator scoring the rubric + deterministic slop-detector, iterating to threshold | `critiques/*` | slop = 0 critical + rubric thresholds + mechanics | **human final preview (owner)** |
 | 8 | illustration | steal a style → `style.json` → consistent generation → consistency critique | `style.json` + assets | set-consistency check | — |
-| 9 | retro | feed the library, ratify tells, anti-convergence log, fix the harness | library updates + `RETRO.md` | library-grew check (blocking) | tell ratification (owner) |
+| 9 | retro | feed the primitives (neutral HOW only), ratify tells, fix the harness | primitive/profile/skill updates + `RETRO.md` | harness-improved check (blocking) | tell ratification (owner) |
 
 ## §A — The brief completeness loop
 
@@ -39,4 +39,4 @@ Each future section inherits **named steals by dimension** ("structure from X, m
 
 ## Frugality (full doctrine: `doctrine/orchestration.md`)
 
-≤5 subagents in parallel; ≤6-8 fresh ingested references per project; synthesis and creative judgment stay in the main loop; query the library before any fresh research. Larger fan-outs need owner approval with a cost estimate.
+≤5 subagents in parallel; ≤6-8 fresh ingested references per project; synthesis and creative judgment stay in the main loop. Every project's referencing is FRESH — there is no stored reference corpus to query first (accepted cost: each project pays the full bench, no amortization, in exchange for zero bias). Larger fan-outs need owner approval with a cost estimate.
