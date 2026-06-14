@@ -1,0 +1,13 @@
+Clone the design language of this landing page and build a fresh equivalent.
+Visual feel: flat. Tone: neutral · Headings: unknown · CTA verbs: [object Object]
+Primary palette: #ebdec7, #000000, #b7412a, #f26c32, #fcf0ed.
+Typography: [object Object], [object Object], [object Object], [object Object].
+Corner radius vocabulary: (none).
+Shadow vocabulary: (none).
+Use: Use plain Tailwind CSS without a component library.
+Page structure:
+- hero
+- features
+- social proof
+- cta
+- footer

@@ -1,0 +1,65 @@
+{
+  "openGraph": {
+    "type": "website",
+    "title": "Brightland Olive Oil and Gift Sets",
+    "image": "http://brightland.co/cdn/shop/files/Screenshot_2026-04-02_at_2.27.49_PM.png?v=1775165396&width=2048",
+    "image:secure_url": "https://brightland.co/cdn/shop/files/Screenshot_2026-04-02_at_2.27.49_PM.png?v=1775165396&width=2048",
+    "image:width": "1144",
+    "image:height": "652",
+    "description": "Over 2,000 5-Star Reviews. Thoughtful gifting made easy. Discover fresher, healthier California extra virgin olive oil and premium double-fermented vinegars at Brightland. Shop flavored oils, gift sets and more.",
+    "url": "https://brightland.co/",
+    "site_name": "Brightland"
+  },
+  "twitter": {
+    "card": "summary",
+    "title": "Brightland Olive Oil and Gift Sets",
+    "description": "Over 2,000 5-Star Reviews. Thoughtful gifting made easy. Discover fresher, healthier California extra virgin olive oil and premium double-fermented vinegars at Brightland. Shop flavored oils, gift sets and more.",
+    "image": "https://brightland.co/cdn/shop/files/Screenshot_2026-04-02_at_2.27.49_PM.png?crop=center&height=1200&v=1775165396&width=1200",
+    "image:alt": ""
+  },
+  "description": "Over 2,000 5-Star Reviews. Thoughtful gifting made easy. Discover fresher, healthier California extra virgin olive oil and premium double-fermented vinegars at Brightland. Shop flavored oils, gift sets and more.",
+  "canonical": null,
+  "themeColor": "#ffffff",
+  "viewport": "width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0",
+  "favicons": [
+    {
+      "rel": "shortcut icon",
+      "href": "https://brightland.co/cdn/shop/files/favicon.png?v=1614788804&width=96",
+      "sizes": "",
+      "type": ""
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://brightland.co/cdn/shop/files/favicon.png?v=1614788804&width=180",
+      "sizes": "",
+      "type": ""
+    }
+  ],
+  "manifest": null,
+  "structuredData": [
+    {
+      "type": "BreadcrumbList",
+      "name": null,
+      "sample": "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://brightland.co\"}]}"
+    },
+    {
+      "type": "WebSite",
+      "name": "Brightland",
+      "sample": "{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Brightland\",\"url\":\"https://brightland.co\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":\"https://brightland.co/search?q={search_term_string}\",\"query-input\":\"required name=search_term_string\"}}"
+    },
+    {
+      "type": "Organization",
+      "name": "Brightland",
+      "sample": "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Brightland\",\"logo\":\"https://brightland.co/cdn/shop/files/brightland.svg?v=1741378408&width=518\",\"url\":\"https://brightland.co\"}"
+    }
+  ],
+  "score": {
+    "hasOg": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": true,
+    "hasFavicon": true,
+    "hasThemeColor": true
+  }
+}

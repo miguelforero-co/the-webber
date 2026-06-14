@@ -1,0 +1,15 @@
+Clone the design language of this landing page and build a fresh equivalent.
+Visual feel: flat. Tone: friendly · Headings: Sentence case · CTA verbs: [object Object], [object Object], [object Object], [object Object], [object Object], [object Object]
+Primary palette: #000000, #ffffff, #999999, #666666, #ffcf2b.
+Typography: [object Object], [object Object], [object Object], [object Object].
+Corner radius vocabulary: 1, 4, 8, 48, 100.
+Shadow vocabulary: rgb(239, 239, 239) 0px 0px 0px 1px inset | rgb(255, 207, 43) 0px 0px 0px 0px inset | rgb(255, 207, 43) 0px 0px 0px 1px inset.
+Use: Use Bootstrap 5 utility classes. Customize via CSS variables.
+Page structure:
+- testimonial — heading: "FROM ORIGIN TO YOUR CUP
+AS FAST AS 10 DAYS"
+- hero — heading: "FROM ORIGIN TO YOUR CUP
+AS FAST AS 10 DAYS"
+- footer
+- pricing-table — heading: "Your Perfect Match"
+- sidebar

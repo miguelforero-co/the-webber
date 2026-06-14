@@ -1,0 +1,202 @@
+{
+  "library": "unknown",
+  "confidence": 0,
+  "alternates": [],
+  "stats": {
+    "count": 50,
+    "strokeOnly": 0,
+    "fillOnly": 43,
+    "mixed": 0,
+    "avgStrokeWidth": 2,
+    "gridDistribution": {
+      "20": 47
+    },
+    "roundedCapsFraction": 0.9
+  },
+  "signals": [
+    "fillDominant",
+    "roundedCaps"
+  ],
+  "icons": [
+    {
+      "class": "",
+      "grid": 20,
+      "strokeWidth": null,
+      "style": "mixed"
+    },
+    {
+      "class": "icon-profile",
+      "grid": 20,
+      "strokeWidth": null,
+      "style": "mixed"
+    },
+    {
+      "class": "coffee-cup",
+      "grid": null,
+      "strokeWidth": null,
+      "style": "mixed"
+    },
+    {
+      "class": "",
+      "grid": 20,
+      "strokeWidth": null,
+      "style": "mixed"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__partial_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__partial_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__partial_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__partial_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__partial_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    },
+    {
+      "class": "kl_reviews__full_star",
+      "grid": 20,
+      "strokeWidth": 2,
+      "style": "fill"
+    }
+  ]
+}

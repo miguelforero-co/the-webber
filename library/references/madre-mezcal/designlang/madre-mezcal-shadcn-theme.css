@@ -1,0 +1,18 @@
+/* shadcn/ui Theme — extracted from https://madremezcal.com */
+/* Paste into your globals.css */
+
+@layer base {
+  :root {
+    --background: 10 63% 44%;
+    --foreground: 0 0% 0%;
+    --primary: 18 88% 57%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 10 63% 44%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 38 47% 85%;
+    --accent-foreground: 0 0% 0%;
+    --muted: 78 19% 37%;
+    --muted-foreground: 0 0% 0%;
+    --border: 78 19% 37%;
+  }
+}

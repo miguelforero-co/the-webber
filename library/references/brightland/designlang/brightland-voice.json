@@ -1,0 +1,126 @@
+{
+  "tone": "friendly",
+  "pronoun": "you-only",
+  "headingStyle": "Title Case",
+  "headingLengthClass": "tight",
+  "ctaVerbs": [
+    {
+      "value": "add",
+      "count": 20
+    },
+    {
+      "value": "shop",
+      "count": 7
+    },
+    {
+      "value": "subscribe",
+      "count": 4
+    },
+    {
+      "value": "close",
+      "count": 2
+    },
+    {
+      "value": "our",
+      "count": 2
+    },
+    {
+      "value": "build",
+      "count": 2
+    },
+    {
+      "value": "chili",
+      "count": 1
+    },
+    {
+      "value": "early",
+      "count": 1
+    },
+    {
+      "value": "clear",
+      "count": 1
+    },
+    {
+      "value": "extra",
+      "count": 1
+    }
+  ],
+  "buttonPatterns": [
+    {
+      "value": "add to cart",
+      "count": 6
+    },
+    {
+      "value": "shop all",
+      "count": 3
+    },
+    {
+      "value": "close",
+      "count": 2
+    },
+    {
+      "value": "add to bag\n    \n      \n      \n\n\n    sale price$72\n\n\n  \n    regular price$80",
+      "count": 2
+    },
+    {
+      "value": "add to bag\n    \n      \n      \n\n\n    \n      sale price$110",
+      "count": 2
+    },
+    {
+      "value": "add to bag\n    \n      \n      \n\n\n    \n      sale price$170\n\n  \n\n      regular price$200",
+      "count": 2
+    },
+    {
+      "value": "add to bag\n    \n      \n      \n\n\n    \n      sale price$99\n\n  \n\n      regular price$105",
+      "count": 2
+    },
+    {
+      "value": "add to bag\n    \n      \n      \n\n\n    \n      sale price$89\n\n  \n\n      regular price$96",
+      "count": 2
+    },
+    {
+      "value": "add to bag\n    \n      \n      \n\n\n    \n      sale price$96\n\n  \n\n      regular price$120",
+      "count": 2
+    },
+    {
+      "value": "subscribe",
+      "count": 2
+    },
+    {
+      "value": "shop best-selling gifts",
+      "count": 1
+    },
+    {
+      "value": "shop now",
+      "count": 1
+    },
+    {
+      "value": "chili, garlic, lemon, & basil flavored olive oils, bundled with spout\n                  \n                    add to cart",
+      "count": 1
+    },
+    {
+      "value": "early harvest extra virgin olive oils & vinegars, bundled with spouts\n                  \n                    add to cart",
+      "count": 1
+    },
+    {
+      "value": "our signature early harvest california evoo. bundled with spouts.\n                  \n                    add to cart",
+      "count": 1
+    }
+  ],
+  "sampleHeadings": [
+    "Meet the Summer Flavor Duo ",
+    "Summer Flavor, Bottled.",
+    "Shop the Collection",
+    "- Caitlin M, Brightland Customer",
+    "- Lauren L, Brightland Customer",
+    "Meet the Summer Flavor Duo ",
+    "Summer Flavor, Bottled.",
+    "Shop the Collection",
+    "- Caitlin M, Brightland Customer",
+    "- Lauren L, Brightland Customer"
+  ],
+  "stats": {
+    "buttons": 46,
+    "headings": 24
+  }
+}

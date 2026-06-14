@@ -1,0 +1,19 @@
+Build a landing page with this exact visual language.
+COLORS:
+  #000000
+  #858585
+  #ffffff
+  #cacaca
+  #0000ff
+FONTS: [object Object], [object Object], [object Object], [object Object]
+SPACING: 1, 40, 60, 70, 80, 116, 154, 290
+RADIUS: 50
+SHADOWS: (none)
+MATERIAL LANGUAGE: flat
+VOICE: Tone: friendly · Headings: Title Case · CTA verbs: [object Object], [object Object]
+SECTIONS (in order):
+- hero — heading: "DRINK BEAUTIFUL COFFEE"
+- testimonial — heading: "OUR APPROACH"
+- testimonial — heading: "SEY SUBSCRIPTIONS"
+- footer — heading: "STAY UPDATED"
+Use Tailwind. Match these tokens exactly. Keep the material language consistent.

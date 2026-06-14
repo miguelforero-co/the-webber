@@ -1,0 +1,67 @@
+{
+  "openGraph": {
+    "site_name": "Devoción",
+    "url": "https://www.devocion.com/",
+    "title": "Devoción Coffee | Farm-Fresh Colombian Specialty Coffee",
+    "type": "website",
+    "description": "The freshest specialty coffee straight from the farm to your doorstep. Sourced from Colombia and roasted in Brooklyn. Shop online or visit our coffee shops in NYC.",
+    "image": "http://www.devocion.com/cdn/shop/files/Devocion_Black_Logo_3_1.png?v=1746756071",
+    "image:secure_url": "https://www.devocion.com/cdn/shop/files/Devocion_Black_Logo_3_1.png?v=1746756071",
+    "image:width": "3300",
+    "image:height": "1500"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "Devoción Coffee | Farm-Fresh Colombian Specialty Coffee",
+    "description": "The freshest specialty coffee straight from the farm to your doorstep. Sourced from Colombia and roasted in Brooklyn. Shop online or visit our coffee shops in NYC."
+  },
+  "description": "The freshest specialty coffee straight from the farm to your doorstep. Sourced from Colombia and roasted in Brooklyn. Shop online or visit our coffee shops in NYC.",
+  "canonical": null,
+  "themeColor": "rgb(0, 0, 0)",
+  "viewport": "width=device-width,initial-scale=1",
+  "favicons": [
+    {
+      "rel": "icon",
+      "href": "https://www.devocion.com/cdn/shop/files/Color_Block_Cup_5b853cbd-e7c5-4a6e-a9c5-3c524f828932.png?crop=center&height=32&v=1739552130&width=32",
+      "sizes": "",
+      "type": "image/png"
+    }
+  ],
+  "manifest": null,
+  "structuredData": [
+    {
+      "type": "CafeOrCoffeeShop",
+      "name": "Devoción",
+      "sample": "{\"@context\":\"https://schema.org\",\"@type\":\"CafeOrCoffeeShop\",\"name\":\"Devoción\",\"description\":\"Devoción is a specialty coffee shop and cafe at 148 Grand St. We serve farm-fresh direct trade, single origin coffee sourced in Colombia and roasted fresh daily in Brooklyn. Our menu includes carefully prepared espresso drinks, cold brew, seasonal pour-overs, and fresh pastries baked onsite daily. \\n\\nIf y"
+    },
+    {
+      "type": "WebSite",
+      "name": null,
+      "sample": "{\"@context\":\"https://www.schema.org\",\"@type\":\"WebSite\",\"url\":\"https://www.devocion.com\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://www.devocion.com/search?q={query}\"},\"query-input\":\"required name=query\"}}"
+    },
+    {
+      "type": "Organization",
+      "name": "Devoción",
+      "sample": "{\"@context\":\"https://www.schema.org\",\"@id\":\"https://www.devocion.com/#organization\",\"@type\":\"Organization\",\"url\":\"https://www.devocion.com\",\"name\":\"Devoción\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"69 Grand Street\",\"addressLocality\":\"Brooklyn\",\"addressRegion\":\"New York\",\"addressCountry\":\"US\",\"postalCode\":\"11249\"},\"description\":\"The freshest specialty coffee straight from the farm to yo"
+    },
+    {
+      "type": "CoffeeRoaster",
+      "name": "Devoción",
+      "sample": "{\"@context\":\"https://schema.org\",\"@type\":\"CoffeeRoaster\",\"url\":\"https://www.devocion.com\",\"image\":[\"https://cdn.shopify.com/s/files/1/0734/9587/files/1746805119681e217fedaf28101.png?v=1746805122\"],\"name\":\"Devoción\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"69 Grand Street\",\"addressLocality\":\"Brooklyn\",\"addressRegion\":\"New York\",\"postalCode\":\"11249\",\"addressCountry\":\"United States\"},\"revi"
+    },
+    {
+      "type": "Organization",
+      "name": "Devoción",
+      "sample": "{\"@context\":\"http://schema.org\",\"@type\":\"Organization\",\"name\":\"Devoción\",\"logo\":\"https://www.devocion.com/cdn/shop/files/DEVOCION_LOGO_WHITE.png?v=1738438226&width=500\",\"url\":\"https://www.devocion.com\"}"
+    }
+  ],
+  "score": {
+    "hasOg": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": true,
+    "hasFavicon": true,
+    "hasThemeColor": true
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "colors": {
+    "all": [
+      {
+        "hex": "#ebdec7",
+        "rgb": {
+          "r": 235,
+          "g": 222,
+          "b": 199,
+          "a": 1
+        },
+        "hsl": {
+          "h": 38,
+          "s": 47,
+          "l": 85
+        },
+        "count": 1953,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ]
+      },
+      {
+        "hex": "#000000",
+        "rgb": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 0
+        },
+        "count": 604,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ]
+      },
+      {
+        "hex": "#b7412a",
+        "rgb": {
+          "r": 183,
+          "g": 65,
+          "b": 42,
+          "a": 1
+        },
+        "hsl": {
+          "h": 10,
+          "s": 63,
+          "l": 44
+        },
+        "count": 64,
+        "contexts": [
+          "background",
+          "border",
+          "text"
+        ]
+      },
+      {
+        "hex": "#f26c32",
+        "rgb": {
+          "r": 242,
+          "g": 108,
+          "b": 50,
+          "a": 1
+        },
+        "hsl": {
+          "h": 18,
+          "s": 88,
+          "l": 57
+        },
+        "count": 42,
+        "contexts": [
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#fcf0ed",
+        "rgb": {
+          "r": 252,
+          "g": 240,
+          "b": 237,
+          "a": 1
+        },
+        "hsl": {
+          "h": 12,
+          "s": 71,
+          "l": 96
+        },
+        "count": 4,
+        "contexts": [
+          "background"
+        ]
+      },
+      {
+        "hex": "#66714d",
+        "rgb": {
+          "r": 102,
+          "g": 113,
+          "b": 77,
+          "a": 1
+        },
+        "hsl": {
+          "h": 78,
+          "s": 19,
+          "l": 37
+        },
+        "count": 1,
+        "contexts": [
+          "border"
+        ]
+      }
+    ]
+  },
+  "regions": [],
+  "componentClusters": [
+    {
+      "kind": "button",
+      "structuralHash": "button>p",
+      "instanceCount": 1,
+      "variants": [
+        {
+          "css": {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(183, 65, 42)",
+            "padding": "0px 0px 0px 0px",
+            "borderRadius": "0px",
+            "border": "0px solid rgb(183, 65, 42)",
+            "fontSize": "24px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 1
+        }
+      ]
+    }
+  ],
+  "accessibility": {
+    "remediation": []
+  },
+  "cssHealth": {
+    "sheets": [
+      {
+        "url": "https://madremezcal.com/",
+        "totalBytes": 75,
+        "usedBytes": 67,
+        "unusedBytes": 8,
+        "unusedPercent": 11
+      },
+      {
+        "url": "https://madremezcal.com/cdn/shop/t/19/assets/theme.css?v=19564556276462447031769539321",
+        "totalBytes": 41303,
+        "usedBytes": 10738,
+        "unusedBytes": 30565,
+        "unusedPercent": 74
+      },
+      {
+        "url": "https://madremezcal.com/",
+        "totalBytes": 2,
+        "usedBytes": 0,
+        "unusedBytes": 2,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://instafeed.nfcube.com/cdn/instafeed-6.6.0.css",
+        "totalBytes": 10419,
+        "usedBytes": 0,
+        "unusedBytes": 10419,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://use.typekit.net/jci4bjx.css",
+        "totalBytes": 3368,
+        "usedBytes": 0,
+        "unusedBytes": 3368,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://p.typekit.net/p.css?s=1&k=jci4bjx&ht=tk&f=14580.14581.14582.14583&a=134840755&app=typekit&e=css",
+        "totalBytes": 5,
+        "usedBytes": 0,
+        "unusedBytes": 5,
+        "unusedPercent": 100
+      }
+    ],
+    "totalBytes": 55172,
+    "usedBytes": 10805,
+    "unusedBytes": 44367,
+    "unusedPercent": 80,
+    "importantCount": 73,
+    "duplicates": 619,
+    "vendorPrefixes": {
+      "webkit": 39,
+      "moz": 25,
+      "ms": 7,
+      "o": 6
+    },
+    "keyframes": [],
+    "specificity": {
+      "max": [
+        1,
+        7,
+        31
+      ],
+      "average": [
+        0.02,
+        1.44,
+        0.33
+      ],
+      "count": 1088
+    },
+    "issues": [
+      "73 !important rules",
+      "619 duplicate declarations",
+      "80% unused CSS"
+    ]
+  }
+}

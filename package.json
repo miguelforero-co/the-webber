@@ -1,0 +1,14 @@
+{
+  "name": "the-studio",
+  "private": true,
+  "type": "module",
+  "description": "Agentic website-creation harness. See docs/SPEC.md.",
+  "engines": {
+    "node": ">=23"
+  },
+  "dependencies": {
+    "dembrandt": "^0.18.0",
+    "designlang": "^12.16.0",
+    "playwright": "^1.50.0"
+  }
+}

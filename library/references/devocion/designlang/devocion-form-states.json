@@ -1,0 +1,40 @@
+{
+  "flags": [
+    "modal",
+    "forms"
+  ],
+  "forms": {
+    "count": 1,
+    "families": [
+      1
+    ]
+  },
+  "inputTypesSeen": {
+    "input": 84,
+    "select": 4,
+    "textarea": 1
+  },
+  "modals": [
+    {
+      "role": null,
+      "className": "menu-drawer__navigation",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    }
+  ],
+  "toastLibraries": [],
+  "loading": {
+    "skeleton": 0,
+    "spinner": 0
+  },
+  "empty": {
+    "count": 0
+  },
+  "error": {
+    "count": 0
+  }
+}

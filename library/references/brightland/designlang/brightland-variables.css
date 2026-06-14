@@ -1,0 +1,316 @@
+:root {
+  /* Colors — Primary */
+  --color-primary: #f6be00;
+  --color-secondary: #0061a0;
+  --color-accent: #0048ff;
+
+  /* Colors — Neutrals */
+  --color-neutral-50: #1b1b1b;
+  --color-neutral-100: #000000;
+  --color-neutral-200: #ffffff;
+  --color-neutral-300: #dddddd;
+  --color-neutral-400: #f2f2f2;
+  --color-neutral-500: #34394d;
+  --color-neutral-600: #cacaca;
+
+  /* Colors — Backgrounds */
+  --color-bg: #ffffff;
+  --color-bg-1: #f2f2f2;
+  --color-bg-2: #000000;
+  --color-bg-3: #f5f3ec;
+  --color-bg-4: #f2d4d7;
+  --color-bg-5: #f6be00;
+
+  /* Colors — Text */
+  --color-text: #000000;
+  --color-text-1: #1b1b1b;
+  --color-text-2: #ffffff;
+  --color-text-3: #0061a0;
+  --color-text-4: #007aff;
+
+  /* Typography — Families */
+  --font-sans: 'CircularXXWeb', sans-serif;
+  --font-body: 'Times', sans-serif;
+  --font-body: 'Arial', sans-serif;
+  --font-heading: 'Advercase', sans-serif;
+
+  /* Typography — Scale */
+  --font-size-50: 50px;
+  --font-size-40: 40px;
+  --font-size-38: 38px;
+  --font-size-32: 32px;
+  --font-size-30: 30px;
+  --font-size-25: 25px;
+  --font-size-24: 24px;
+  --font-size-22: 22px;
+  --font-size-20: 20px;
+  --font-size-18: 18px;
+  --font-size-17: 17px;
+  --font-size-16: 16px;
+
+  /* Spacing */
+  --spacing-1: 1px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-40: 40px;
+  --spacing-45: 45px;
+  --spacing-48: 48px;
+  --spacing-60: 60px;
+  --spacing-65: 65px;
+  --spacing-96: 96px;
+  --spacing-449: 449px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-xl: 18px;
+  --radius-full: 50px;
+  --radius-full: 60px;
+  --radius-full: 100px;
+  --radius-full: 1000px;
+  --radius-full: 9999px;
+
+  /* Box Shadows */
+  --shadow-sm: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
+  --shadow-md: rgba(66, 73, 96, 0.4) 0px 0px 15px 0px;
+  --shadow-xl: rgba(0, 0, 0, 0.4) 0px 9999px 0px 9999px;
+
+  /* Original Site Variables */
+  /* — colors — */
+  --accent: 0 97 160;
+  --text-primary: 27 27 27;
+  --background-primary: 255 255 255;
+  --border-color: var(--text-color, var(--text-primary)) / 0.12;
+  --button-background-primary: 0 97 160;
+  --button-text-primary: 255 255 255;
+  --button-background-secondary: 242 212 215;
+  --button-text-secondary: 27 27 27;
+  --primary-badge-background: ;
+  --primary-badge-text: 0 0 0;
+  --star-color: 27 27 27;
+  --product-card-background: 255 255 255;
+  --product-card-text: 27 27 27;
+  --oke-button-backgroundColor: #0a0200;
+  --oke-button-backgroundColorHover: #fff;
+  --oke-button-backgroundColorActive: #676986;
+  --oke-button-textColor: #fff;
+  --oke-button-textColorHover: #0a0200;
+  --oke-button-textColorActive: #fff;
+  --oke-button-borderColor: #0a0200;
+  --oke-button-borderColorHover: #0a0200;
+  --oke-button-borderColorActive: #676986;
+  --oke-button-borderRadius: 1000px;
+  --oke-button-borderWidth: 1px;
+  --oke-border-color: #000;
+  --oke-border-width: 1px;
+  --oke-text-primaryColor: #0a0200;
+  --oke-text-secondaryColor: #0a0200;
+  --oke-avatar-backgroundColor: #f2d4d7;
+  --oke-avatar-placeholderTextColor: #0a0200;
+  --oke-highlightColor: #0a0200;
+  --oke-shadingColor: #f7f7f8;
+  --oke-attributeBar-shadingColor: #000;
+  --oke-attributeBar-borderColor: undefined;
+  --oke-attributeBar-backgroundColor: #d3d4dd;
+  --oke-attributeBar-markerColor: #000;
+  --oke-filter-backgroundColor: #fff;
+  --oke-filter-backgroundColorActive: #676986;
+  --oke-filter-borderColor: #dbdde4;
+  --oke-filter-borderColorActive: #676986;
+  --oke-filter-textColor: #2c3e50;
+  --oke-filter-textColorActive: #fff;
+  --oke-filter-borderRadius: 100px;
+  --oke-filter-searchHighlightColor: #b2f9e9;
+  --oke-mediaGrid-chevronColor: #676986;
+  --oke-stars-foregroundColor: #f68e00;
+  --oke-stars-backgroundColor: #e5e5e5;
+  --oke-stars-borderWidth: 0;
+  --rb-smart-search-quick-view-product-title-color: #232323;
+  --rb-smart-search-results-product-title-color: #232323;
+  --rb-smart-search-results-pagination-button-text-color: #ffffff;
+  --rb-smart-search-quick-view-button-background-color: #000000;
+  --rb-smart-search-results-product-price-compare-at-color: #8c8c8c;
+  --rb-smart-search-quick-view-button-text-color: #ffffff;
+  --rb-smart-search-results-content-inactive-tab-color: #546b7d;
+  --rb-smart-search-quick-view-product-price-compare-at-color: #8c8c8c;
+  --swiper-theme-color: #007aff;
+  --rb-smart-search-quick-view-product-price-sale-color: #245489;
+  --rb-smart-search-quick-view-reviews-background-color: #E5E5E5;
+  --rb-smart-search-results-content-description-color: #405768;
+  --rb-smart-search-results-reviews-text-color: #535353;
+  --rb-smart-search-quick-view-reviews-text-color: #535353;
+  --rb-smart-search-quick-view-button-border-width: 0px;
+  --rb-smart-search-quick-view-product-price-color: #000000;
+  --rb-smart-search-results-reviews-foreground-color: #FBCA10;
+  --rb-smart-search-results-pagination-button-border-color: #000000;
+  --rb-widget-input-border-color: transparent;
+  --rb-smart-search-results-reviews-background-color: #E5E5E5;
+  --rb-widget-input-border-focus-color: transparent;
+  --rb-smart-search-results-product-price-sale-color: #245489;
+  --rb-smart-search-results-product-price-color: #000000;
+  --rb-smart-search-quick-view-reviews-foreground-color: #FBCA10;
+  --rb-smart-search-quick-view-button-border-color: #000000;
+  --rb-smart-search-results-pagination-button-background-color: #000000;
+  --rb-smart-search-results-content-heading-color: #000;
+  --rb-smart-search-results-content-active-tab-color: #335eea;
+  --rb-smart-search-results-pagination-button-border-width: 0px;
+  /* — spacing — */
+  --spacing-0-5: 0.125rem;
+  --spacing-1: 0.25rem;
+  --spacing-1-5: 0.375rem;
+  --spacing-2: 0.5rem;
+  --spacing-2-5: 0.625rem;
+  --spacing-3: 0.75rem;
+  --spacing-3-5: 0.875rem;
+  --spacing-4: 1rem;
+  --spacing-4-5: 1.125rem;
+  --spacing-5: 1.25rem;
+  --spacing-5-5: 1.375rem;
+  --spacing-6: 1.5rem;
+  --spacing-6-5: 1.625rem;
+  --spacing-7: 1.75rem;
+  --spacing-7-5: 1.875rem;
+  --spacing-8: 2rem;
+  --spacing-8-5: 2.125rem;
+  --spacing-9: 2.25rem;
+  --spacing-9-5: 2.375rem;
+  --spacing-10: 2.5rem;
+  --spacing-11: 2.75rem;
+  --spacing-12: 3rem;
+  --spacing-14: 3.5rem;
+  --spacing-16: 4rem;
+  --spacing-18: 4.5rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+  --spacing-28: 7rem;
+  --spacing-32: 8rem;
+  --spacing-36: 9rem;
+  --spacing-40: 10rem;
+  --spacing-44: 11rem;
+  --spacing-48: 12rem;
+  --spacing-52: 13rem;
+  --spacing-56: 14rem;
+  --spacing-60: 15rem;
+  --spacing-64: 16rem;
+  --spacing-72: 18rem;
+  --spacing-80: 20rem;
+  --spacing-96: 24rem;
+  --section-outer-spacing-block: var(--spacing-10);
+  --section-inner-max-spacing-block: var(--spacing-9);
+  --section-inner-spacing-inline: var(--container-gutter);
+  --section-stack-spacing-block: var(--spacing-8);
+  --product-list-row-gap: var(--spacing-8);
+  --product-list-column-gap: var(--grid-gutter);
+  --input-gap: var(--spacing-2);
+  --input-padding-inline: var(--spacing-4);
+  --heading-letter-spacing: -0.01em;
+  --text-letter-spacing: 0.0em;
+  --oke-widget-spaceAbove: 20px;
+  --oke-widget-spaceBelow: 20px;
+  --oke-starRating-spaceAbove: 0;
+  --oke-starRating-spaceBelow: 0;
+  --oke-button-fontSize: var(--oke-text-regular,14px);
+  --oke-avatar-size: 48px;
+  --oke-productImageSize: 48px;
+  --swiper-navigation-size: 44px;
+  /* — typography — */
+  --heading-font-family: 'CircularXXWeb';
+  --heading-font-weight: 700;
+  --heading-font-style: normal;
+  --heading-text-transform: normal;
+  --text-font-family: 'CircularXXWeb';
+  --text-font-weight: 400;
+  --text-font-style: normal;
+  --text-h0: 2.75rem;
+  --text-h1: 2rem;
+  --text-h2: 1.75rem;
+  --text-h3: 1.375rem;
+  --text-h4: 1.125rem;
+  --text-h5: 1.125rem;
+  --text-h6: 1rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0rem;
+  --text-lg: 1.25rem;
+  --success-text: 0 163 65;
+  --warning-text: 255 183 74;
+  --error-text: 248 58 58;
+  --on-sale-text: ;
+  --on-sale-badge-text: 255 255 255;
+  --sold-out-badge-text: 0 0 0;
+  --header-text: 27 27 27;
+  --footer-text: 27 27 27;
+  --oke-button-fontWeight: 700;
+  --oke-button-fontFamily: inherit;
+  --oke-text-small: 14px;
+  --oke-text-regular: 14px;
+  --oke-text-large: 17px;
+  --oke-text-fontFamily: inherit;
+  /* — shadows — */
+  --shadow-sm: 0 2px 8px rgb(var(--text-primary) / 0.0);
+  --shadow: 0 5px 15px rgb(var(--text-primary) / 0.0);
+  --shadow-md: 0 5px 30px rgb(var(--text-primary) / 0.0);
+  --shadow-block: 0px 0px 50px rgb(var(--text-primary) / 0.0);
+  /* — radii — */
+  --rounded-xs: 0.25rem;
+  --rounded-sm: 0.3125rem;
+  --rounded: 0.625rem;
+  --rounded-lg: 1.25rem;
+  --rounded-full: 9999px;
+  --rounded-button: 3.75rem;
+  --rounded-input: 0.5rem;
+  --rb-smart-search-results-pagination-button-radius: 50px;
+  --rb-smart-search-quick-view-button-radius: 50px;
+  /* — other — */
+  --container-max-width: 1800px;
+  --container-narrow-max-width: 1550px;
+  --container-gutter: var(--spacing-5);
+  --grid-gutter: var(--spacing-5);
+  --input-height: 2.625rem;
+  --sticky-area-height: calc(var(--sticky-announcement-bar-enabled, 0) * var(--announcement-bar-height, 0px) + var(--sticky-header-enabled, 0) * var(--header-height, 0px));
+  --transform-logical-flip: 1;
+  --transform-origin-start: left;
+  --transform-origin-end: right;
+  --dialog-background: 255 255 255;
+  --success-background: 224 244 232;
+  --warning-background: 255 246 233;
+  --error-background: 254 231 231;
+  --on-sale-badge-background: ;
+  --sold-out-badge-background: ;
+  --header-background: 255 255 255;
+  --footer-background: 247 247 247;
+  --stagger-products-reveal-opacity: 1;
+  --cursor-close-svg-url: url(//brightland.co/cdn/shop/t/348/assets/cursor-close.svg?v=147174565022153725511753821726);
+  --cursor-zoom-in-svg-url: url(//brightland.co/cdn/shop/t/348/assets/cursor-zoom-in.svg?v=154953035094101115921753821726);
+  --cursor-zoom-out-svg-url: url(//brightland.co/cdn/shop/t/348/assets/cursor-zoom-out.svg?v=16155520337305705181753821727);
+  --checkmark-svg-url: url(//brightland.co/cdn/shop/t/348/assets/checkmark.svg?v=77552481021870063511753821726);
+  --sf-z-index-program-widget-modal: 2147483000;
+  --sticky-announcement-bar-enabled: 0;
+  --sticky-header-enabled: 1;
+  --header-height: 55px;
+  --announcement-bar-height: 30px;
+  /* — dependencies — */
+  --container-gutter: --spacing-5;
+  --section-outer-spacing-block: --spacing-10;
+  --section-inner-max-spacing-block: --spacing-9;
+  --section-inner-spacing-inline: --container-gutter;
+  --section-stack-spacing-block: --spacing-8;
+  --grid-gutter: --spacing-5;
+  --product-list-row-gap: --spacing-8;
+  --product-list-column-gap: --grid-gutter;
+  --input-gap: --spacing-2;
+  --input-padding-inline: --spacing-4;
+  --sticky-area-height: --sticky-announcement-bar-enabled,--announcement-bar-height,--sticky-header-enabled,--header-height;
+  --border-color: --text-color,--text-primary;
+  --shadow-sm: --text-primary;
+  --shadow: --text-primary;
+  --shadow-md: --text-primary;
+  --shadow-block: --text-primary;
+  --oke-button-fontSize: --oke-text-regular;
+  /* — semantic — */
+  success: [object Object];
+  warning: [object Object];
+  error: [object Object];
+  info: [object Object];
+
+}
