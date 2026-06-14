@@ -1,0 +1,9 @@
+{
+  "$comment": "Project-scoped MCP servers for The Webber. Playwright (local, no auth) gives the analyst/evaluator live-page navigation and the critic rendered review. Magic (21st.dev) and Composio (Apify/fal) are session/user-level and used as available.",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    }
+  }
+}
