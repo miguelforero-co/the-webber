@@ -9,6 +9,8 @@ description: Use after the owner picks a bench direction, to lock the project's 
 
 **The lock gate** (every value traces to a FRESH ingested token; `direction-specimen.html` rendered and looked at; checked vs the owner's slop-tells): `doctrine/gates.md` GATE 2 — build is BLOCKED until it passes. **The owner's sourcing laws** (type love/ban lists, palette construction, hero law, the ONE iconic element): `criterion/profiles/<owner>/{criterion,type-rules,color-rules}.md` (the award-bar hero law and split-hero ban live in `criterion.md`).
 
+**`direction.md` records the project's DECISIONS + their reference sources ONLY** (`doctrine/principles.md` #8). Do NOT restate harness laws, ratified tells, detector rule names, gates, or enforcement language inside it — those live in the harness and apply automatically. The Anti-list names this project's concrete nearest-attractors as design intent (e.g. "not a text-left/image-right hero"), never as a recitation of the blocklist or "(ratified tell)". A system law repeated in a project artifact is the duplication this harness exists to kill.
+
 ## Contract — write `$WORKSPACE/<project>/direction.md`
 ```markdown
 ---

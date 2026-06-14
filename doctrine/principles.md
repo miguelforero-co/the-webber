@@ -12,7 +12,7 @@
 7. **The owner's calibration outranks everything.** The active `criterion/profiles/<owner>/` is law over any reference-derived rule.
 
 **New (from the SOTA research — see `research/`):**
-8. **Single source of truth.** Every fact lives in exactly one file; the smallest set of high-signal tokens. LLM recall degrades as context grows ("context rot") — duplication is not thoroughness, it is drift waiting to happen.
+8. **Single source of truth — instructions live in the harness, NOT in projects.** Every fact lives in exactly one file; the smallest set of high-signal tokens. **Project artifacts (`$WORKSPACE/<project>/`: brief, assessment, direction, etc.) hold the project's CONTENT and DECISIONS only — never restate a harness law, ratified tell, detector rule name, gate, or enforcement detail.** Those live in `doctrine/`, `criterion/`, the skills and the engine, and apply automatically. A direction.md states "palette: #xxxxxx, source: <fresh reference>" — not "avoid coral because it is a ratified tell." (Owner law, 2026-06-14: "en los proyectos no van instrucciones, van en el harness.") LLM recall degrades as context grows ("context rot") — duplication is drift waiting to happen.
 9. **Stable doctrine ≠ live state.** Different lifecycles, different folders (`doctrine/` vs `state/`). No scratch notes in doctrine; no doctrine buried in state.
 10. **Progressive disclosure.** The always-on context (`CLAUDE.md`) is a lean index; skills and agent contracts are thin and link to depth that loads on demand. More lines ≠ better instructions.
 11. **Roles by capability, not model.** (`doctrine/orchestration.md`.)
