@@ -30,22 +30,10 @@ Endpoints that take image input: `openai/gpt-image-2` (edit/reference), `fal-ai/
 ## fal schema notes (verified 2026-06-12 — saves a 422 round-trip)
 `openai/gpt-image-2` via fal queue: `image_size` is an ENUM — `square_hd · square · portrait_4_3 · portrait_16_9 · landscape_4_3 · landscape_16_9 · auto` (never "1024x1024") · `quality`: low/medium/high · async queue always; results fetched with the same model_id + request_id.
 
-## Shared illustration LANGUAGE across the set (Miguel, 2026-06-12 — criteria refs)
-A site's imagery must read as ONE family even when it spans many sections. Miguel's liked examples:
-- **orchid blog** — every article card carries an image, all in the same beautiful style; the *consistency* is what reads as quality.
-- **arcade** — a bento of product images treated as **extracted UI elements** in one consistent style (UI fragments as imagery).
-- **runlayer** — a per-section illustration system: the "tools" section, the "enterprise-grade security" section etc. EACH has its own illustration treatment, but ALL share one visual language (line weight, palette, perspective, grain).
-Principle: **per-section variety is allowed, but the whole set shares a defined language** (one style.json governs stroke/palette/perspective/finish). This is the POSITIVE inverse of the slop-tell "recurrence of the same resource = lack of criterion": consistency-of-language ≠ repetition-of-asset. The illustration phase declares this language once; critique checks every section's imagery against it.
+## Shared illustration LANGUAGE across the set (HOW — neutral principle)
+A site's imagery must read as ONE family even when it spans many sections. **Principle: per-section variety is allowed, but the whole set shares a defined language** — one `style.json` governs stroke/palette/perspective/finish. This is the POSITIVE inverse of the slop-tell "recurrence of the same resource = lack of criterion": consistency-of-language ≠ repetition-of-asset. The illustration phase declares the language once (stolen FRESH from this project's bench, never carried over); critique checks every section's imagery against it.
+
+Generic composite pipeline (when an organic/photographic element sits on a designed ground): read the bench reference → extract its prompt via multimodal breakdown → generate → background-remove → composite on a code-built ground (e.g. a gradient/shader stack). Prefer building crisp UI/cards in code; reserve generation for the organic/photographic layer.
 
 ## Deployment rule
 direction.md's Imagery section MUST name which tiers the project uses and why. Critique checks delivered imagery against the declared tiers.
-
-## UI-vignette over grainy living gradient (Miguel's illustration language, criteria 2026-06-12)
-His references (ronda 3): a floating white UI card (mini dashboard, cursor, rounded corners) with an
-agent-chip caption pill ("Let me pull up…"), sitting on a GRAINY animated gradient ground; and the
-photo-chip-over-card persona/testimonial treatment (taito). His pipeline, verbatim: "leer la referencia →
-extraer el prompt → promptear → extraer el fondo → ponerla sobre un shader de gradiente sobre un fondo
-de color." Implementation notes (criteria): the vignette UI is often CRISPER built in code (HTML/CSS card +
-cursor + chip) placed over a `.illo-ground` (iridescent radial stack + feTurbulence grain + slow drift);
-generation is for organic/photographic elements, then background-removed and composited on the same ground.
-Testimonials: circular photo chip overlapping a quiet card with name + role + company, never a bare quote.
