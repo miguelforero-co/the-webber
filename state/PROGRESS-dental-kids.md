@@ -4,10 +4,11 @@
 - **Workspace:** ../webber-projects/dental-kids
 - **Validation role:** the playful/warm/illustration-led pole of the 4-context generalization test.
 - **Status:** RUNNING (brief approved)
-- **Phase:** brief done — next: assessment
+- **Phase:** assessment done — next: bench
 - **Premise:** BRAVA — pediatric dental clinic as a brave little expedition; an illustrated explorer world + small character cast; two-audience (anxious parent buying calm + delighted kid).
 
 ## Gates passed
 - [x] brief — approved 2026-06-14 (synthetic validation brief) (`../webber-projects/dental-kids/brief.md`)
+- [x] assessment — 2026-06-14 — from scratch; stack: Astro + React islands (motion + booking); imagery LEAD = illustration system (`../webber-projects/dental-kids/assessment.md`)
 
 <!-- The orchestrator writes `gate-pending: <phase> | <projectPath>` here when advancing a phase; the Stop hook (gate-guard) verifies it. -->
