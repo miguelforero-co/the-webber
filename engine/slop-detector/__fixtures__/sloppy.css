@@ -1,6 +1,7 @@
 :root {
   --accent: #f59e0b;
   --brand: #2563eb;
+  --brave: #ff6b3d; /* Claude-coral family as a brand color — famous-brand-palette tell */
 }
 body {
   font-family: Inter, sans-serif;

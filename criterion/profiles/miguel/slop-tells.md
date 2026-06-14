@@ -24,6 +24,7 @@ Sources: Miguel's professional criterion; Anthropic frontend-design skill blockl
 - Evenly-distributed timid palettes — no dominant color, no committed accent.
 - **Vibecode palette: one saturated cobalt/indigo accent on navy/near-black** (proposed — criteria, 2026-06-12, Miguel: "la paleta es de vibecode"). The default "AI startup" scheme tools reach for. A palette is only allowed if every value traces to an analyzed reference — never a default-feeling cobalt-on-navy.
 - **Amber / rust / burnt-orange as the "safe" accent** (proposed — criteria, 2026-06-12, Miguel: "odié el amber, es típico de Claude"). Amber is Anthropic/Claude's own brand color and the model's default reach — it reads as AI-generated. Don't pick it unless an analyzed reference demands it; it is NOT a neutral choice.
+- **Famous-brand palette clone — esp. cream + coral (Anthropic/Claude's own identity)** (RATIFIED — dental-kids/BRAVA v1, 2026-06-14, Miguel: "el color base es el coral de Claude"). Reaching for a recognizable brand's palette (Anthropic cream+coral, Spotify green, Stripe purple…) reads as derivative AND as the model painting itself. The coral family (#D97757/#CC785C/#FF6B3D…) as a base/accent is the specific reach to avoid; mechanically flagged by `engine/slop-detector` (`claude-coral-palette`). Every palette value must trace to a FRESH analyzed reference, never a famous brand or a model default.
 
 ## Layout tells
 

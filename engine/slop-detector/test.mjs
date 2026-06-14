@@ -21,6 +21,8 @@ check("sloppy: catches vibecode-cobalt-navy", ids.has("vibecode-cobalt-navy"));
 check("sloppy: catches emoji-in-markup", ids.has("emoji-in-markup"));
 check("sloppy: catches generic-microcopy", ids.has("generic-microcopy"));
 check("sloppy: catches trusted-by-bar", ids.has("trusted-by-bar"));
+check("sloppy: catches em-dash-in-copy (—  in the h1 text node)", ids.has("em-dash-in-copy"));
+check("sloppy: catches claude-coral-palette (--brave:#ff6b3d)", ids.has("claude-coral-palette"));
 check("sloppy: has at least one critical", sloppy.criticals > 0);
 
 // 2) Clean fixtures must pass with zero findings.

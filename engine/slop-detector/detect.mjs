@@ -53,6 +53,29 @@ const RULES = [
     test: (l) => /(--accent|--brand|--primary|accent-color)\s*:\s*(#f59e0b|#fbbf24|#d97706|#f0b429|\bamber\b)/i.test(l),
   },
   {
+    id: "claude-coral-palette",
+    severity: "critical",
+    why: "Coral/rust accent in Anthropic's brand family (esp. with a cream ground) reads as a clone of Claude's own identity — a famous-brand-palette tell (Miguel ratified, BRAVA v1: 'el color base es el coral de Claude').",
+    // Anthropic coral family + the near-neighbours an AI reaches for, assigned to a brand/accent/base var.
+    test: (l) => /(--accent|--brand|--primary|--brave|--bg|--base|--field|--ground|accent-color|background)\s*:\s*(#d97757|#cc785c|#c96442|#c15f3c|#bd5d3a|#ff6b3d|#f4795b|#e2552b|#e2562b|#ff7a4d|#fb7a59|\bcoral\b)/i.test(l),
+  },
+  {
+    id: "em-dash-in-copy",
+    severity: "critical",
+    why: "Em-dash (—) in visible copy is a ratified AI prose tell — slop-tells.md. (Markup text nodes only; code/CSS comments exempt.)",
+    test: (l, ext) => {
+      if (![".html", ".htm", ".tsx", ".jsx", ".astro", ".svelte", ".vue"].includes(ext)) return false;
+      if (!/—/.test(l)) return false;
+      if (/^\s*<!--/.test(l)) return false;                 // HTML comment — not shipped copy
+      if (/\/\*|\*\/|^\s*\*|\/\//.test(l)) return false;     // CSS/JS comment inside <style>/<script> — not copy
+      // em-dash inside a markup text node (reliable across .html and components):
+      if (/>[^<>]*—[^<>]*</.test(l)) return true;
+      // bare JSX/text line (components only; .html copy always lives inside tags). Exempt code-looking lines.
+      if (ext !== ".html" && ext !== ".htm" && !/[{};=]/.test(l) && /\p{L}/u.test(l)) return true;
+      return false;
+    },
+  },
+  {
     id: "vibecode-cobalt-navy",
     severity: "major",
     why: "One saturated cobalt/indigo accent on navy/near-black — the default 'AI startup' scheme — slop-tells.md (Miguel ratified).",
@@ -133,7 +156,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (asJson) {
     console.log(JSON.stringify(result, null, 2));
   } else if (!result.findings.length) {
-    console.log(`SLOP-DETECTOR: clean (${result.filesScanned} files scanned). Note: structural tells (three-card, split hero) and prose tells (em dashes in copy) are the critic agent's job on RENDERED text, not this static backstop.`);
+    console.log(`SLOP-DETECTOR: clean (${result.filesScanned} files scanned). Em-dashes in copy and the Claude-coral palette are now caught here; STRUCTURAL/spatial tells (split hero, three-card row, generic centered hero) and famous-brand palette CLONES beyond the known hexes remain the critic agent's job on RENDERED pixels.`);
   } else {
     for (const f of result.findings) console.log(`  [${f.severity}] ${f.id} — ${f.file}:${f.line}\n    ${f.snippet}\n    → ${f.why}`);
     console.log(`\nSLOP-DETECTOR: ${result.findings.length} tell(s), ${result.criticals} critical. (${result.filesScanned} files)`);

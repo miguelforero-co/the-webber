@@ -9,8 +9,11 @@ description: Use when a build (full or per-section batch) is ready for review, b
 
 **A critique without fresh, rendered review is invalid.** First action: `node scripts/capture.ts --url <dev-url> --name final-<n> --out $WORKSPACE/<project>/critiques/captures/` (+ per-page for multipage). The evaluator navigates the LIVE page (Playwright), not just static shots.
 
-## Pass A — Anti-slop (`critic` agent)
-Dispatch with fresh captures + `criterion/profiles/<owner>/slop-tells.md`. Writes `critiques/slop-report-<n>.md`, PASS/FAIL (FAIL if any critical). See `.claude/agents/critic.md`.
+## Pass A0 — Deterministic detector (runs FIRST, must be clean)
+`node engine/slop-detector/detect.mjs $WORKSPACE/<project>/site` — zero criticals REQUIRED before Pass A. It mechanically catches banned fonts/colors, emoji, **em-dashes in copy, and the Claude-coral / famous-brand palette**. Any critical → back to build, do not proceed. (The cheap backstop the BRAVA-v1 false-PASS proved we needed.)
+
+## Pass A — Anti-slop (`critic` agent — a SEPARATE dispatch, never self-certified)
+Dispatch the `critic` agent with fresh captures + `criterion/profiles/<owner>/slop-tells.md` + the project's `direction.md`. **The orchestrator/builder may NOT do this pass itself** — a PASS only counts when the dispatched, skeptical critic emits it with its **mandatory checklist filled** (hero-not-split · no famous-brand palette · no em-dashes · EVERY `direction.md` anti-list item verified absent · the rest of the blocklist). Writes `critiques/slop-report-<n>.md`, PASS/FAIL (FAIL if any critical). See `.claude/agents/critic.md`. In autonomous (`/webber`) runs this dispatch is the stand-in for the owner's eye — skipping it or self-grading is the exact GATE-4 failure mode (BRAVA v1).
 
 ## Pass B — The evaluator loop (the core engine)
 The generator-evaluator loop (`engine/evaluator/`): a separate skeptical evaluator scores the build against the weighted 4-criterion rubric (`criterion/profiles/<owner>/rubric.md`) navigating the live page; the deterministic slop-detector (`engine/slop-detector/`) runs; iterate, keeping all versions and selecting the best by pairwise comparison, until every criterion clears its threshold. The rubric is CONTEXT-RELATIVE (judge fit-to-brief, not universal taste) and the judge-reliability mitigations are LAW (`research/vlm-critique.md`: separate-passes per viewport, 2× crops for type, pairwise WOW, reasoning-before-scores, WOW≤2 escalates to the human). The orchestrator owns the craft read personally.
