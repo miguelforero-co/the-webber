@@ -10,7 +10,7 @@ Runs when the brief/assessment says **brand scope = create** (no wordmark/identi
 **The work is dispatched to the `brand` maker** (`.claude/agents/brand.md`, anchoring — the orchestrator reviews the kit before anything consumes it). Packaging/product shots go to the `product-photographer` maker. This skill is the phase procedure; the brand laws live in `criterion/profiles/<owner>/criterion.md` and the prompting playbook in `research/brand-prompting.md` — linked, not restated.
 
 ## 0. Reference the brand world FRESH (nothing assumed current)
-Brand references are hunted fresh too — The Dieline / BP&O / Brand New / Fonts-in-Use brand tags (`library/sources.md`), plus the owner's isotype hunting ground (Dribbble/Pinterest/Behance "startup logo"). Re-verify any library brand pattern against live sources. The bench's analyzed references inform the brand world, but the mark territory gets its own look.
+Brand references are hunted fresh too — The Dieline / BP&O / Brand New / Fonts-in-Use brand tags (`primitives/sources.md`), plus the owner's isotype hunting ground (Dribbble/Pinterest/Behance "startup logo"). Never reach for a remembered brand pattern — source it live each project. The bench's fresh analyzed references inform the brand world, but the mark territory gets its own look.
 
 ## 1. Wordmark + isotype direction (2-3 options, each citing its reference lineage)
 Typeface, weight, case, tracking, any modification. The owner's isotype style: "abstracción de la inicial, muy vectorial, muy plano" (`criterion/profiles/<owner>/criterion.md`).

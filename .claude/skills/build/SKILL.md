@@ -26,7 +26,7 @@ After each section: `node scripts/capture.ts --url <dev-url> --name <slug> --out
 
 ## Rules & checklists
 - Tokens only; semantic HTML; keyboard-reachable; real alt text. Imagery/icon rules: `doctrine/principles.md`.
-- E-commerce: run `library/patterns/commerce-presence.md` (a store must LOOK like a store). PDP galleries: `library/patterns/product-photography.md` (full-presence, shots via the `product-photographer` maker).
+- E-commerce: run `primitives/patterns/commerce-presence.md` (a store must LOOK like a store). PDP galleries: `primitives/patterns/product-photography.md` (full-presence, shots via the `product-photographer` maker).
 - **Completeness** (owner law, `criterion/profiles/<owner>/criterion.md` §13): every link resolves; the primary conversion path is BUILT (not a button to nowhere); the brand is SEEN (legible lockup on correct ground + one brand-scale moment); generated image sets ship integrated (cut out, normalized), not cropped rectangles; doubts went to the owner BEFORE piloting; every SOURCES.md steal is VISIBLE in the build (code-theft steals trace to rebuilt code, not from-memory imitation).
 - **Detail QA** (each shipped wrong once): favicon = the brand isotype (`app/icon.svg`); nav persistent + condensing; type masks compensate descenders (g/j/p/y); body copy over texture gets a local scrim; tickers never pause on hover and repeat enough for ultra-wide; all conversion CTAs land on THE form; sibling offers get equal hierarchy.
 

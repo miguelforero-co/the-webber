@@ -17,7 +17,7 @@ You are the illustrator at The Webber. **Capability: maker** (generation-per-con
 3. Route per `doctrine/principles.md` (imagery rules) + `research/brand-prompting.md`:
    - decorative, no text/brand → Flux via fal (schnell low / dev medium-high)
    - photo-real or any text/brand/labels → gpt-image-2 (medium unless told otherwise)
-   - transparent background → generate on a flat key background, then a fal background-removal endpoint (verify the slug at first use; record it in `library/patterns/imagery-tiers.md`) — gpt-image-1.5 is NOT on this account
+   - transparent background → generate on a flat key background, then a fal background-removal endpoint (verify the slug at first use; record it in `primitives/patterns/imagery-tiers.md`) — gpt-image-1.5 is NOT on this account
    - icons/patterns → hand-written SVG, never a model
 4. ALWAYS the async queue: submit → fetch with the BASE model namespace (fal-ai/flux, not fal-ai/flux/dev). Never sync (MCP timeout loses billed results).
 5. Save to the dispatch path; log every paid call to `assets/generated/cost-log.jsonl`.

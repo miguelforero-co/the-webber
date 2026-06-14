@@ -10,10 +10,10 @@ A standalone, model-agnostic, designer-agnostic agent that produces award-grade 
 | `webber.config.json` | `$WORKSPACE` output path, active criterion profile, model-table pointer |
 | `doctrine/` | **Stable doctrine** (changes rarely): `pipeline.md` · `gates.md` · `orchestration.md` · `principles.md` — one source of truth per fact |
 | `criterion/profiles/<owner>/` | **Taste as a loadable profile** — the owner's criterion in one place (base profile: `miguel`) |
-| `library/` | **Primitives only** — neutral HOW (`patterns/`), the hunt map (`sources.md`), `INDEX.md`. NOT a reference corpus: references are hunted FRESH per project (no accumulation = no bias). |
+| `primitives/` | **Primitives only** — neutral HOW (`patterns/`), the hunt map (`sources.md`), `INDEX.md`. NOT a reference corpus: references are hunted FRESH per project (no accumulation = no bias). |
 | `engine/` | The thin code layer: `evaluator/` (generator-evaluator loop), `slop-detector/` (deterministic linter), `verify/` (per-phase verifiers) |
 | `.claude/` | Native discovery homes: `skills/` (phase procedures, thin) · `agents/` (capability-based contracts) · `hooks/` (gate enforcement) |
-| `scripts/` | Deterministic mechanics: capture · extract · hunt · motion-capture · mech-check · library-index |
+| `scripts/` | Deterministic mechanics: capture · extract · hunt · motion-capture · mech-check · primitives-index |
 | `research/` | Cited research backing the design |
 | `state/` | **Live state** (the only volatile docs): `STATE.md` · `roadmap.md` · `runs/` (history) |
 | `$WORKSPACE/<project>/` | **The websites — outside this organism**: brief, assessment, fresh `bench/`, direction, motion, SOURCES, `site/`, critiques |

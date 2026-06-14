@@ -17,7 +17,7 @@ Before hunting, decide what this project actually needs. Read the brief + assess
 **This is CONDITIONAL on the project.** A consultancy has no packaging or product-photography; a SaaS has no packaging; a one-pager may not need illustration. Only hunt the dimensions this project's downstream phases will actually consume. Write the required list at the top of `bench-directions.md` — it defines what GATE 1 must cover.
 
 ## 1. Freshness sweep (mandatory — `doctrine/principles.md` #6)
-Where good references live NOW changes constantly. One pass over current design forums/galleries/communities to refresh the hunt map; one targeted "did a new tool/technique appear for what this project needs?" search. Start from `library/sources.md` (the owner's source list) and update its statuses. Minutes, not a phase. There are no "library candidates to re-verify" — every reference is hunted fresh.
+Where good references live NOW changes constantly. One pass over current design forums/galleries/communities to refresh the hunt map; one targeted "did a new tool/technique appear for what this project needs?" search. Start from `primitives/sources.md` (the owner's source list) and update its statuses. Minutes, not a phase. There are no "library candidates to re-verify" — every reference is hunted fresh.
 
 ## 2. The 3-ring hunt (fresh, wide, every project)
 Skim dozens cheaply (gallery thumbnails, quick fetches; `scripts/hunt.ts` for fold-only boards) across **three concentric rings**, then ingest the 6-8 WINNERS that best cover the required dimensions:
@@ -35,7 +35,7 @@ Fresh references live with the project, NEVER in this organism (no accumulation)
 - **Code-theft (standard when motion/shader/3D is the value):** fetch the live JS bundles (curl/Playwright/Apify for bot-walled sites), identify the stack, extract the rebuildable technique (`doctrine/pipeline.md` §B, dimension 2).
 - Then ONE `analyst` per site writes the 5-dimensional `analysis.md` into that site's folder (`.claude/agents/analyst.md`). Agents write incrementally; the orchestrator verifies file existence at each completion.
 
-Component & motion benchmark (every project): pull component-level patterns (Magic MCP / 21st.dev, shadcn, React Bits — `library/sources.md`) for the specific components the site needs; audit anything stolen against the owner's `slop-tells.md` BEFORE it enters the project.
+Component & motion benchmark (every project): pull component-level patterns (Magic MCP / 21st.dev, shadcn, React Bits — `primitives/sources.md`) for the specific components the site needs; audit anything stolen against the owner's `slop-tells.md` BEFORE it enters the project.
 
 ## 4. Synthesis → findings BY BUILD-DIMENSION (orchestrator, main loop — never delegated)
 Read every analysis. Write `$WORKSPACE/<slug>/bench-directions.md` (project root; the per-site ingests stay in `bench/refs/`):

@@ -5,7 +5,7 @@ description: Use when a project's direction calls for custom illustration or ima
 
 # Illustration — steal a style, systematize it, generate consistently
 
-Imagery tiers and the transparency pipeline: `library/patterns/imagery-tiers.md`. Routing + key laws: `doctrine/principles.md` (imagery rules) + `research/brand-prompting.md`.
+Imagery tiers and the transparency pipeline: `primitives/patterns/imagery-tiers.md`. Routing + key laws: `doctrine/principles.md` (imagery rules) + `research/brand-prompting.md`.
 
 ## Modes
 - **Spot iconography (tier 2):** small transparent illustrations used like icons — generate per style.json on a flat key background, then background-removal (verify slug at first use). Always transparent PNG, consistent set.
@@ -24,4 +24,4 @@ Dispatch with style.json + the subject list from build's content gaps. See `.cla
 ## 4. Consistency critique (orchestrator)
 Lay the set side by side; score each image against style.json field by field. Outliers → regenerate with the deviation named in the negative constraints. Ships only when it reads as one hand. Every set also ships cutout-at-icon-scale versions, used loose in sections — never only framed photos.
 
-Promote successful styles to `library/patterns/illustration-<name>.json` during retro.
+A project's illustration `style.json` is aesthetic memory — it stays with the project in `$WORKSPACE/<project>/`, NOT promoted into the organism (a stored style biases future projects; the flow-fix forbids it). Only a NEUTRAL technique learned here (e.g. a background-removal endpoint that worked) goes to `primitives/patterns/imagery-tiers.md`.

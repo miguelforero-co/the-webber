@@ -12,7 +12,7 @@ Small illustrated pieces (60-200px) used like icons: feature spots, empty states
 
 ## Tier 3 — Product shots
 Physical products (packaging, devices, merch) photographed: `openai/gpt-image-2` medium, brand text rendered IN the image. Consistent studio/light language across the set, specified like a photo brief (lens feel, surface, shadows).
-**REVISED (cafe-la-pepita retro):** (a) prompts derive from a multimodal BREAKDOWN of award-winning category references (Dieline/BP&O) — generic prompts produce information-poor packs; (b) the first approved render is the CANONICAL anchor — all other shots in the set are image-to-image on that anchor (text-only re-description drifts the design); (c) sets are DRESSED (props as tokens: beans, fruit, textiles). Owner: `.claude/agents/product-photographer.md`. Full law: library/patterns/product-photography.md.
+**REVISED (cafe-la-pepita retro):** (a) prompts derive from a multimodal BREAKDOWN of award-winning category references (Dieline/BP&O) — generic prompts produce information-poor packs; (b) the first approved render is the CANONICAL anchor — all other shots in the set are image-to-image on that anchor (text-only re-description drifts the design); (c) sets are DRESSED (props as tokens: beans, fruit, textiles). Owner: `.claude/agents/product-photographer.md`. Full law: primitives/patterns/product-photography.md.
 
 ## Tier 4 — Product UI imagery
 Dashboards/app screens. Two grades: (a) HTML-built mock in-page (cifra pattern — crisp, responsive, free), (b) **rich composed product scenes** — the HTML mock screenshot composited or a gpt-image-2 render of the device-in-context when the scene needs atmosphere. Prefer (a) for the fold, (b) for secondary storytelling.

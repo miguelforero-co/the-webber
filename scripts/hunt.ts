@@ -11,7 +11,7 @@ import { join } from "node:path";
 const i = process.argv.indexOf("--urls");
 const urls = i >= 0 ? process.argv[i + 1].split(",").filter(Boolean) : [];
 const oi = process.argv.indexOf("--out");
-const outDir = oi >= 0 ? process.argv[oi + 1] : "library/hunts/latest";
+const outDir = oi >= 0 ? process.argv[oi + 1] : "primitives/hunts/latest";
 if (!urls.length) {
   console.error("Usage: node scripts/hunt.ts --urls <url1,url2,...> [--out <dir>]");
   process.exit(1);

@@ -67,7 +67,6 @@ Freshness note (2026-06-11, cafe-la-pepita sweep): CSS scroll-driven animations 
 | animations.dev (Emil Kowalski) | taste-led motion course/examples |
 | Motion (motion.dev) | React/JS animation library + docs |
 | Awwwards site-of-the-day breakdowns | how award sites use motion sparingly |
-| Linear/Mercury analyses (library) | restraint as motion language |
 
 ### Generative / shader references (Miguel's law, 2026-06-12: "cosas tan importantes como un shader, busca SIEMPRE referencias buenas antes de construir a pulso")
 NEVER hand-roll a shader / generative hero / complex interaction from memory. Source a good reference implementation first, steal the technique, then adapt. Galleries to mine BEFORE writing any GLSL/WebGL/canvas protagonist:
@@ -79,7 +78,7 @@ NEVER hand-roll a shader / generative hero / complex interaction from memory. So
 | pmndrs drei + R3F examples (docs.pmnd.rs) | React-native Three helpers (MeshTransmission, shaderMaterial, points) |
 | Spline community (spline.design) | no-code 3D scenes, exportable, good for hero protagonists |
 | Codepen (search by technique) | isolated canvas/shader effects to read and adapt |
-| Awwwards + monopo/augen analyses (library) | how studios deploy a generative protagonist WITH restraint |
+| Awwwards generative SOTD | how studios deploy a generative protagonist WITH restraint (hunt fresh examples each project) |
 Rule: the motion.md spec must cite the reference implementation(s) the protagonist derives from — same as direction.md cites palette/type references.
 
 ## Editorial type/color sources (human criterion)
