@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criteria — Color (paletica)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--g:'Hanken Grotesk',sans-serif;--m:'Spline Sans Mono',monospace;
+    --linen:#F2F1EC;--ink:#161310;--grey:#5C564C;--hair:#DBD8CF;--engine:#0C0E16;--ondark:#E9ECF2;--ehair:#23283A;}
+  html{-webkit-font-smoothing:antialiased;}
+  body{background:var(--linen);color:var(--ink);font-family:var(--g);}
+  .wrap{max-width:1180px;margin:0 auto;padding:48px 56px;}
+  h1{font-size:30px;font-weight:600;letter-spacing:-.02em;}
+  .lead{max-width:760px;margin-top:14px;color:var(--grey);font-size:15px;line-height:1.6;}
+  .lead b{color:var(--ink);}
+  .setblk{margin-top:46px;padding-top:34px;border-top:1px solid var(--hair);}
+  .setname{font-size:20px;font-weight:600;}
+  .setname .k{font-family:var(--m);font-size:12px;color:var(--grey);margin-left:12px;}
+  .setdesc{color:var(--grey);font-size:14px;margin-top:6px;max-width:680px;line-height:1.55;}
+  .swrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px;}
+  .sw{border-radius:12px;height:108px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;}
+  .sw .dom{font-family:var(--m);font-size:11px;opacity:.92;}
+  .sw .nm{font-size:13px;font-weight:600;}
+  .sw .hx{font-family:var(--m);font-size:11px;opacity:.9;}
+  /* applied: notation on linen */
+  .applied{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .card{border:1px solid var(--hair);border-radius:14px;padding:22px;}
+  .card.dark{background:var(--engine);border-color:var(--ehair);}
+  .clabel{font-family:var(--m);font-size:10.5px;letter-spacing:.04em;color:var(--grey);margin-bottom:16px;}
+  .card.dark .clabel{color:#6E7A99;}
+  .pills{display:flex;gap:10px;flex-wrap:wrap;}
+  .pill{font-family:var(--m);font-size:13px;border:1px solid var(--hair);border-radius:7px;padding:8px 13px;color:var(--ink);display:flex;align-items:center;gap:8px;}
+  .card.dark .pill{border-color:var(--ehair);color:var(--ondark);}
+  .dot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+  .grad{height:14px;border-radius:8px;margin-top:18px;}
+  .fieldnote{font-family:var(--m);font-size:11px;color:var(--grey);margin-top:14px;}
+  .card.dark .fieldnote{color:#6E7A99;}
+  /* engine field dots colored */
+  .field{display:flex;gap:5px;align-items:flex-end;height:40px;margin-top:14px;}
+  .field i{display:block;width:5px;border-radius:1px;}
+  footer{margin-top:50px;padding-top:30px;border-top:1px solid var(--hair);font-family:var(--m);font-size:12px;color:var(--grey);line-height:1.8;}
+  footer b{color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Criteria — un poquito de color (paletica por agente)</h1>
+  <p class="lead">El color <b>codifica el catálogo</b>: cada agente/industria tiene su hue. Vive en la notación, en los nodos del campo de criterio y en la imagen de cada agente. El resto del sitio sigue <b>marfil + ink + motor</b> — el color es acento con significado, no relleno. Dos candidatas: una tipo <b>Slack</b> (hues distintos), una tipo <b>Gemini</b> (familia en gradiente).</p>
+
+  <!-- SET A : SLACK-like distinct -->
+  <div class="setblk">
+    <div class="setname">Paleta A — Espectro de dominios <span class="k">tipo Slack · hues distintos</span></div>
+    <div class="setdesc">Cuatro hues vibrantes pero afinados para asentarse en el marfil y brillar en el motor. Cada uno = una unidad de negocio. Legible y memorable, color-codificado.</div>
+    <div class="swrow">
+      <div class="sw" style="background:#3D4EE0"><div class="dom">criteria^LEGAL</div><div><div class="nm">Indigo</div><div class="hx">#3D4EE0</div></div></div>
+      <div class="sw" style="background:#13A07A"><div class="dom">criteria^FISCAL</div><div><div class="nm">Emerald</div><div class="hx">#13A07A</div></div></div>
+      <div class="sw" style="background:#7B5CF0"><div class="dom">criteria^DATA</div><div><div class="nm">Violet</div><div class="hx">#7B5CF0</div></div></div>
+      <div class="sw" style="background:#EC5A6E"><div class="dom">criteria^DISEÑO</div><div><div class="nm">Rose</div><div class="hx">#EC5A6E</div></div></div>
+    </div>
+    <div class="applied">
+      <div class="card">
+        <div class="clabel">sobre marfil — notación</div>
+        <div class="pills">
+          <span class="pill"><span class="dot" style="background:#3D4EE0"></span>criteria^LEGAL</span>
+          <span class="pill"><span class="dot" style="background:#13A07A"></span>criteria^FISCAL</span>
+          <span class="pill"><span class="dot" style="background:#7B5CF0"></span>criteria^DATA</span>
+          <span class="pill"><span class="dot" style="background:#EC5A6E"></span>criteria^DISEÑO</span>
+        </div>
+        <div class="fieldnote">el dot = el dominio. Texto sigue en ink, color mínimo.</div>
+      </div>
+      <div class="card dark">
+        <div class="clabel">en el cuarto-motor — campo de criterio</div>
+        <div class="pills">
+          <span class="pill"><span class="dot" style="background:#5B6BFF"></span>criteria^LEGAL</span>
+          <span class="pill"><span class="dot" style="background:#2BCB98"></span>criteria^DATA</span>
+        </div>
+        <div class="field">
+          <i style="height:30%;background:#5B6BFF"></i><i style="height:60%;background:#5B6BFF"></i><i style="height:90%;background:#5B6BFF"></i>
+          <i style="height:40%;background:#2BCB98"></i><i style="height:80%;background:#2BCB98"></i>
+          <i style="height:55%;background:#9B82FF"></i><i style="height:95%;background:#9B82FF"></i>
+          <i style="height:45%;background:#FF7A8C"></i><i style="height:70%;background:#FF7A8C"></i>
+        </div>
+        <div class="fieldnote">los puntos del campo se tiñen por agente (más brillantes en oscuro).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SET B : GEMINI-like gradient family -->
+  <div class="setblk">
+    <div class="setname">Paleta B — Familia en gradiente <span class="k">tipo Gemini · espectro cohesivo</span></div>
+    <div class="setdesc">Un espectro continuo azul→violeta→coral. Los dominios toman paradas del mismo gradiente, así que el conjunto se siente UNO. El campo de criterio puede correr el gradiente entero. Más premium/unificado, menos “4 colores sueltos”.</div>
+    <div class="swrow">
+      <div class="sw" style="background:#4F7BF7"><div class="dom">criteria^LEGAL</div><div><div class="nm">Azure</div><div class="hx">#4F7BF7</div></div></div>
+      <div class="sw" style="background:#7B6AF0"><div class="dom">criteria^FISCAL</div><div><div class="nm">Iris</div><div class="hx">#7B6AF0</div></div></div>
+      <div class="sw" style="background:#A964D9"><div class="dom">criteria^DATA</div><div><div class="nm">Orchid</div><div class="hx">#A964D9</div></div></div>
+      <div class="sw" style="background:#E2698E"><div class="dom">criteria^DISEÑO</div><div><div class="nm">Coral</div><div class="hx">#E2698E</div></div></div>
+    </div>
+    <div class="grad" style="background:linear-gradient(90deg,#4F7BF7,#7B6AF0,#A964D9,#E2698E)"></div>
+    <div class="applied">
+      <div class="card">
+        <div class="clabel">sobre marfil — notación</div>
+        <div class="pills">
+          <span class="pill"><span class="dot" style="background:#4F7BF7"></span>criteria^LEGAL</span>
+          <span class="pill"><span class="dot" style="background:#7B6AF0"></span>criteria^FISCAL</span>
+          <span class="pill"><span class="dot" style="background:#A964D9"></span>criteria^DATA</span>
+          <span class="pill"><span class="dot" style="background:#E2698E"></span>criteria^DISEÑO</span>
+        </div>
+        <div class="fieldnote">los dots salen del mismo gradiente → conjunto cohesivo.</div>
+      </div>
+      <div class="card dark">
+        <div class="clabel">en el cuarto-motor — campo + gradiente</div>
+        <div class="grad" style="background:linear-gradient(90deg,#5E88FF,#8E7CFF,#C07AEC,#FF85A6);margin-top:0"></div>
+        <div class="field">
+          <i style="height:30%;background:#5E88FF"></i><i style="height:60%;background:#5E88FF"></i>
+          <i style="height:50%;background:#8E7CFF"></i><i style="height:85%;background:#8E7CFF"></i>
+          <i style="height:55%;background:#C07AEC"></i><i style="height:95%;background:#C07AEC"></i>
+          <i style="height:45%;background:#FF85A6"></i><i style="height:75%;background:#FF85A6"></i>
+        </div>
+        <div class="fieldnote">el campo puede correr el espectro completo (Gemini-style).</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <b>¿Cuál paletica?</b> A (Slack, hues distintos) · B (Gemini, gradiente cohesivo) · o un ajuste (más/menos saturada, otros hues, dejar 1 fuera).<br>
+    Regla que mantengo: el color es <b>acento con significado</b> (= dominio del agente), nunca relleno. Dominante sigue marfil + ink + motor. Con tu pick actualizo direction.md/BRAND.md y cerramos Checkpoint 2.
+  </footer>
+</div>
+</body>
+</html>

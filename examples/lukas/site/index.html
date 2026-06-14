@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lukas — tus lucas, en orden y con flow</title>
+  <meta name="description" content="Lukas es la app colombiana para rastrear tus lucas sin pena: metas con parceros, rachas de ahorro y cero lenguaje de banco.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#que-hace">Ir al contenido</a>
+
+  <!-- Marquee ticker: period artifact #1 -->
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>★ TUS LUCAS EN ORDEN ★ SIN LENGUAJE DE BANCO ★ METAS CON PARCEROS ★ RACHAS DE AHORRO ★ HECHO EN COLOMBIA ★&nbsp;</span>
+    <span>★ TUS LUCAS EN ORDEN ★ SIN LENGUAJE DE BANCO ★ METAS CON PARCEROS ★ RACHAS DE AHORRO ★ HECHO EN COLOMBIA ★&nbsp;</span>
+  </div></div>
+
+  <header class="site-head">
+    <p class="wordmark">LUKAS<span class="wordmark-v">v1.0</span></p>
+    <nav aria-label="Principal">
+      <a href="#que-hace">Qué hace</a>
+      <a href="#vibe">El vibe</a>
+      <a href="#waitlist" class="nav-cta">Entrar a la lista</a>
+    </nav>
+  </header>
+
+  <main class="desktop">
+    <!-- Boot sequence: windows open in order -->
+    <section class="hero" aria-label="Lukas, tus lucas en orden">
+      <div class="win win-hero boot" style="--boot:1">
+        <div class="win-bar"><span class="win-title">LUKAS.EXE</span><span class="win-btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="win-body win-body--hero">
+          <h1>Tus lucas,<br>en orden<br>y con flow.</h1>
+          <p class="hero-sub">La app para la generación que no le tiene miedo a mirar su plata. Metas con parceros, rachas de ahorro, cero sermones.</p>
+          <a class="btn" href="#waitlist">Entrar a la lista de espera</a>
+        </div>
+      </div>
+      <div class="win win-mascot boot" style="--boot:2">
+        <div class="win-bar win-bar--gold"><span class="win-title">HOLA.BMP</span><span class="win-btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <img class="bob" src="assets/lukas-wave.jpg" alt="Lukas, la mascota: una moneda dorada brillante con cara amable, saludando." width="900" height="900" fetchpriority="high">
+        <p class="win-caption">Él es Lukas. Cuida tus lucas.</p>
+      </div>
+    </section>
+
+    <section id="que-hace" aria-label="Qué hace Lukas">
+      <h2 class="pix-label">▒ QUÉ HACE ▒</h2>
+      <div class="feature-row">
+        <div class="win boot" style="--boot:3">
+          <div class="win-bar"><span class="win-title">RACHAS.SYS</span></div>
+          <div class="win-body">
+            <h3>Rachas de ahorro</h3>
+            <p>Cada semana que guardas algo, la racha sube. Romperla duele más que el gasto.</p>
+            <p class="streak num" aria-hidden="true">RACHA ACTUAL: ▓▓▓▓▓▓▓░░░ 7 SEMANAS</p>
+          </div>
+        </div>
+        <div class="win win--offset boot" style="--boot:4">
+          <div class="win-bar"><span class="win-title">PARCHE.NET</span></div>
+          <div class="win-body">
+            <h3>Metas con parceros</h3>
+            <p>El viaje, el concierto, la moto: metas compartidas donde todos ven quién va poniendo.</p>
+          </div>
+        </div>
+        <div class="win win--offset2 boot" style="--boot:5">
+          <div class="win-bar"><span class="win-title">SINPENA.TXT</span></div>
+          <div class="win-body">
+            <h3>Cero sermones</h3>
+            <p>Lukas no regaña. Te muestra en qué se te va la plata con humor y sin letra pequeña.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vibe" aria-label="El vibe de Lukas">
+      <h2 class="pix-label">▒ EL VIBE ▒</h2>
+      <div class="vibe-row">
+        <div class="win boot" style="--boot:6">
+          <div class="win-bar win-bar--gold"><span class="win-title">META.BMP</span></div>
+          <img src="assets/lukas-coins.jpg" alt="Lukas abrazando una pila de monedas azules cromadas contra su barriga." width="900" height="900" loading="lazy">
+          <p class="win-caption">Guardando para el parche.</p>
+        </div>
+        <div class="win boot" style="--boot:7">
+          <div class="win-bar win-bar--gold"><span class="win-title">RACHA_7.BMP</span></div>
+          <img src="assets/lukas-party.jpg" alt="Lukas celebrando con los brazos arriba y gafas cromadas azules." width="900" height="900" loading="lazy">
+          <p class="win-caption">Siete semanas de racha.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist" class="waitlist" aria-label="Lista de espera">
+      <div class="win win-wait boot" style="--boot:8">
+        <div class="win-bar"><span class="win-title">LISTA_DE_ESPERA.EXE</span><span class="win-btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="win-body win-body--wait">
+          <img class="peek" src="assets/lukas-peek.jpg" alt="Lukas asomándose desde el borde con cara de curiosidad." width="900" height="900" loading="lazy">
+          <div>
+            <h2>Lukas sale pronto.<br>Los de la lista entran primero.</h2>
+            <form class="wait-form" action="#" method="post">
+              <label for="email">Tu correo</label>
+              <div class="wait-unit">
+                <input id="email" name="email" type="email" required placeholder="tucorreo@parche.co">
+                <button class="btn" type="submit">Apuntarme</button>
+              </div>
+            </form>
+            <p class="wait-note">Sin spam. Un correo cuando abramos, y ya.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>LUKAS © 2026 · Bogotá, Colombia · <a href="mailto:hola@lukas.com.co">hola@lukas.com.co</a> · Hecho con plata de mentiras hasta que abramos.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

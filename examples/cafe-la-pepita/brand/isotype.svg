@@ -1,0 +1,30 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Café La Pepita isotype">
+  <!--
+    ISOTYPE — Café La Pepita
+    Concept: monogram P whose bowl is the pepita (the coffee seed). The seed's one true
+    feature — the longitudinal furrow — is reinterpreted as a clean straight slit through
+    the bowl, NOT a curved decorative bean-crease (banned cliché). Stem + slit share the
+    vertical axis logic so the initial and the seed read as one construction.
+    Flat, single colour, solid fill. "Abstracción de la inicial, muy vectorial, muy plano."
+    Grid 200. Stem x46–66 (w20), y30–170. Bowl outer r42 / inner r22 joined at top.
+    Furrow slit: x98–110 (w12), y38–106, vertical — the dominant seed read.
+    Steal: Sagi Haviv minimal mark / strong silhouette; Madre type-as-structure discipline.
+  -->
+  <g fill="#C9962F">
+    <!-- Stem of the P (also the lower leg → unmistakably a P, not just an O) -->
+    <rect x="46" y="30" width="20" height="140" />
+    <!-- The pepita: bowl disc joined to the stem, with the furrow slit removed (even-odd) -->
+    <path fill-rule="evenodd" d="
+      M62 30
+      h42
+      a42 42 0 0 1 0 84
+      h-42
+      v-20
+      h40
+      a22 22 0 0 0 0 -44
+      h-40
+      Z
+      M98 38
+      h12 v68 h-12 Z" />
+  </g>
+</svg>

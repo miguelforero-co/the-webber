@@ -1,0 +1,135 @@
+---
+// Capacidades — "the instrument" laid out as three asymmetric blocks.
+// One wide block carries a live-feeling product detail; two narrow blocks stay quiet.
+// Density lives inside the product detail (linear); the marketing layer stays sparse.
+---
+<section id="capacidades" class="cap" aria-labelledby="cap-title">
+  <hr class="rule" />
+  <div class="container cap-inner">
+    <header class="cap-head">
+      <p class="label">Capacidades</p>
+      <h2 id="cap-title">Tres lecturas de la misma posición de caja.</h2>
+      <p class="cap-lede">Cifra lee los saldos directamente de cada banco, los consolida en una moneda y proyecta el efecto del tipo de cambio. Sin hojas de cálculo intermedias.</p>
+    </header>
+
+    <div class="cap-grid">
+      <!-- WIDE: Saldos multibanco — carries the product detail -->
+      <article class="block block--wide">
+        <h3 class="block-title">Saldos multibanco</h3>
+        <p class="block-body">Una sola posición consolidada a partir de las cuentas de cada banco, con la conversión a su moneda de reporte resuelta en el momento de la lectura. El detalle por cuenta queda a un clic.</p>
+
+        <div class="detail" aria-label="Detalle: saldos consolidados por banco">
+          <div class="detail-head">
+            <span class="detail-label label">Posición consolidada</span>
+            <span class="detail-sum num">$8.412.605.114 <span class="detail-cur">COP</span></span>
+          </div>
+          <ul class="detail-rows">
+            <li class="detail-row">
+              <span class="detail-bank">Bancolombia <span class="detail-acct num">···8201</span></span>
+              <span class="detail-amt num">$3.904.112.040</span>
+              <span class="detail-delta num pos">+1,2%</span>
+            </li>
+            <li class="detail-row">
+              <span class="detail-bank">BBVA México <span class="detail-acct num">···4417</span></span>
+              <span class="detail-amt num">MX$18.220.860</span>
+              <span class="detail-delta num pos">+0,4%</span>
+            </li>
+            <li class="detail-row">
+              <span class="detail-bank">Itaú <span class="detail-acct num">···9930</span></span>
+              <span class="detail-amt num">$1.108.473.512</span>
+              <span class="detail-delta num neg">−0,8%</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- NARROW pair stacked in the side column -->
+      <div class="cap-side">
+        <article class="block block--narrow">
+          <h3 class="block-title">Exposición cambiaria</h3>
+          <p class="block-body">El porcentaje de su caja sujeto a movimientos de divisa, con el valor en riesgo estimado a treinta días. Útil antes de decidir una cobertura, no después.</p>
+          <p class="block-stat"><span class="num">USD 41,2%</span> de la posición · <span class="num neg">VaR −$182M</span></p>
+        </article>
+
+        <article class="block block--narrow">
+          <h3 class="block-title">Proyección de caja</h3>
+          <p class="block-body">Entradas y salidas conocidas proyectadas sobre el saldo actual, para ver con anticipación si un compromiso queda cubierto.</p>
+          <p class="block-stat"><span class="num pos">+$612M</span> a 30 días · <span class="block-stat-note">nómina del 15 cubierta</span></p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .cap { margin-top: var(--sp-6); }
+    .cap-inner { padding-top: var(--sp-5); }
+
+    .cap-head { max-width: 40em; }
+    .cap-head h2 {
+      margin-top: var(--sp-2);
+      font-size: clamp(1.5rem, 3vw, 2rem); /* 32px ceiling per scale */
+      font-weight: 600; line-height: 1.15; letter-spacing: -0.012em;
+    }
+    .cap-lede { margin-top: var(--sp-2); font-size: 1.125rem; color: var(--slate); }
+
+    /* Asymmetric: one wide column + a narrow side column, divided by a hairline. */
+    .cap-grid {
+      margin-top: var(--sp-5);
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      border-top: 1px solid var(--hairline);
+    }
+    .block { padding: var(--sp-4) 0; }
+    .block--wide { padding-right: var(--sp-4); border-right: 1px solid var(--hairline); }
+    .cap-side { display: flex; flex-direction: column; padding-left: var(--sp-4); }
+    .block--narrow { padding-top: var(--sp-4); padding-bottom: var(--sp-4); }
+    .cap-side .block--narrow:first-child { padding-top: var(--sp-4); }
+    .cap-side .block--narrow + .block--narrow { border-top: 1px solid var(--hairline); }
+
+    .block-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.008em; }
+    .block-body { margin-top: var(--sp-1); font-size: 1rem; color: var(--slate); max-width: 32em; }
+    .block-stat { margin-top: var(--sp-3); font-size: 0.95rem; color: var(--graphite); }
+    .block-stat-note { color: var(--slate); }
+
+    /* The product detail inside the wide block — the only element that earns a faint
+       surface, matching the hero dash exactly (no new shadow vocabulary). */
+    .detail {
+      margin-top: var(--sp-3);
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(22, 24, 29, 0.05);
+      overflow: hidden;
+    }
+    .detail-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: var(--sp-2) var(--sp-3);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .detail-sum { font-size: 1.05rem; font-weight: 500; }
+    .detail-cur { font-size: 0.8rem; color: var(--slate); }
+    .detail-rows { list-style: none; }
+    .detail-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: var(--sp-2);
+      align-items: baseline;
+      padding: var(--sp-2) var(--sp-3);
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.9rem;
+    }
+    .detail-row:last-child { border-bottom: 0; }
+    .detail-bank { color: var(--graphite); }
+    .detail-acct { color: var(--slate); font-size: 0.8rem; margin-left: 6px; }
+    .detail-amt { text-align: right; }
+    .detail-delta { text-align: right; min-width: 3.5em; }
+
+    @media (max-width: 760px) {
+      .cap-grid { grid-template-columns: 1fr; }
+      .block--wide { padding-right: 0; border-right: 0; border-bottom: 1px solid var(--hairline); }
+      .cap-side { padding-left: 0; }
+      .detail-row { grid-template-columns: 1fr auto; }
+      .detail-delta { grid-column: 2; }
+    }
+  </style>
+</section>

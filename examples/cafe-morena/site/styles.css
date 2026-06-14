@@ -1,0 +1,141 @@
+/* Café Morena — Etiqueta de cosecha. Tokens are law: see ../direction.md */
+
+:root {
+  --cream: #F5E9D0;
+  --leaf: #1E4D2B;
+  --tomato: #E0452B;
+  --cacao: #3E2A1E;
+  --ripe: #F2A93B;
+
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "Epilogue", sans-serif;
+
+  --sp-1: 8px; --sp-2: 16px; --sp-3: 28px; --sp-4: 48px; --sp-5: 80px; --sp-6: 120px;
+  --container: 1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--cream);
+  color: var(--cacao);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 0; top: 0; background: var(--cacao); color: var(--cream); padding: var(--sp-1) var(--sp-2); z-index: 10; }
+:focus-visible { outline: 2px solid var(--tomato); outline-offset: 3px; }
+
+/* Header */
+.site-head {
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: var(--container); margin: 0 auto; padding: var(--sp-3) var(--sp-2);
+}
+.wordmark { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--leaf); }
+.site-head nav { display: flex; gap: var(--sp-3); align-items: center; }
+.site-head nav a { font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.site-head nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--tomato); }
+.nav-cta { color: var(--tomato); }
+
+/* CTA — ink text with thick underline, never a button-looking button */
+.cta {
+  display: inline-block;
+  font-family: var(--font-display); font-weight: 800;
+  color: var(--tomato); text-decoration: underline;
+  text-decoration-thickness: 4px; text-underline-offset: 6px;
+  transition: text-decoration-thickness 200ms ease;
+}
+.cta:hover, .cta:focus-visible { text-decoration-thickness: 7px; }
+.cta--big { font-size: 1.8rem; }
+
+/* Hero — wordmark planted like a crate stamp beside the hillside */
+.hero {
+  display: grid; grid-template-columns: minmax(300px, 5fr) 7fr;
+  gap: var(--sp-4); align-items: center;
+  max-width: var(--container); margin: var(--sp-4) auto var(--sp-6); padding: 0 var(--sp-2);
+}
+.hero-stamp h1 {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(3.5rem, 8vw, 6.5rem); line-height: 1.02;
+  color: var(--leaf); text-transform: uppercase; letter-spacing: 0.01em;
+}
+.hero-line { margin-top: var(--sp-3); font-size: 1.1rem; }
+.hero-stamp .cta { margin-top: var(--sp-3); font-size: 1.3rem; }
+
+/* Section stamps */
+.section-stamp {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 2.75rem); color: var(--leaf);
+  text-transform: uppercase;
+  max-width: var(--container); margin: 0 auto var(--sp-4); padding: 0 var(--sp-2);
+}
+.section-stamp--cream { color: var(--cream); padding: 0; }
+
+/* Lots — deliberately unequal */
+.lots {
+  max-width: var(--container); margin: 0 auto var(--sp-6); padding: 0 var(--sp-2);
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-4);
+}
+.lot--wide { grid-column: 1 / -1; display: grid; grid-template-columns: 3fr 2fr; gap: var(--sp-4); align-items: center; }
+.lot img { transition: transform 250ms ease; }
+.lot:hover img { transform: translateY(-4px); }
+.lot-info { padding-top: var(--sp-2); }
+.lot h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; color: var(--cacao); }
+.notes { color: var(--tomato); font-weight: 600; margin-top: 4px; }
+.lot-meta { font-size: 0.9rem; margin-top: var(--sp-1); }
+.price { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; margin-top: var(--sp-2); }
+
+/* Farm story — the leaf ink panel */
+.ink-panel { background: var(--leaf); color: var(--cream); padding: var(--sp-6) var(--sp-2); }
+.ink-inner { max-width: 720px; margin: 0 auto; }
+.ink-inner .section-stamp { margin-left: 0; }
+.ink-inner p { font-size: 1.15rem; line-height: 1.7; }
+.ink-detail { margin-top: var(--sp-3); color: var(--ripe); font-weight: 600; font-size: 1.25rem; }
+
+/* Brew notes */
+#preparacion { max-width: 720px; margin: var(--sp-6) auto; padding: 0 var(--sp-2); }
+#preparacion .section-stamp { padding: 0; margin-left: 0; }
+.brew-row {
+  display: flex; justify-content: space-between; gap: var(--sp-3);
+  padding: var(--sp-2) 0; border-top: 3px solid var(--leaf);
+}
+.brew-row:last-child { border-bottom: 3px solid var(--leaf); }
+.brew-method { font-family: var(--font-display); font-weight: 800; color: var(--leaf); }
+
+/* Shop push — one ripe-yellow moment */
+.shop-push {
+  background: var(--ripe); text-align: center;
+  padding: var(--sp-6) var(--sp-2); margin-top: var(--sp-6);
+}
+.shop-push h2 {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.1; color: var(--cacao);
+  margin-bottom: var(--sp-3);
+}
+.shop-note { margin-top: var(--sp-2); font-size: 0.95rem; }
+
+/* Footer */
+.site-foot { padding: var(--sp-4) var(--sp-2); text-align: center; font-size: 0.9rem; }
+
+/* Motion — gentle float on illustrations only */
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.float { animation: float 4s ease-in-out infinite; }
+.lot:hover img.float { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .float { animation: none; }
+  .lot img, .cta { transition: none; }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; margin-bottom: var(--sp-5); }
+  .hero-art { order: -1; }
+  .lots { grid-template-columns: 1fr; }
+  .lot--wide { grid-template-columns: 1fr; }
+  .site-head { flex-direction: column; gap: var(--sp-2); }
+}

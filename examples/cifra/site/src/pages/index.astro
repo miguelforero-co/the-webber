@@ -1,0 +1,131 @@
+---
+import "../styles/global.css";
+import Capacidades from "../components/Capacidades.astro";
+import Confianza from "../components/Confianza.astro";
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cifra — Tesorería en tiempo real para CFOs en LatAm</title>
+  <meta name="description" content="Cifra unifica saldos multibanco, exposición cambiaria y proyección de caja para equipos de tesorería en América Latina." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-head container">
+    <p class="wordmark">Cifra</p>
+    <nav aria-label="Principal">
+      <a href="#capacidades" class="nav-link">Producto</a>
+      <a href="#confianza" class="nav-link">Seguridad</a>
+      <a href="#piloto" class="btn">Solicitar piloto</a>
+    </nav>
+  </header>
+  <hr class="rule" />
+
+  <main>
+    <!-- Hero: arrival beat, left-aligned, then the instrument itself -->
+    <section class="hero container" aria-label="Cifra, tesorería en tiempo real">
+      <h1>La tesorería de su empresa,<br>en una sola pantalla y al minuto.</h1>
+      <p class="hero-sub">Saldos multibanco, exposición cambiaria y proyección de caja para CFOs en América Latina. Conectado a los rieles bancarios de la región.</p>
+      <div class="hero-actions">
+        <a href="#piloto" class="btn">Solicitar piloto</a>
+        <a href="#capacidades" class="btn btn--ghost">Ver el producto</a>
+      </div>
+
+      <!-- The product IS the imagery: live-feeling treasury panel, pure HTML -->
+      <div class="dash" role="img" aria-label="Panel de tesorería de Cifra: saldos consolidados en tres bancos, exposición cambiaria y proyección de caja a 30 días.">
+        <div class="dash-head">
+          <span class="dash-title">Tesorería · Grupo Andino S.A.S.</span>
+          <span class="dash-stamp num">Actualizado hace 42 s</span>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-panel dash-panel--main">
+            <p class="label">Posición consolidada</p>
+            <p class="dash-big num">$8.412.605.114 <span class="dash-cur">COP</span></p>
+            <table class="dash-table">
+              <thead><tr><th scope="col">Banco</th><th scope="col">Cuenta</th><th scope="col">Saldo</th><th scope="col">24 h</th></tr></thead>
+              <tbody>
+                <tr><td>Bancolombia</td><td class="num">···8201</td><td class="num">$3.904.112.040</td><td class="num pos">+1,2%</td></tr>
+                <tr><td>BBVA México</td><td class="num">···4417</td><td class="num">MX$18.220.860</td><td class="num pos">+0,4%</td></tr>
+                <tr><td>Itaú</td><td class="num">···9930</td><td class="num">$1.108.473.512</td><td class="num neg">−0,8%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="dash-side">
+            <div class="dash-panel">
+              <p class="label">Exposición FX</p>
+              <p class="dash-mid num">USD 41,2%</p>
+              <p class="dash-note num neg">VaR 30d: −$182M COP</p>
+            </div>
+            <div class="dash-panel">
+              <p class="label">Caja proyectada · 30 d</p>
+              <p class="dash-mid num pos">+$612M COP</p>
+              <p class="dash-note">Nómina 15 jun cubierta</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Capacidades />
+    <Confianza />
+  </main>
+
+  <footer class="site-foot">
+    <hr class="rule" />
+    <div class="container foot-inner">
+      <p class="wordmark">Cifra</p>
+      <p class="foot-meta">Ciudad de México · <a href="mailto:piloto@cifra.mx">piloto@cifra.mx</a></p>
+    </div>
+  </footer>
+
+  <style>
+    .site-head { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); flex-wrap: wrap; padding-top: var(--sp-3); padding-bottom: var(--sp-3); }
+    .wordmark { font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; }
+    .site-head nav { display: flex; gap: var(--sp-3); align-items: center; }
+    .nav-link { color: var(--graphite); font-size: 0.95rem; }
+
+    .hero { padding-top: var(--sp-6); }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; max-width: 18em; }
+    .hero-sub { margin-top: var(--sp-3); font-size: 1.125rem; color: var(--slate); max-width: 38em; }
+    .hero-actions { margin-top: var(--sp-4); display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+
+    .dash {
+      margin-top: var(--sp-5); border: 1px solid var(--hairline); border-radius: 4px;
+      background: #fff; overflow: hidden;
+      box-shadow: 0 1px 2px rgba(22, 24, 29, 0.05);
+    }
+    .dash-head { display: flex; justify-content: space-between; align-items: baseline; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--hairline); }
+    .dash-title { font-weight: 600; font-size: 0.95rem; }
+    .dash-stamp { font-size: 0.8rem; color: var(--slate); }
+    .dash-grid { display: grid; grid-template-columns: 2fr 1fr; }
+    .dash-panel { padding: var(--sp-3); }
+    .dash-panel--main { border-right: 1px solid var(--hairline); overflow-x: auto; }
+    .dash-side .dash-panel + .dash-panel { border-top: 1px solid var(--hairline); }
+    .dash-big { font-size: 1.9rem; font-weight: 500; margin-top: var(--sp-1); }
+    .dash-cur { font-size: 0.9rem; color: var(--slate); }
+    .dash-mid { font-size: 1.3rem; font-weight: 500; margin-top: var(--sp-1); }
+    .dash-note { font-size: 0.85rem; color: var(--slate); margin-top: 4px; }
+    .dash-table { width: 100%; min-width: 430px; margin-top: var(--sp-3); border-collapse: collapse; font-size: 0.9rem; }
+    .dash-table td, .dash-table th { padding-right: var(--sp-2); }
+    .dash-table th { text-align: left; font-weight: 500; color: var(--slate); font-size: 0.8rem; padding: var(--sp-1) 0; border-bottom: 1px solid var(--hairline); }
+    .dash-table td { padding: var(--sp-1) 0; border-bottom: 1px solid var(--hairline); }
+    .dash-table tr:last-child td { border-bottom: 0; }
+
+    .site-foot { margin-top: var(--sp-6); }
+    .foot-inner { display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--sp-3); padding-bottom: var(--sp-4); }
+    .foot-meta { font-size: 0.9rem; color: var(--slate); }
+
+    @media (max-width: 760px) {
+      .dash-grid { grid-template-columns: 1fr; }
+      .dash-panel--main { border-right: 0; border-bottom: 1px solid var(--hairline); }
+      .hero { padding-top: var(--sp-5); }
+      .foot-inner { flex-direction: column; gap: var(--sp-1); }
+    }
+  </style>
+</body>
+</html>

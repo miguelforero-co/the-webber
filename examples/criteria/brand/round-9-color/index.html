@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criteria — color minimal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--g:'Hanken Grotesk',sans-serif;--m:'Spline Sans Mono',monospace;
+    --linen:#F2F1EC;--ink:#161310;--grey:#5C564C;--hair:#DBD8CF;
+    --engine:#0C0E16;--esurf:#13161F;--ondark:#E9ECF2;--ehair:#23283A;
+    --accent:#0A66E0;}      /* single subtle accent — augen cobalt lineage, slightly deepened */
+  html{-webkit-font-smoothing:antialiased;}
+  body{background:var(--linen);color:var(--ink);font-family:var(--g);}
+  .wrap{max-width:1080px;margin:0 auto;padding:52px 56px;}
+  h1{font-size:28px;font-weight:600;letter-spacing:-.02em;}
+  .lead{max-width:720px;margin-top:12px;color:var(--grey);font-size:15px;line-height:1.6;}
+  .lead b{color:var(--ink);}
+  .sec{margin-top:44px;padding-top:30px;border-top:1px solid var(--hair);}
+  .sl{font-family:var(--m);font-size:11px;color:var(--grey);letter-spacing:.03em;margin-bottom:20px;}
+
+  /* agents by bracket notation — hairline, ink, no color fill */
+  .pills{display:flex;gap:12px;flex-wrap:wrap;}
+  .pill{font-family:var(--m);font-size:14px;border:1px solid var(--hair);border-radius:7px;padding:9px 15px;color:var(--ink);}
+  .pill .br{color:var(--grey);}
+  .pill.cert{position:relative;padding-left:30px;}
+  .pill.cert::before{content:"";position:absolute;left:13px;top:50%;transform:translateY(-50%);width:8px;height:8px;background:var(--accent);border-radius:2px;}
+
+  /* accent in subtle moments only */
+  .moments{display:flex;flex-direction:column;gap:18px;margin-top:8px;}
+  .mrow{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--ink);}
+  .mtag{font-family:var(--m);font-size:11px;color:var(--grey);width:190px;flex-shrink:0;}
+  .live{display:inline-flex;align-items:center;gap:8px;font-family:var(--m);font-size:13px;color:var(--grey);}
+  .live .d{width:7px;height:7px;border-radius:50%;background:var(--accent);}
+  a.lk{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px;}
+  .node{display:inline-block;width:9px;height:9px;background:var(--accent);border-radius:2px;}
+  .pct{font-family:var(--m);font-size:14px;color:var(--ink);} .pct b{color:var(--accent);font-weight:500;}
+
+  .swatches{display:flex;gap:0;border:1px solid var(--hair);border-radius:10px;overflow:hidden;max-width:560px;margin-top:6px;}
+  .sw{flex:1;height:72px;display:flex;align-items:flex-end;padding:9px;}
+  .sw span{font-family:var(--m);font-size:10px;}
+
+  /* engine strip — single accent, subtle */
+  .engine{background:var(--engine);border-radius:14px;padding:30px 32px;margin-top:8px;position:relative;overflow:hidden;}
+  .engine .el{font-family:var(--m);font-size:10.5px;color:#6E7A99;margin-bottom:18px;}
+  .efield{display:flex;gap:6px;align-items:flex-end;height:52px;}
+  .efield i{display:block;width:6px;border-radius:1px;background:#2E3550;}
+  .efield i.on{background:#3D82F0;}
+  .epill{display:inline-flex;align-items:center;gap:8px;font-family:var(--m);font-size:13px;color:var(--ondark);border:1px solid var(--ehair);border-radius:7px;padding:7px 13px;margin-top:18px;}
+  .epill .d{width:7px;height:7px;border-radius:2px;background:#3D82F0;}
+
+  footer{margin-top:46px;padding-top:28px;border-top:1px solid var(--hair);font-family:var(--m);font-size:12px;color:var(--grey);line-height:1.8;}
+  footer b{color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Color — un solo acento, mínimo · agentes por corchete</h1>
+  <p class="lead">El color es <b>un acento, usado solo en elementos muy sutiles</b> (el minimalismo de augen/taito/linear): el nodo de “certificado”, el punto de “en vivo”, un subrayado de link, un dato clave. <b>Un solo hue.</b> Los agentes se nombran con <b>el recurso del logo — los corchetes</b>, no con color.</p>
+
+  <div class="sec">
+    <div class="sl">agentes — recurso del logo (corchetes) · sin color, hairline</div>
+    <div class="pills">
+      <span class="pill">criteria<span class="br">[</span>LEGAL<span class="br">]</span></span>
+      <span class="pill">criteria<span class="br">[</span>FISCAL<span class="br">]</span></span>
+      <span class="pill">criteria<span class="br">[</span>DATA<span class="br">]</span></span>
+      <span class="pill">criteria<span class="br">[</span>DISEÑO<span class="br">]</span></span>
+      <span class="pill cert">criteria<span class="br">[</span>LEGAL<span class="br">]</span> certified</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sl">el acento — solo en momentos sutiles</div>
+    <div class="moments">
+      <div class="mrow"><span class="mtag">nodo · criterio cumplido</span> <span class="node"></span> &nbsp;el cuadrito lleno = certificado</div>
+      <div class="mrow"><span class="mtag">estado · agente en vivo</span> <span class="live"><span class="d"></span> operando</span></div>
+      <div class="mrow"><span class="mtag">link / acción sutil</span> <a class="lk" href="#">agendar una demo</a></div>
+      <div class="mrow"><span class="mtag">dato clave</span> <span class="pct">due diligence en <b>14h</b> · <b>99.4%</b> precisión</span></div>
+    </div>
+    <div class="swatches">
+      <div class="sw" style="background:#F2F1EC;color:#161310"><span style="color:#5C564C">#F2F1EC linen</span></div>
+      <div class="sw" style="background:#161310;color:#F2F1EC"><span>#161310 ink</span></div>
+      <div class="sw" style="background:#5C564C;color:#F2F1EC"><span>#5C564C grey</span></div>
+      <div class="sw" style="background:#0A66E0;color:#fff"><span>#0A66E0 acento</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sl">en el cuarto-motor — el campo toma el mismo acento, sin saturar</div>
+    <div class="engine">
+      <div class="el">criterion field · un solo acento, mayoría neutra</div>
+      <div class="efield">
+        <i style="height:30%"></i><i style="height:50%"></i><i style="height:75%"></i><i style="height:40%"></i>
+        <i style="height:90%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:80%"></i>
+        <i style="height:45%"></i><i style="height:60%"></i><i class="on" style="height:95%"></i><i style="height:50%"></i>
+      </div>
+      <div><span class="epill"><span class="d"></span>criteria[LEGAL] operando</span></div>
+    </div>
+  </div>
+
+  <footer>
+    <b>Validar yo primero (critic-slop), luego mostrar.</b> Acento = linaje augen cobalto #0A66E0, en luz, solo en micro-momentos — no fills, no gradiente, no glow. Dominante sigue marfil + ink + motor. Agentes = corchetes del logo.
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Morena — Café de finca, Salento, Quindío</title>
+  <meta name="description" content="Café Morena: café de especialidad cultivado, cosechado y tostado por una familia en Salento, Quindío. Lotes trazables de origen único.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Epilogue:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#lotes">Ir al contenido</a>
+
+  <header class="site-head">
+    <p class="wordmark">Café Morena</p>
+    <nav aria-label="Principal">
+      <a href="#lotes">Lotes</a>
+      <a href="#finca">La finca</a>
+      <a href="#comprar" class="nav-cta">Comprar café</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: the illustrated hillside with the wordmark planted like a crate stamp -->
+    <section class="hero" aria-label="Café Morena, café de finca">
+      <div class="hero-stamp">
+        <h1>Café<br>Morena</h1>
+        <p class="hero-line">Café de una sola finca, una sola familia.<br>Salento, Quindío. Tercera generación.</p>
+        <a class="cta" href="#comprar">Comprar café</a>
+      </div>
+      <img class="hero-art float" src="assets/morena-hillside-hero.jpg" alt="Ilustración tipo risografía de las colinas cafeteras de Quindío con cafetos, un barranquero volando y el sol." width="1024" height="576">
+    </section>
+
+    <!-- The lots: three coffees, deliberately unequal sizes -->
+    <section id="lotes" aria-label="Lotes de cosecha">
+      <h2 class="section-stamp">La cosecha</h2>
+      <div class="lots">
+        <article class="lot lot--wide">
+          <img class="float" src="assets/morena-cherry-branch.jpg" alt="Ilustración plana de una rama de cafeto con cerezas rojas maduras." width="1024" height="1024" loading="lazy">
+          <div class="lot-info">
+            <h3>Lote La Cuchilla</h3>
+            <p class="notes">Panela, mandarina, final largo</p>
+            <p class="lot-meta">Caturra · lavado · 1.850 msnm</p>
+            <p class="price">$48.000 / 340g</p>
+          </div>
+        </article>
+        <article class="lot">
+          <img class="float" src="assets/morena-cup.jpg" alt="Ilustración plana de una taza verde humeante sobre bandas de tinta roja y amarilla." width="1024" height="1024" loading="lazy">
+          <div class="lot-info">
+            <h3>Lote Aguacatal</h3>
+            <p class="notes">Cacao, ciruela, cuerpo denso</p>
+            <p class="lot-meta">Colombia · honey · 1.700 msnm</p>
+            <p class="price">$45.000 / 340g</p>
+          </div>
+        </article>
+        <article class="lot">
+          <img class="float" src="assets/morena-drying-patio.jpg" alt="Ilustración plana del patio de secado visto desde arriba, con hileras de café y una recolectora con rastrillo." width="1024" height="1024" loading="lazy">
+          <div class="lot-info">
+            <h3>Lote El Patio</h3>
+            <p class="notes">Miel, manzana roja, dulce limpio</p>
+            <p class="lot-meta">Castillo · natural · 1.780 msnm</p>
+            <p class="price">$45.000 / 340g</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- The farm story: green ink panel (the cinematic cut, in leaf) -->
+    <section id="finca" class="ink-panel" aria-label="La finca">
+      <div class="ink-inner">
+        <h2 class="section-stamp section-stamp--cream">La finca</h2>
+        <p>La Morena son nueve hectáreas en las laderas de Salento. La sembró el abuelo Eliseo en 1962; hoy la trabajan sus nietas. Recogemos a mano solo la cereza madura, secamos al sol en patios de cemento pulido y tostamos cada lote la semana que sale de la finca. Por eso el empaque dice la fecha: el café también tiene cosecha.</p>
+        <p class="ink-detail">Visitas a la finca los sábados, con reserva.</p>
+      </div>
+    </section>
+
+    <!-- Brew notes -->
+    <section id="preparacion" aria-label="Preparación">
+      <h2 class="section-stamp">Para prepararlo</h2>
+      <div class="brew">
+        <div class="brew-row"><span class="brew-method">Filtrado</span><span class="brew-spec">1:16 — molienda media, 3 minutos</span></div>
+        <div class="brew-row"><span class="brew-method">Prensa</span><span class="brew-spec">1:14 — molienda gruesa, 4 minutos</span></div>
+        <div class="brew-row"><span class="brew-method">Espresso</span><span class="brew-spec">1:2.2 — 28 segundos, tueste El Patio</span></div>
+      </div>
+    </section>
+
+    <!-- Shop push -->
+    <section id="comprar" class="shop-push" aria-label="Comprar">
+      <h2>El café viaja recién tostado,<br>de la finca a su casa.</h2>
+      <a class="cta cta--big" href="https://tienda.cafemorena.co" rel="external">Comprar café</a>
+      <p class="shop-note">Envíos a toda Colombia · tostamos los lunes</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>Café Morena · Vereda Palestina, Salento, Quindío · <a href="mailto:hola@cafemorena.co">hola@cafemorena.co</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

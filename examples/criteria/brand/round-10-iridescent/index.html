@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criteria — iridescent accent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--g:'Hanken Grotesk',sans-serif;--m:'Spline Sans Mono',monospace;
+    --linen:#F2F1EC;--ink:#161310;--grey:#5C564C;--hair:#DBD8CF;--engine:#0C0E16;--ondark:#E9ECF2;--ehair:#23283A;
+    /* Criteria Iridescent — soft pastel metallic sheen */
+    --irid: conic-gradient(from 210deg at 60% 40%, #8FB6F7, #B9A8EC, #EC9BC6, #F4C49E, #9FD0E6, #8FB6F7);
+    --irid-lin: linear-gradient(110deg, #B9A8EC 0%, #8FB6F7 32%, #5B86F0 50%, #EC9BC6 74%, #F4C49E 100%);
+  }
+  html{-webkit-font-smoothing:antialiased;}
+  body{background:var(--linen);color:var(--ink);font-family:var(--g);}
+  .wrap{max-width:1000px;margin:0 auto;padding:54px 56px;}
+  h1{font-size:27px;font-weight:600;letter-spacing:-.02em;}
+  .lead{max-width:700px;margin-top:12px;color:var(--grey);font-size:15px;line-height:1.6;}
+  .lead b{color:var(--ink);}
+  .sec{margin-top:42px;padding-top:28px;border-top:1px solid var(--hair);}
+  .sl{font-family:var(--m);font-size:11px;color:var(--grey);margin-bottom:22px;}
+
+  /* glossy iridescent CTA pill */
+  .ctarow{display:flex;gap:34px;align-items:center;flex-wrap:wrap;}
+  .pill-cta{position:relative;display:inline-flex;align-items:center;gap:12px;padding:18px 32px;border-radius:100px;
+    background:#FBFAF7;border:1px solid #ECEAE3;
+    box-shadow:0 1px 1px rgba(0,0,0,.03),0 10px 30px -8px rgba(60,70,110,.18),inset 0 1px 0 rgba(255,255,255,.9);
+    font-size:17px;font-weight:600;color:var(--ink);overflow:hidden;}
+  .pill-cta .sheen{position:absolute;inset:0;background:var(--irid-lin);opacity:.5;filter:blur(14px);mix-blend-mode:multiply;z-index:0;}
+  .pill-cta .gloss{position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0));z-index:1;border-radius:100px 100px 40px 40px;}
+  .pill-cta span{position:relative;z-index:2;}
+  .pill-cta .arrow{position:relative;z-index:2;font-family:var(--m);}
+  .pill-ghost{display:inline-flex;align-items:center;padding:18px 28px;border-radius:100px;border:1px solid var(--hair);color:var(--ink);font-size:16px;font-weight:500;}
+
+  /* iridescent points (like the ref's dots) */
+  .dots{display:flex;gap:9px;align-items:center;margin-top:6px;}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--irid);}
+  .dot.s{width:7px;height:7px;opacity:.7;}
+  .dotnote{font-family:var(--m);font-size:11px;color:var(--grey);margin-left:14px;}
+
+  /* iridescent icon = bracket isotype filled */
+  .iconrow{display:flex;gap:30px;align-items:center;}
+  .iso{width:64px;height:64px;border-radius:14px;background:#FBFAF7;border:1px solid #ECEAE3;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px -10px rgba(60,70,110,.2);}
+  .iso svg{display:block;}
+  .node-irid{width:11px;height:11px;border-radius:2px;background:var(--irid);display:inline-block;vertical-align:middle;}
+  .certline{font-family:var(--m);font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;}
+
+  /* spec swatch */
+  .specbar{height:64px;border-radius:12px;background:var(--irid-lin);margin-top:8px;max-width:620px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5);}
+  .speccap{font-family:var(--m);font-size:11px;color:var(--grey);margin-top:10px;}
+
+  /* engine variant */
+  .engine{background:var(--engine);border-radius:14px;padding:30px 32px;margin-top:8px;}
+  .engine .el{font-family:var(--m);font-size:10.5px;color:#6E7A99;margin-bottom:20px;}
+  .epill{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:100px;
+    background:#13161F;border:1px solid var(--ehair);color:var(--ondark);font-size:15px;font-weight:600;overflow:hidden;}
+  .epill .esheen{position:absolute;inset:0;background:var(--irid-lin);opacity:.42;filter:blur(12px);z-index:0;}
+  .epill span{position:relative;z-index:1;}
+  .efield{display:flex;gap:6px;align-items:flex-end;height:46px;margin-top:22px;}
+  .efield i{display:block;width:6px;border-radius:1px;background:#2E3550;}
+  .efield i.on{background:var(--irid-lin);}
+
+  footer{margin-top:46px;padding-top:26px;border-top:1px solid var(--hair);font-family:var(--m);font-size:12px;color:var(--grey);line-height:1.8;}
+  footer b{color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Criteria — acento metálico iridiscente (con color)</h1>
+  <p class="lead">El acento es un <b>sheen iridiscente suave</b> (lavanda → azul → magenta → durazno), glossy-metálico, tipo el ref que mandaste. Va en <b>CTAs, iconos, puntos e ilustración</b> — <b>nunca</b> en titulares/cuerpo (eso sería fake-gradient-text). Pastel y mínimo: el dominante sigue marfil + ink + motor.</p>
+
+  <div class="sec">
+    <div class="sl">CTA — pill glossy con sheen iridiscente</div>
+    <div class="ctarow">
+      <a class="pill-cta"><span class="sheen"></span><span class="gloss"></span><span>Agendar una demo</span><span class="arrow">→</span></a>
+      <a class="pill-ghost">Ver los agentes</a>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sl">iconos · puntos · nodo certificado — el iridiscente como material</div>
+    <div class="iconrow">
+      <div class="iso">
+        <svg width="34" height="34" viewBox="0 0 52 52" fill="none">
+          <defs><linearGradient id="ir" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#B9A8EC"/><stop offset=".4" stop-color="#5B86F0"/>
+            <stop offset=".7" stop-color="#EC9BC6"/><stop offset="1" stop-color="#F4C49E"/></linearGradient></defs>
+          <path d="M17 9 H12 a4 4 0 0 0 -4 4 V39 a4 4 0 0 0 4 4 H17" stroke="#161310" stroke-width="3" stroke-linecap="round"/>
+          <path d="M35 9 H40 a4 4 0 0 1 4 4 V39 a4 4 0 0 1 -4 4 H35" stroke="#161310" stroke-width="3" stroke-linecap="round"/>
+          <rect x="22" y="22" width="8" height="8" rx="1.5" fill="url(#ir)"/>
+        </svg>
+      </div>
+      <div class="dots"><span class="dot"></span><span class="dot s"></span><span class="dot"></span><span class="dot s"></span><span class="dot"></span><span class="dotnote">puntos del campo de criterio</span></div>
+      <div class="certline"><span class="node-irid"></span> criteria[LEGAL] · certified</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sl">spec — Criteria Iridescent (linear 110°)</div>
+    <div class="specbar"></div>
+    <div class="speccap">#B9A8EC · #8FB6F7 · #5B86F0 · #EC9BC6 · #F4C49E &nbsp;—&nbsp; suave, glossy, &lt;3% del viewport, validado vs slop antes de cada uso</div>
+  </div>
+
+  <div class="sec" style="border-bottom:none">
+    <div class="sl">en el cuarto-motor — el iridiscente más icy, mínimo</div>
+    <div class="engine">
+      <div class="el">criterion field · el sheen aparece en el CTA y 1 highlight, resto neutro</div>
+      <a class="epill"><span class="esheen"></span><span>Agendar una demo →</span></a>
+      <div class="efield">
+        <i style="height:30%"></i><i style="height:50%"></i><i style="height:75%"></i><i style="height:40%"></i>
+        <i style="height:90%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:80%"></i>
+        <i style="height:45%"></i><i style="height:60%"></i><i class="on" style="height:95%"></i><i style="height:50%"></i>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <b>Validado con critic-slop antes de mostrar.</b> Iridiscente = material suave en micro-momentos (CTA / icono / punto / nodo), jamás en tipografía o fondos. Con tu OK, lock + arranca build.
+  </footer>
+</div>
+</body>
+</html>

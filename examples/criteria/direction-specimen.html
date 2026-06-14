@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criteria — Direction Specimen (Checkpoint 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --grotesk:'Hanken Grotesk',sans-serif;  /* stand-in → PP Neue Montreal (augen) */
+    --mono:'Spline Sans Mono',monospace;     /* stand-in → Berkeley Mono (linear), data-only */
+    --linen:#F2F1EC; --ink:#161310; --grey:#5C564C; --hair:#DBD8CF;
+    --engine:#0C0E16; --esurf:#13161F; --ondark:#E9ECF2; --ehair:#23283A;
+  }
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  body{background:var(--linen);color:var(--ink);font-family:var(--grotesk);}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 56px;}
+  .mono{font-family:var(--mono);}
+  .sub{font-family:var(--mono);font-size:12px;color:#9A9488;letter-spacing:.02em;}
+
+  /* header / wordmark */
+  header{padding:56px 0 40px;border-bottom:1px solid var(--hair);}
+  header .top{font-family:var(--mono);font-size:11.5px;color:#9A9488;letter-spacing:.03em;}
+  .lockup{height:54px;margin:30px 0 6px;}
+  header .stance{max-width:760px;margin-top:24px;font-size:19px;line-height:1.55;color:var(--ink);}
+  header .stance b{font-weight:600;}
+
+  section{padding:48px 0;border-bottom:1px solid var(--hair);}
+  .shead{display:flex;align-items:baseline;gap:14px;margin-bottom:30px;}
+  .snum{font-family:var(--mono);font-size:12px;color:var(--grey);}
+  .stitle{font-size:15px;font-weight:600;}
+  .shead .note{margin-left:auto;color:var(--grey);font-size:13px;}
+
+  /* type specimen */
+  .d88{font-size:72px;font-weight:500;letter-spacing:-.03em;line-height:1.03;}
+  .d88 .q{color:var(--grey);font-weight:400;}
+  .d40{font-size:34px;font-weight:500;letter-spacing:-.02em;margin-top:26px;}
+  .body{font-size:18px;line-height:1.58;color:var(--grey);max-width:64ch;margin-top:18px;}
+  .scale{margin-top:30px;display:flex;flex-direction:column;gap:7px;}
+  .scale .r{display:flex;gap:18px;align-items:baseline;}
+  .scale .lbl{font-family:var(--mono);font-size:11px;color:#A8A296;width:160px;flex-shrink:0;}
+  .monoline{font-family:var(--mono);font-size:14px;color:var(--ink);margin-top:22px;}
+  .monoline b{color:var(--ink);}
+
+  /* notation pills (hairline, no tinted cards) */
+  .pills{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;}
+  .pill{font-family:var(--mono);font-size:13px;color:var(--ink);border:1px solid var(--hair);background:transparent;border-radius:7px;padding:8px 14px;}
+  .pill sup{font-size:9px;color:var(--grey);}
+  .pill .node{display:inline-block;width:7px;height:7px;background:var(--ink);margin-right:8px;vertical-align:middle;}
+
+  /* palette */
+  .pal{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--hair);border-radius:12px;overflow:hidden;}
+  .sw{height:104px;padding:13px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;}
+  .sw .nm{font-size:12.5px;font-weight:600;} .sw .hx{font-family:var(--mono);font-size:10.5px;opacity:.8;}
+  .sw .ro{font-family:var(--mono);font-size:9.5px;opacity:.66;}
+
+  /* engine room panel */
+  .engine{background:var(--engine);color:var(--ondark);border-radius:16px;margin:30px 0 6px;padding:54px 48px;position:relative;overflow:hidden;}
+  .engine .tag{position:absolute;top:16px;right:20px;font-family:var(--mono);font-size:10px;color:#4A5066;letter-spacing:.14em;}
+  .engine .lock{height:42px;margin-bottom:26px;}
+  .engine h3{font-size:34px;font-weight:500;letter-spacing:-.02em;max-width:18ch;}
+  .engine p{margin-top:16px;color:#9AA3B8;font-size:15px;line-height:1.6;max-width:62ch;}
+  .engine .lattice{position:absolute;right:-40px;bottom:-30px;width:420px;height:260px;opacity:.55;}
+  .engine .legend{font-family:var(--mono);font-size:11px;color:#5A6party;color:#5E6680;margin-top:22px;}
+  .epills{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;}
+  .epill{font-family:var(--mono);font-size:12.5px;color:#C9D2E6;border:1px solid var(--ehair);border-radius:7px;padding:7px 13px;}
+  .epill sup{font-size:8.5px;color:#6E7AA0;}
+  .epill .node{display:inline-block;width:6px;height:6px;background:#9FE6CF;margin-right:7px;vertical-align:middle;}
+
+  footer{padding:40px 0 70px;color:var(--grey);font-family:var(--mono);font-size:12px;line-height:1.85;}
+  footer b{color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="top">criteria · direction.md · checkpoint 2 · direction C (light editorial + dark engine rooms) · 2026-06-12</div>
+    <img class="lockup" src="brand/assets/criteria-lockup-canonical.png" alt="criteria lockup">
+    <div class="stance">El sitio es un <b>instrumento de precisión que prueba su propia tesis</b>: vive claro y editorial (credibilidad grado-inversión) y cae en <b>cuartos-motor</b> oscuros donde ves al agente operar. El elemento icónico: el <b>campo de criterio</b> — el isotipo-corchete multiplicado en una retícula viva que se resuelve de ruido a orden.</div>
+  </header>
+
+  <!-- TYPOGRAPHY -->
+  <section>
+    <div class="shead"><span class="snum">01</span><span class="stitle">Tipografía</span><span class="note">PP Neue Montreal (augen) + Berkeley Mono solo-datos (linear) · render con puentes</span></div>
+    <div class="d88">Inteligencia con criterio. <span class="q">Agentes que operan con el juicio de operadores reales.</span></div>
+    <div class="d40">Cómo construimos un agente con criterio.</div>
+    <p class="body">Cada agente se construye con research exhaustivo y entrevistas a operadores reales de su industria — no con el default de un modelo. Intros en minúscula, jerarquía por tamaño, sin eyebrows en mayúscula.</p>
+    <div class="monoline"><b>mono solo para el dato / la IA / la notación:</b> &nbsp; ia · criteria<b>^LEGAL</b> · 99.4% · due&nbsp;diligence&nbsp;/&nbsp;14h</div>
+    <div class="scale">
+      <div class="r"><span class="lbl">display / 72·500</span><span style="font-size:30px;font-weight:500;letter-spacing:-.02em">Criterio</span></div>
+      <div class="r"><span class="lbl">section / 34·500</span><span style="font-size:22px;font-weight:500">Agentes por industria</span></div>
+      <div class="r"><span class="lbl">body / 18·400</span><span style="font-size:16px;color:var(--grey)">Servicios operados por agentes con criterio.</span></div>
+      <div class="r"><span class="lbl">mono-notation / 13</span><span class="mono" style="font-size:13px">criteria^FISCAL · certified</span></div>
+    </div>
+  </section>
+
+  <!-- NOTATION -->
+  <section>
+    <div class="shead"><span class="snum">02</span><span class="stitle">Notación — catálogo de agentes</span><span class="note">augen (A¹) · hairline, sin cards tintadas · nodo lleno = certificado</span></div>
+    <div class="pills">
+      <span class="pill"><span class="node"></span>criteria<sup>LEGAL</sup> &nbsp;certified</span>
+      <span class="pill">criteria<sup>FISCAL</sup></span>
+      <span class="pill">criteria<sup>DATA</sup></span>
+      <span class="pill">criteria<sup>DISEÑO</sup></span>
+      <span class="pill" style="color:#A8A296">criteria<sup>—</sup> a medida</span>
+    </div>
+  </section>
+
+  <!-- PALETTE -->
+  <section>
+    <div class="shead"><span class="snum">03</span><span class="stitle">Paleta</span><span class="note">SIN acento cromático — el color lo pone el motor + la imagen del agente</span></div>
+    <div class="pal">
+      <div class="sw" style="background:#F2F1EC;color:#161310"><span class="nm">Linen</span><span class="hx">#F2F1EC</span><span class="ro">ground · ~65%</span></div>
+      <div class="sw" style="background:#161310;color:#F2F1EC"><span class="nm">Ink</span><span class="hx">#161310</span><span class="ro">titulares</span></div>
+      <div class="sw" style="background:#5C564C;color:#F2F1EC"><span class="nm">Warm grey</span><span class="hx">#5C564C</span><span class="ro">cuerpo</span></div>
+      <div class="sw" style="background:#DBD8CF;color:#161310"><span class="nm">Hairline</span><span class="hx">#DBD8CF</span><span class="ro">divisores</span></div>
+    </div>
+    <div class="pal" style="margin-top:14px">
+      <div class="sw" style="background:#0C0E16;color:#E9ECF2"><span class="nm">Engine black</span><span class="hx">#0C0E16</span><span class="ro">cuarto-motor · ~25%</span></div>
+      <div class="sw" style="background:#13161F;color:#E9ECF2"><span class="nm">Engine surface</span><span class="hx">#13161F</span><span class="ro">superficie oscura</span></div>
+      <div class="sw" style="background:#E9ECF2;color:#0C0E16"><span class="nm">On-dark</span><span class="hx">#E9ECF2</span><span class="ro">texto sobre motor</span></div>
+      <div class="sw" style="background:#0C0E16;color:#E9ECF2;align-items:flex-start;justify-content:center"><span class="nm" style="color:#9FE6CF">glow cool-white</span><span class="ro" style="color:#5E6680">rgba(186,207,247) · jamás morado</span></div>
+    </div>
+  </section>
+
+  <!-- ENGINE ROOM -->
+  <section style="border-bottom:none">
+    <div class="shead"><span class="snum">04</span><span class="stitle">Cuarto-motor + campo de criterio</span><span class="note">el ritmo claro↔oscuro (augen) · el protagonista en movimiento</span></div>
+    <div class="engine">
+      <span class="tag">engine room</span>
+      <img class="lock" src="brand/assets/criteria-lockup-canonical.png" alt="criteria reversed" style="filter:invert(1) brightness(1.4) contrast(.9)">
+      <h3>Mira el criterio formarse.</h3>
+      <p>Aquí cae el scroll a oscuro: el <b style="color:#C9D2E6">campo de criterio</b> — puntos en ruido que se alinean en retícula donde pasa el cursor — es la pieza generativa viva (shader sourced de Codrops GPGPU / Three.js Journey, construido en la fase de motion, jamás a pulso). La célula resuelta es el corchete del isotipo. Único momento de color del sitio.</p>
+      <div class="epills">
+        <span class="epill"><span class="node"></span>criteria<sup>LEGAL</sup> operando</span>
+        <span class="epill">criteria<sup>DATA</sup></span>
+      </div>
+      <svg class="lattice" viewBox="0 0 420 260" fill="#9FE6CF">
+        <g>
+          <circle cx="30" cy="60" r="1.6" opacity=".25"/><circle cx="70" cy="200" r="1.6" opacity=".3"/>
+          <circle cx="110" cy="110" r="1.8" opacity=".4"/><circle cx="150" cy="180" r="1.8" opacity=".45"/>
+          <circle cx="190" cy="90" r="2" opacity=".6"/><circle cx="200" cy="150" r="2" opacity=".6"/>
+          <circle cx="240" cy="120" r="2.2" opacity=".75"/><circle cx="250" cy="170" r="2.2" opacity=".75"/>
+          <circle cx="290" cy="110" r="2.4" opacity=".9"/><circle cx="300" cy="150" r="2.4"/>
+          <circle cx="330" cy="115" r="2.4"/><circle cx="340" cy="150" r="2.4"/>
+          <circle cx="370" cy="120" r="2.6"/><circle cx="375" cy="150" r="2.6"/>
+        </g>
+        <g stroke="#9FE6CF" stroke-width="1" opacity=".35">
+          <line x1="290" y1="110" x2="330" y2="115"/><line x1="330" y1="115" x2="370" y2="120"/>
+          <line x1="300" y1="150" x2="340" y2="150"/><line x1="340" y1="150" x2="375" y2="150"/>
+          <line x1="290" y1="110" x2="300" y2="150"/><line x1="370" y1="120" x2="375" y2="150"/>
+        </g>
+      </svg>
+    </div>
+    <p class="sub" style="margin-top:18px">↑ retícula estática solo ilustrativa — la pieza real es generativa, interactiva y con grano, construida en la fase de motion desde el shader de referencia.</p>
+  </section>
+
+  <footer>
+    <b>Checkpoint 2 — pendiente tu aprobación.</b><br>
+    Lo que apruebas: <b>paleta</b> (marfil + ink + motor azul-negro, SIN acento) · <b>tipografía</b> (PP Neue Montreal + Berkeley Mono solo-datos) · <b>el hero/ritmo</b> (claro editorial + cuartos-motor con el campo de criterio). Contrato completo en direction.md.<br>
+    Licencia de PP Neue Montreal / Berkeley Mono: se decide aquí (corre en puentes Hanken/Spline mientras tanto, como GT America en la-pepita).
+  </footer>
+
+</div>
+</body>
+</html>

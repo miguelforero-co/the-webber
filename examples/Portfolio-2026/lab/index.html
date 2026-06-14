@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Forero — Hero Options Lab</title>
+<style>
+  :root { --ink:#0a0a0b; --paper:#f4efe7; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; overflow:hidden; background:var(--ink); color:#fff;
+    font-family:'Inter','Helvetica Neue',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  #c { position:fixed; inset:0; display:block; }
+  .ui { position:fixed; inset:0; pointer-events:none; z-index:10;
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:clamp(18px,3vw,40px); transition:color .6s ease; }
+  .row { display:flex; justify-content:space-between; align-items:flex-start; }
+  .wm { font-weight:600; letter-spacing:-.02em; font-size:15px; }
+  .wm small { display:block; font-weight:400; opacity:.55; font-size:11px; letter-spacing:.02em; margin-top:2px;}
+  nav { display:flex; gap:22px; font-size:12.5px; letter-spacing:.01em; opacity:.7; }
+  nav span { position:relative; }
+  .hero { max-width:760px; }
+  .eyebrow { font-size:11px; letter-spacing:.28em; text-transform:uppercase; opacity:.55; margin-bottom:18px; }
+  h1 { font-size:clamp(30px,5.2vw,68px); line-height:.98; letter-spacing:-.03em; font-weight:600; }
+  h1 em { font-style:normal; }
+  .sub { margin-top:20px; font-size:clamp(13px,1.4vw,16px); opacity:.62; max-width:440px; line-height:1.5; }
+  .footrow { align-items:flex-end; font-size:12px; opacity:.6; }
+  .accent { transition:color .6s ease; }
+  /* switcher */
+  .switch { pointer-events:auto; position:fixed; bottom:clamp(18px,3vw,40px); left:50%;
+    transform:translateX(-50%); z-index:20; display:flex; gap:6px;
+    background:rgba(255,255,255,.06); backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.12); border-radius:100px; padding:6px; transition:all .6s ease; }
+  .switch button { pointer-events:auto; border:0; cursor:pointer; font:inherit; font-size:12px;
+    color:inherit; background:transparent; padding:8px 14px; border-radius:100px; opacity:.6;
+    letter-spacing:.01em; transition:all .35s ease; white-space:nowrap; }
+  .switch button.on { opacity:1; background:rgba(255,255,255,.14); }
+  .meta { position:fixed; bottom:calc(clamp(18px,3vw,40px) + 52px); left:50%; transform:translateX(-50%);
+    z-index:20; font-size:11px; letter-spacing:.18em; text-transform:uppercase; opacity:.5;
+    text-align:center; transition:color .6s ease; white-space:nowrap; }
+  /* light theme overrides applied via body[data-theme] */
+  body[data-theme="light"] .switch { background:rgba(0,0,0,.05); border-color:rgba(0,0,0,.12); }
+  body[data-theme="light"] .switch button.on { background:rgba(0,0,0,.10); }
+  .loading { position:fixed; inset:0; z-index:30; display:grid; place-items:center; background:var(--ink);
+    transition:opacity .8s ease; font-size:12px; letter-spacing:.3em; text-transform:uppercase; opacity:.9; }
+  .loading.done { opacity:0; pointer-events:none; }
+  .hint { position:fixed; right:clamp(18px,3vw,40px); bottom:calc(clamp(18px,3vw,40px) + 4px); z-index:20;
+    font-size:11px; opacity:.4; letter-spacing:.04em; }
+</style>
+</head>
+<body data-theme="dark">
+  <canvas id="c"></canvas>
+  <div class="ui" id="ui">
+    <div class="row">
+      <div class="wm">Miguel Forero<small>Product designer &amp; AI builder</small></div>
+      <nav><span>Work</span><span>Lab</span><span>About</span><span class="accent" id="navContact">Contact</span></nav>
+    </div>
+    <div class="hero">
+      <div class="eyebrow">Selected work · the lab · the person</div>
+      <h1>Design that <em class="accent" id="h1a">ships</em>,<br/>built by the <em class="accent" id="h1b">same hands</em>.</h1>
+      <p class="sub" id="sub">A product designer who builds with AI. Drag the object — it is the index of everything I make.</p>
+    </div>
+    <div class="row footrow">
+      <div>Bogotá · 2026</div>
+      <div id="optname">01 — AURA · Gold / Ink</div>
+    </div>
+  </div>
+  <div class="meta" id="meta">Move the cursor · drag to feel it</div>
+  <div class="switch" id="switch"></div>
+  <div class="hint">live · webgl + gsap</div>
+  <div class="loading" id="loading">Forero — initializing</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script type="importmap">
+  { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

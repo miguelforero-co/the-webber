@@ -1,0 +1,179 @@
+---
+// Confianza + Piloto — security stated as verifiable facts, then the single conversion moment.
+// Steals: Mercury's three-tier social-proof logic, adapted for a pre-launch company:
+// person/numbers/press becomes facts/standards/commitment — NO invented press, NO fake quotes.
+// The piloto block steals Mercury's fused input+button conversion unit.
+const hechos = [
+  {
+    clave: "Cifrado",
+    valor: "TLS 1.2+ en tránsito y AES-256 en reposo. Las credenciales bancarias se almacenan cifradas y segregadas por cliente.",
+  },
+  {
+    clave: "Acceso bancario",
+    valor: "Conexiones de solo lectura. Cifra consulta saldos y movimientos; nunca puede mover, retirar ni autorizar fondos.",
+  },
+  {
+    clave: "Cumplimiento",
+    valor: "SOC 2 Tipo II en proceso, con auditor designado. Compartimos el reporte del avance bajo NDA durante el piloto.",
+  },
+  {
+    clave: "Residencia de datos",
+    valor: "Sus datos se procesan y almacenan en la región de México. No salen de la jurisdicción acordada en contrato.",
+  },
+];
+---
+
+<section id="confianza" class="confianza" aria-labelledby="confianza-titulo">
+  <hr class="rule" />
+  <div class="container confianza-inner">
+    <header class="confianza-head">
+      <p class="label">Seguridad</p>
+      <h2 id="confianza-titulo">Hechos que su área de seguridad puede verificar.</h2>
+    </header>
+
+    <dl class="hechos">
+      {hechos.map((h) => (
+        <div class="hecho">
+          <dt class="hecho-clave">{h.clave}</dt>
+          <dd class="hecho-valor">{h.valor}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<section id="piloto" class="piloto" aria-labelledby="piloto-titulo">
+  <hr class="rule" />
+  <div class="container piloto-inner">
+    <div class="piloto-copy">
+      <p class="label">Piloto</p>
+      <h2 id="piloto-titulo">Pruébelo con sus datos reales.</h2>
+    </div>
+
+    <form class="piloto-form" action="mailto:piloto@cifra.mx" method="post" enctype="text/plain">
+      <div class="piloto-field">
+        <label for="piloto-email" class="piloto-label">Correo corporativo</label>
+        <div class="fused">
+          <input
+            id="piloto-email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="cfo@empresa.com"
+          />
+          <button type="submit" class="btn">Solicitar piloto</button>
+        </div>
+      </div>
+      <p class="piloto-micro">
+        Respuesta en <span class="num">48 h</span>. Piloto de <span class="num">30 días</span> con sus datos reales, sin compromiso de compra.
+      </p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .confianza-inner { padding-top: var(--sp-6); }
+  .confianza-head { max-width: 34em; }
+  .confianza-head h2 {
+    margin-top: var(--sp-2);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.012em;
+  }
+
+  .hechos {
+    margin-top: var(--sp-4);
+    border-top: 1px solid var(--hairline);
+  }
+  .hecho {
+    display: grid;
+    grid-template-columns: 1fr 2.4fr;
+    gap: var(--sp-4);
+    padding: var(--sp-3) 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .hecho-clave {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--graphite);
+  }
+  .hecho-valor {
+    font-size: 1rem;
+    color: var(--slate);
+    max-width: 42em;
+  }
+
+  /* Piloto — the single conversion moment */
+  .piloto-inner {
+    padding-top: var(--sp-6);
+    padding-bottom: var(--sp-6);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-5);
+    align-items: end;
+  }
+  .piloto-copy h2 {
+    margin-top: var(--sp-2);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.012em;
+  }
+
+  .piloto-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: var(--sp-1);
+  }
+
+  /* Mercury's fused input + button: one horizontal unit */
+  .fused {
+    display: flex;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    background: #fff;
+    overflow: hidden;
+    transition: border-color 150ms ease;
+  }
+  .fused:focus-within { border-color: var(--graphite); }
+  .fused input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: 12px var(--sp-2);
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    color: var(--graphite);
+  }
+  .fused input::placeholder { color: var(--slate); }
+  .fused input:focus { outline: none; }
+  .fused .btn {
+    flex: 0 0 auto;
+    border-radius: 0;
+  }
+
+  .piloto-micro {
+    margin-top: var(--sp-2);
+    font-size: 0.9rem;
+    color: var(--slate);
+  }
+
+  @media (max-width: 760px) {
+    .hecho {
+      grid-template-columns: 1fr;
+      gap: var(--sp-1);
+    }
+    .piloto-inner {
+      grid-template-columns: 1fr;
+      gap: var(--sp-3);
+      align-items: stretch;
+    }
+    .fused { flex-direction: column; }
+    .fused .btn { padding: 14px var(--sp-3); }
+  }
+</style>

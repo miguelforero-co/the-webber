@@ -1,0 +1,8 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E2A3B" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Washed process">
+  <!-- washed: a seed inside a water tank/channel, two flow lines. Wet-mill fermentation tank. -->
+  <path d="M4 4 L4 18 Q4 20 6 20 L18 20 Q20 20 20 18 L20 4" />
+  <ellipse cx="12" cy="13" rx="3.2" ry="4.2" />
+  <line x1="12" y1="9.5" x2="12" y2="16.5" />
+  <path d="M5 7 Q8 9 11 7 T17 7" />
+  <path d="M7 4 Q10 6 13 4 T19 4" opacity="0" />
+</svg>

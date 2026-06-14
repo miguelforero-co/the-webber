@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+/* ---- Criteria design tokens (direction.md) — builders consume tokens, never raw values ---- */
+:root {
+  --linen: #f2f1ec;
+  --ink: #161310;
+  --grey: #5c564c;
+  --hair: #dbd8cf;
+  --engine: #0c0e16;
+  --engine-surface: #13161f;
+  --on-dark: #e9ecf2;
+  --engine-hair: #23283a;
+  --glow: 186, 207, 247; /* cool-white, never purple */
+  /* Criteria Iridescent — soft pastel metallic; ONLY bound to glossy material, <3% viewport */
+  --iridescent: linear-gradient(110deg, #b9a8ec, #8fb6f7, #5b86f0, #ec9bc6, #f4c49e);
+}
+
+@theme inline {
+  --color-linen: var(--linen);
+  --color-ink: var(--ink);
+  --color-grey: var(--grey);
+  --color-hair: var(--hair);
+  --color-engine: var(--engine);
+  --color-engine-surface: var(--engine-surface);
+  --color-on-dark: var(--on-dark);
+  --color-engine-hair: var(--engine-hair);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+}
+.font-serif {
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+/* form controls do NOT inherit typography by default — without this the demo
+   form renders in the UA font and looks alien to the site (Miguel ronda 5) */
+input, select, textarea, button {
+  font: inherit;
+  letter-spacing: inherit;
+}
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--linen);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  margin: 0;
+}
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Display scale (size-only hierarchy, sentence-case) */
+.t-display { font-weight: 500; letter-spacing: -0.035em; line-height: 1.03; }
+.t-section { font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+
+/* Iridescent glossy CTA pill — binding rule: iridescence stays on glossy material */
+.pill-iri {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.9rem;
+  border-radius: 999px;
+  background: #fbfaf7;
+  border: 1px solid #eceae3;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03),
+    0 12px 34px -10px rgba(60, 70, 110, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1);
+  cursor: pointer;
+}
+.pill-iri::before { /* iridescent sheen, bound to the material */
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background: var(--iridescent);
+  opacity: 0.5;
+  filter: blur(16px);
+  mix-blend-mode: multiply;
+  transform: translateX(0);
+  transition: transform 0.45s cubic-bezier(0.2, 0, 0, 1), opacity 0.3s;
+}
+.pill-iri::after { /* gloss highlight */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 48%;
+  z-index: -1;
+  background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  border-radius: 999px 999px 40% 40%;
+}
+.pill-iri:hover::before { transform: translateX(10px); opacity: 0.62; }
+.pill-iri:hover {
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03),
+    0 16px 40px -10px rgba(60, 70, 110, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+.pill-iri:focus-visible { outline: 2px solid #5b86f0; outline-offset: 3px; }
+
+/* Engine-room variant */
+.pill-iri-dark {
+  background: var(--engine-surface);
+  border-color: var(--engine-hair);
+  color: var(--on-dark);
+}
+.pill-iri-dark::before { opacity: 0.42; }
+
+/* ---- Stolen motion utilities (bench code-theft, 2026-06-12) ---- */
+
+/* Live iridescent sheen — Miguel's amendment: "el iridiscente solo funciona si se mueve".
+   The gradient travels across the glossy material in a slow loop. */
+.pill-iri::before {
+  background: var(--iridescent);
+  background-size: 250% 100%;
+  animation: iri-travel 6s ease-in-out infinite;
+}
+@keyframes iri-travel {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Iridescent live edge — animated gradient ring for chips/nodes (gloss-bound) */
+.iri-edge {
+  position: relative;
+  isolation: isolate;
+}
+.iri-edge::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--iridescent);
+  background-size: 300% 100%;
+  animation: iri-travel 7s ease-in-out infinite;
+  opacity: 0.85;
+}
+.iri-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: inherit;
+}
+
+/* Shimmer beam — stolen verbatim technique: taito.ai (Tailwind Catalyst shimmer,
+   oklch color-mix Gaussian stops, pure CSS). Set --shimmer-fg / --shimmer-bg. */
+/* The beam position is a registered property so the gradient itself animates.
+   The image is ALWAYS element-sized and fg-based: the text can never go
+   uncovered/transparent (the bug of rounds 4-5). Beam sweeps ~1.5s, rests, repeats. */
+@property --shim-pos {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -30%;
+}
+.shimmer-text {
+  --_fg: var(--shimmer-fg, #e9ecf2);
+  --_hi: var(--shimmer-hi, #ffffff);
+  color: transparent;
+  background: linear-gradient(
+    105deg,
+    var(--_fg) calc(var(--shim-pos) - 14%),
+    var(--_hi) var(--shim-pos),
+    var(--_fg) calc(var(--shim-pos) + 14%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shim-sweep 6s linear infinite;
+}
+@keyframes shim-sweep {
+  0% { --shim-pos: -30%; }
+  25% { --shim-pos: 130%; }
+  100% { --shim-pos: 130%; }
+}
+@supports not (background: linear-gradient(red calc(var(--shim-pos) - 1%), red)) {
+  .shimmer-text { color: var(--shimmer-fg, #e9ecf2); background: none; animation: none; }
+}
+
+/* Grainy living gradient panel — Miguel's illustration ground (his references:
+   UI vignettes floating over grainy gradient shaders). Iridescent stops, slow drift,
+   feTurbulence grain via .grain overlay. */
+.illo-ground {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 18% 12%, #b9a8ec 0%, rgba(185, 168, 236, 0) 58%),
+    radial-gradient(110% 90% at 85% 30%, #8fb6f7 0%, rgba(143, 182, 247, 0) 62%),
+    radial-gradient(120% 100% at 70% 95%, #ec9bc6 0%, rgba(236, 155, 198, 0) 60%),
+    radial-gradient(100% 90% at 20% 90%, #f4c49e 0%, rgba(244, 196, 158, 0) 55%),
+    #dfe4f5;
+  background-size: 170% 170%;
+  animation: illo-drift 14s ease-in-out infinite alternate;
+}
+@keyframes illo-drift {
+  0% { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0 0; }
+  100% { background-position: 60% 40%, 40% 60%, 40% 40%, 70% 30%, 0 0; }
+}
+.illo-ground::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+}
+@media (prefers-reduced-motion: reduce) {
+  .illo-ground { animation: none; }
+}
+
+/* Hero bloom — Criteria Iridescent as animated atmosphere under the dot field.
+   Composition lineage: clarasight hero gradient (dark→light vertical chroma),
+   inverted onto our linen ground; drifts slowly so the accent LIVES. */
+.hero-bloom {
+  background:
+    radial-gradient(58% 46% at 76% 86%, rgba(143, 182, 247, 0.38) 0%, rgba(143, 182, 247, 0) 70%),
+    radial-gradient(48% 40% at 50% 100%, rgba(185, 168, 236, 0.34) 0%, rgba(185, 168, 236, 0) 72%),
+    radial-gradient(40% 34% at 94% 70%, rgba(236, 155, 198, 0.26) 0%, rgba(236, 155, 198, 0) 70%),
+    radial-gradient(34% 30% at 62% 100%, rgba(244, 196, 158, 0.24) 0%, rgba(244, 196, 158, 0) 68%);
+  background-size: 160% 160%;
+  animation: bloom-drift 11s ease-in-out infinite alternate;
+}
+@keyframes bloom-drift {
+  0% { background-position: 0% 100%, 30% 100%, 100% 60%, 60% 100%; }
+  100% { background-position: 40% 80%, 0% 100%, 80% 100%, 90% 80%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bloom { animation: none; }
+}
+
+/* Cursor blink — stolen verbatim: semaloop.com */
+@keyframes cursor-blink {
+  0%, 49.99% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.animate-cursor-blink { animation: 1s steps(2, jump-none) infinite cursor-blink; }
+
+/* Float idle/move — stolen verbatim: semaloop.com agent-float keyframes */
+@keyframes agent-float-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float-idle { animation: 4.2s ease-in-out infinite agent-float-idle; }
+@keyframes agent-float-move {
+  0%, 15% { transform: translate(0); }
+  33%, 48% { transform: translate(12px); }
+  67%, 82% { transform: translate(12px, -12px); }
+  100% { transform: translate(0); }
+}
+.float-move { animation: 6.6s ease-in-out infinite agent-float-move; }
+
+/* Grain overlay — stolen verbatim: clarasight.com feTurbulence noise */
+.grain {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.028;
+  mix-blend-mode: soft-light;
+}
+
+/* Infinite marquee — stolen: handhold.io logoSlide + edge mask */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  /* vertical padding gives the chip shadows room — clipped shadows read broken (Miguel ronda 4) */
+  padding: 6px 0 22px;
+  mask-image: linear-gradient(to right, transparent 0%, #000 8% 92%, transparent 100%);
+}
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  gap: var(--marquee-gap, 0.75rem);
+  padding-right: var(--marquee-gap, 0.75rem);
+  animation: logoSlide var(--marquee-speed, 32s) linear infinite;
+}
+@keyframes logoSlide {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+/* Miguel (CALIBRATION §13): un ticker es un ticker — it NEVER pauses on hover. */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pill-iri::before { transition: none; animation: none; }
+  .iri-edge::before { animation: none; }
+  .shimmer-text { animation: none; color: var(--shimmer-fg, #fff); background: none; }
+  .marquee-track { animation: none; }
+}
