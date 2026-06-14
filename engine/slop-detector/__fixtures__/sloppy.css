@@ -1,0 +1,13 @@
+:root {
+  --accent: #f59e0b;
+  --brand: #2563eb;
+}
+body {
+  font-family: Inter, sans-serif;
+}
+.hero {
+  background: linear-gradient(135deg, #8b5cf6, #d946ef);
+}
+.display {
+  font-family: "Space Grotesk", system-ui;
+}

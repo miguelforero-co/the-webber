@@ -1,0 +1,14 @@
+:root {
+  --accent: #c9962f;
+  --ink: #161310;
+  --paper: #f2f1ec;
+}
+body {
+  font-family: "PP Neue Montreal", "Hanken Grotesk", sans-serif;
+}
+.hero {
+  background: linear-gradient(180deg, var(--paper), #ffffff);
+}
+.display {
+  font-family: "Instrument Serif", Georgia, serif;
+}

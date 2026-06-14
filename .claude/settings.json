@@ -1,0 +1,16 @@
+{
+  "$comment": "The Webber — hooks wire the deterministic gates into the runtime. The scripts (engine/verify/gate-check.mjs, engine/slop-detector/detect.mjs) are the authority; these hooks automate honoring their exit codes. See .claude/hooks/README.md.",
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/gate-guard.mjs"
+          }
+        ]
+      }
+    ]
+  }
+}
