@@ -18,6 +18,7 @@ const REQUIRED = {
   brief: [{ path: "brief.md" }],
   assessment: [{ path: "assessment.md" }],
   bench: [{ path: "bench-directions.md", note: "the per-section steal map; ≥6 ingested analyses is the verifier agent's semantic check against library/references" }],
+  brand: [{ path: "brand/BRAND.md", note: "only when the project creates a new identity; marks are generated-then-traced, never hand-SVG" }],
   direction: [{ path: "direction.md" }, { path: "direction-specimen.html", note: "GATE 2: rendered + looked at" }],
   build: [{ path: "site", dir: true }, { path: "SOURCES.md" }, { path: "motion.md", note: "GATE 3: no designed motion = no build" }],
   critique: [{ path: "critiques", glob: "slop-report", note: "GATE 4: a slop report must exist; zero-criticals is the verifier agent's read" }],
