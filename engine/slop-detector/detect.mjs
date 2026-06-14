@@ -59,24 +59,15 @@ const RULES = [
     test: (l) => /(--accent|--brand|--primary)\s*:\s*(#2563eb|#3b82f6|#1d4ed8|#4f46e5|#4338ca)\b/i.test(l),
   },
   {
-    id: "em-dash-in-copy",
-    severity: "major",
-    why: "Em dashes scattered through marketing copy — an LLM writing tell — slop-tells.md typography.",
-    // Only flag in markup text files, and ignore obvious code/comment lines.
-    test: (l, ext) => {
-      if (![".html", ".htm", ".tsx", ".jsx", ".astro", ".svelte", ".vue"].includes(ext)) return false;
-      if (/^\s*(\/\/|\*|<!--)/.test(l)) return false;
-      return /—/.test(l);
-    },
-  },
-  {
     id: "emoji-in-markup",
     severity: "critical",
     why: "Emojis used as icons / sparkle ✨ to signal AI — slop-tells.md content & iconography.",
     test: (l, ext) => {
       if (![".html", ".htm", ".tsx", ".jsx", ".astro", ".svelte", ".vue", ".js", ".ts"].includes(ext)) return false;
-      // Common emoji ranges + the sparkle specifically.
-      return /[✨\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}]/u.test(l);
+      // Pictographic emoji planes + regional-indicator flags + the sparkle (U+2728) specifically.
+      // Deliberately NOT the broad Dingbats/Misc-Symbols range (U+2600-27BF): ✓ ✗ ★ → are
+      // legitimate typography, not the "emoji-as-icon" slop the tell targets.
+      return /[\u{1F300}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}\u{2728}]/u.test(l);
     },
   },
   {
@@ -98,7 +89,8 @@ const RULES = [
 function walk(p, out) {
   const st = statSync(p);
   if (st.isDirectory()) {
-    if (/(^|\/)(node_modules|\.next|\.git|dist|build)$/.test(p)) return;
+    // Skip build OUTPUT (minified, generated) — the detector lints authored SOURCE.
+    if (/(^|\/)(node_modules|\.next|\.git|dist|build|out|\.astro|\.svelte-kit|\.vercel|coverage|__fixtures__)$/.test(p)) return;
     for (const e of readdirSync(p)) walk(join(p, e), out);
   } else if (SCAN_EXT.has(extname(p))) {
     out.push(p);
@@ -141,7 +133,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (asJson) {
     console.log(JSON.stringify(result, null, 2));
   } else if (!result.findings.length) {
-    console.log(`SLOP-DETECTOR: clean (${result.filesScanned} files scanned). Note: structural tells (three-card, split hero) are the critic/evaluator's job, not this backstop.`);
+    console.log(`SLOP-DETECTOR: clean (${result.filesScanned} files scanned). Note: structural tells (three-card, split hero) and prose tells (em dashes in copy) are the critic agent's job on RENDERED text, not this static backstop.`);
   } else {
     for (const f of result.findings) console.log(`  [${f.severity}] ${f.id} — ${f.file}:${f.line}\n    ${f.snippet}\n    → ${f.why}`);
     console.log(`\nSLOP-DETECTOR: ${result.findings.length} tell(s), ${result.criticals} critical. (${result.filesScanned} files)`);

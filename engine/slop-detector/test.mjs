@@ -19,7 +19,6 @@ check("sloppy: catches purple-gradient", ids.has("purple-gradient"));
 check("sloppy: catches amber-accent", ids.has("amber-accent"));
 check("sloppy: catches vibecode-cobalt-navy", ids.has("vibecode-cobalt-navy"));
 check("sloppy: catches emoji-in-markup", ids.has("emoji-in-markup"));
-check("sloppy: catches em-dash-in-copy", ids.has("em-dash-in-copy"));
 check("sloppy: catches generic-microcopy", ids.has("generic-microcopy"));
 check("sloppy: catches trusted-by-bar", ids.has("trusted-by-bar"));
 check("sloppy: has at least one critical", sloppy.criticals > 0);
