@@ -8,7 +8,7 @@
 3. **Anti-convergence is enforced, not assumed.** Models converge on their own. `library/decisions-log.md` persists across projects: a font/palette/structure already used is banned next time without explicit written justification.
 4. **The WOW bar.** "Correct but unremarkable" fails. Every site declares ONE iconic element someone will remember.
 5. **Frustration doctrine.** When the client is frustrated, return to process — never build faster. The pipeline IS the anti-slop mechanism (`doctrine/gates.md` GATE 0).
-6. **Nothing is assumed current.** Every run opens with a freshness sweep: what's new in the source map's forums/galleries, are the library references stale (>90 days → re-verify), did new tools/models appear for the techniques this project needs.
+6. **Nothing is assumed current — references are ALWAYS consulted fresh.** Every run opens with a freshness sweep and a fresh wide hunt, every run, regardless of what the library holds. The library is a **candidate set to re-verify against live sources, never a settled answer or a substitute for looking** — assuming a library reference is still valid or sufficient (instead of re-consulting it) is a process failure, the same family as building before the bench is closed. Also swept: what's new in the source map's forums/galleries, are library analyses stale (>90 days → re-verify), did new tools/models appear for the techniques this project needs.
 7. **The owner's calibration outranks everything.** The active `criterion/profiles/<owner>/` is law over any reference-derived rule.
 
 **New (from the SOTA research — see `research/`):**

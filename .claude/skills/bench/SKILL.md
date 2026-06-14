@@ -12,8 +12,8 @@ Taste comes from real, human-celebrated references. Never substitute model-inter
 ## 0. Freshness sweep (mandatory — `doctrine/principles.md` #6)
 Before anything: (a) one pass over current design forums/communities for where good references live NOW (the map changes constantly); (b) check `analyzed:` dates of library references you'll lean on — >90 days → quick re-fetch to confirm the site still matches its analysis; (c) one targeted "did a new tool/technique appear?" search. Update `library/sources.md` statuses. Minutes, not a phase.
 
-## 1. Library first (free)
-Read `library/INDEX.md`. References matching the project's industry or target style are already analyzed — shortlist them. Each library hit saves a fresh-research slot.
+## 1. Library = candidates to RE-VERIFY, never assumed current (owner law: references are always consulted)
+Read `library/INDEX.md` to find references that MIGHT be relevant — but a library hit is a **candidate to re-open and re-confirm against its live source**, never a settled answer or a substitute for the fresh hunt. **Nothing is assumed current.** Re-verify any candidate you intend to use (does the live site still look like its analysis? is the analysis 5-dimensional and current?); a stale or thin analysis gets re-ingested. The library saves you from re-analyzing from scratch — it does NOT save you from looking. A fresh wide hunt (§2) runs every run regardless of how many library candidates exist.
 
 ## 2. Wide hunt, deep analysis (owner law: `criterion/profiles/<owner>/criterion.md` — massive referencing)
 "Buscar 2-3 referencias me parece perezoso… a veces referencio 12 websites." Skim dozens cheaply (gallery thumbnails, quick fetches). Full ingestion goes to the 6-8 WINNERS. Start at `library/sources.md` (the owner's source list is first); verified URL patterns in `research/sources-verified.md`. Select by two tracks: same-industry (steal structure/copy/conversion) AND pure design referents matching the brief's tone (steal by sensation). The owner's loved references from the brief always enter the set.
