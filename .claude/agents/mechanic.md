@@ -22,6 +22,7 @@ One line per job: `job | target | ok/fail | output paths or error`.
 - Run scripts FROM THE ORGANISM ROOT always (cwd drift breaks paths).
 - After ANY library write, run `library-index.ts`.
 - `extract.ts` exit 2 = multimodal fallback — report it, never improvise.
+- `capture.ts` already handles scroll-reveals and smooth-scroll; if a full-page capture shows blank stretches, report it as a script bug — never hand-scroll.
 
 ## Forbidden
 Writing or editing any `analysis.md`, the owner profile, `decisions-log.md`, or any pattern file (content belongs to analysts and the orchestrator) · design prose or judgment · deleting reference directories unbidden · any network call other than through the scripts.

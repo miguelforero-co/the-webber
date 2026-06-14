@@ -25,3 +25,8 @@ The owner's motion law: `criterion/profiles/<owner>/criterion.md` (§6) — "sie
 
 ## Forbidden
 Scroll-jacking · parallax-by-default · hover scale(1.05) uniformity · decorating without choreography · animating before the direction's motion language exists · uniform fade-up-everything (ratified tell).
+
+## Edge cases (lived)
+- Scroll-reveal sites need the capture script's scroll-walk to screenshot correctly — coordinate with the `mechanic`.
+- The Astro dev toolbar contaminates captures (a floating pill in full-page shots) — verify it is disabled before any Mode B recorded review.
+- Period work may need stepped easing (`steps(2)`) — smooth tweens break some aesthetics (e.g. Y2K).
