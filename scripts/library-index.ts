@@ -29,8 +29,20 @@ const refs = existsSync(refsDir)
   ? readdirSync(refsDir, { withFileTypes: true }).filter((d) => d.isDirectory())
   : [];
 for (const r of refs) {
-  const analysis = join(refsDir, r.name, "analysis.md");
-  lines.push(`- [${r.name}](references/${r.name}/analysis.md)${frontmatterTags(analysis)}`);
+  const dir = join(refsDir, r.name);
+  // Link to analysis.md when it exists; otherwise mark the ref a stub and link to
+  // whatever artifact IS present (DESIGN.md / code-theft.md) so the index never points
+  // at a missing file.
+  if (existsSync(join(dir, "analysis.md"))) {
+    lines.push(`- [${r.name}](references/${r.name}/analysis.md)${frontmatterTags(join(dir, "analysis.md"))}`);
+  } else {
+    const present = ["DESIGN.md", "code-theft.md"].filter((f) => existsSync(join(dir, f)));
+    const link = present.length
+      ? `[${r.name}](references/${r.name}/${present[0]})`
+      : `${r.name}`;
+    const note = present.length ? present.join(" + ") : "no artifacts";
+    lines.push(`- ${link} — _stub: ${note}, no analysis.md yet_`);
+  }
 }
 if (!refs.length) lines.push("- _(empty — populated by the bench phase)_");
 

@@ -27,3 +27,8 @@
 - The source of taste is analyzed real references; deciding palette/typography from model-internal knowledge or pre-made lists is forbidden.
 - Cross-project anti-convergence via `library/decisions-log.md`.
 - **Measurable convergence metric:** track, across projects, the distribution of fonts / color strategies / layout archetypes. If the harness keeps reaching for the same "distinctive" choice (the Space-Grotesk problem), that is convergence — flag it and force a different choice.
+
+## Imagery & icons (hard build rules)
+- **No emojis in any built site, ever.** Emojis-as-icons is a ratified tell.
+- **Icons are hand-written SVG.** Only simple geometric UI icons are hand-authored; brand marks/isotypes are GENERATED (gpt-image-2, flat single-colour) then traced — hand-drawn SVG marks read vibe-coded (ratified tell).
+- **Image-model routing is deterministic, never improvised** — route per `library/patterns/imagery-tiers.md` (SVG in code = $0 · decorative no-text → Flux · photo/text/brand → gpt-image-2 · transparency → generate-then-remove-background, since gpt-image-1.5 is unavailable on this account). API keys via environment variables only. Full templates: `research/brand-prompting.md`.

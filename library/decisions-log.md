@@ -1,6 +1,6 @@
 # Cross-Project Decisions Log — Anti-Convergence
 
-> Models converge on the same choices unless actively prevented (see `system/research/2026-06-11-foundation.md`:
+> Models converge on the same choices unless actively prevented (see `research/2026-06-11-foundation.md`:
 > Anthropic had to ban Space Grotesk by name). This log makes convergence visible and bans it.
 
 **Rule:** before the direction phase closes, check this table. Reusing any value from a

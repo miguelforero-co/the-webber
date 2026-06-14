@@ -1,6 +1,6 @@
 # VLM-as-Judge for UI Design: Research Findings
 **Date:** 2026-06-11  
-**Resolves:** `system/research/2026-06-11-foundation.md §4` — "VLM-as-judge for UI" gap  
+**Resolves:** `research/2026-06-11-foundation.md §4` — "VLM-as-judge for UI" gap  
 **Scope:** State of the art 2024-2026 · 14 sources fetched · adversarial verification applied  
 **Purpose:** Inform Pass B scoring in `.claude/skills/critique/SKILL.md`; supply ready-to-paste 0-4 rubric per dimension.
 

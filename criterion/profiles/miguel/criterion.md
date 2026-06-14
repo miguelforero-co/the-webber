@@ -1,6 +1,6 @@
 # Miguel's criterion — the master law
 
-Source: `system/CALIBRATION.md` (ingested 2026-06-11). His words outrank every reference-derived rule in this library. Quotes preserved because the specificity IS the criterion.
+Source: `intake.md` (the raw calibration, ingested 2026-06-11). His words outrank every reference-derived rule. Quotes preserved because the specificity IS the criterion.
 
 ## The one non-negotiable: MASSIVE referencing
 

@@ -4,7 +4,7 @@
 > Miguel ratifies or rejects proposals during the retro phase. Ratified tells are law:
 > a single occurrence in a final preview is a critical, blocking issue.
 
-Sources: Miguel's professional criterion; Anthropic frontend-design skill blocklist (verified, see `system/research/2026-06-11-foundation.md`); ui-ux-pro-max anti-pattern lists (verified).
+Sources: Miguel's professional criterion; Anthropic frontend-design skill blocklist (verified, see `research/2026-06-11-foundation.md`); ui-ux-pro-max anti-pattern lists (verified).
 
 ## Typography tells
 
@@ -61,9 +61,9 @@ Sources: Miguel's professional criterion; Anthropic frontend-design skill blockl
 - **Character/mascot inconsistency across a set** (faces/proportions drift between poses).
 - **Generated art used ONLY as framed photos** — never cut out, never at icon scale, never loose in sections.
 - **No iconic element** — nothing anyone would remember the site by.
-- **Building before the bench is CLOSED** (RATIFIED — criteria 2026-06-12 + Portfolio-2026 2026-06-13). Any palette/type/layout/wordmark produced before INGESTED analyzed references exist is model-default by definition — slop regardless of polish. **Hunting URLs is not a closed bench** (Portfolio-2026: 3 multi-agent hunts, ~700k tokens, zero ingested refs → slop). Bench is closed only with ≥6 `library/references/<slug>/analysis.md` + a per-section reference map (`system/FAILURE-MODES.md` GATE 1). Direction/build BLOCKED until then, even when the client asks to "see something first" — satisfy that by closing the bench fast, never by skipping it.
-- **Showing a build to the client without a critic-slop pass** (RATIFIED — Portfolio-2026, 2026-06-13: a ratified uppercase-eyebrow tell shipped straight to Miguel because the pass never ran). "Just the skeleton" / "client is frustrated, show fast" are not exceptions (`FAILURE-MODES.md` GATE 4).
-- **Reacting to client frustration by BUILDING FASTER** (RATIFIED — Portfolio-2026, 2026-06-13). Substituting speed for process when the client is upset deepens the failure every time; the pipeline IS the anti-slop mechanism. Frustration → STOP, return to process (`FAILURE-MODES.md` GATE 0).
+- **Building before the bench is CLOSED** (RATIFIED — criteria 2026-06-12 + Portfolio-2026 2026-06-13). Any palette/type/layout/wordmark produced before INGESTED analyzed references exist is model-default by definition — slop regardless of polish. **Hunting URLs is not a closed bench** (Portfolio-2026: 3 multi-agent hunts, ~700k tokens, zero ingested refs → slop). Bench is closed only with ≥6 `library/references/<slug>/analysis.md` + a per-section reference map (`doctrine/gates.md` GATE 1). Direction/build BLOCKED until then, even when the client asks to "see something first" — satisfy that by closing the bench fast, never by skipping it.
+- **Showing a build to the client without a critic-slop pass** (RATIFIED — Portfolio-2026, 2026-06-13: a ratified uppercase-eyebrow tell shipped straight to Miguel because the pass never ran). "Just the skeleton" / "client is frustrated, show fast" are not exceptions (`doctrine/gates.md` GATE 4).
+- **Reacting to client frustration by BUILDING FASTER** (RATIFIED — Portfolio-2026, 2026-06-13). Substituting speed for process when the client is upset deepens the failure every time; the pipeline IS the anti-slop mechanism. Frustration → STOP, return to process (`doctrine/gates.md` GATE 0).
 
 ## Implementation & completeness tells (ratified — Miguel, criteria post-run 2026-06-12, CALIBRATION §13)
 

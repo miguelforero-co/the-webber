@@ -1,7 +1,7 @@
 # Source map — where criterion comes from
 
 Verified-as-we-go map for the bench phase. Status: `ok` = fetched successfully · `try` = untested · `blocked` = needs workaround.
-**Full verification with working URL patterns: `system/research/sources-verified.md` (2026-06-11) — use its patterns verbatim when hunting.**
+**Full verification with working URL patterns: `research/sources-verified.md` (2026-06-11) — use its patterns verbatim when hunting.**
 Key statuses: OK with patterns → SiteInspire, Lapa Ninja, Landing.love, One Page Love, Minimal Gallery, Httpster, Landing Folio, Awwwards (JS-heavy), Dribbble, Webflow Showcase, 21st.dev. BLOCKED (403, browser/Apify only) → Godly, Land-Book, Mobbin, SaaS Landing Page. DEAD → Nicely Done Club, Page Collective (remove). Call to Idea → JS-only routing, browser-only.
 Tool lead: **designlang/design-extract (same repo, 3.2k★)** — MCP server + Claude Code plugin + DTCG/Tailwind/shadcn emitters; evaluate as dembrandt complement (ROADMAP P1).
 
