@@ -46,7 +46,7 @@ Plans:
   3. A resuming session loads project status from a compact source co-located with the project (in `$WORKSPACE/<project>/`), not from in-harness state files; the entrypoint reflects this.
 **Plans**: 2 plans
 Plans:
-- [ ] 02-01-PLAN.md — Clean-test (RED): engine/verify/clean-test.mjs proving no state/ dir, no residual in-harness state write targets, gates still enforce (STATE-02)
+- [x] 02-01-PLAN.md — Clean-test (RED): engine/verify/clean-test.mjs proving no state/ dir, no residual in-harness state write targets, gates still enforce (STATE-02)
 - [ ] 02-02-PLAN.md — Repoint the 5 writers + 2 concept refs to $WORKSPACE/<slug>/PROGRESS.md; drop global state/STATE.md + dead state/roadmap.md; turn clean-test GREEN (STATE-01, STATE-03)
 **Notes**: `engine/state.mjs` already analyzes `$WORKSPACE/<slug>/` and is NOT dead (naming collision with the deleted `state/` dir) — reuse, don't rebuild. Resolve the location contradiction the diagnosis flagged (hook read ledgers in-harness while gate-check operated on the workspace).
 
