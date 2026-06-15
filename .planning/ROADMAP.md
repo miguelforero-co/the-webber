@@ -71,7 +71,10 @@ Plans:
   1. The criterion is expressed as do/don't instructions referenced by the skills that need them (it permeates the spec); it is no longer a folder whose files accumulate per-run provenance.
   2. Criterion, doctrine, and primitives are de-historicized — no per-run provenance tags (`RATIFIED — dental-kids/BRAVA v1`), dated case logs, or "how to add" growth contracts remain; a rule reads as the current rule, edited in place.
   3. One documented "Spec-driven Design" contract exists stating the loop and the zero-accumulation invariant, referenced from `CLAUDE.md` (edited deliberately as a spec file, never regenerated).
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 04-01-PLAN.md — Wave 0: extend clean-test.mjs with PRESERVATION (green-now) + SEDIMENT-ABSENCE (red-now) + contract assertions
+- [ ] 04-02-PLAN.md — Wave 1: de-historicize criterion/ + doctrine, absorb owner WIP, write spec-driven-design.md + CLAUDE.md link (turns clean-test green)
 **Notes**: `CLAUDE.md` is The Webber's harness entrypoint under restructure — treat it as a spec file to edit deliberately. Do NOT regenerate or overwrite it via any generic claude-md step. Criterion stays as law; only its form changes.
 
 ### Phase 5: Lean Skills & SSOT
@@ -115,7 +118,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 1. Gate Repair | 2/2 | ✓ Complete | 2026-06-15 |
 | 2. State Externalization | 0/2 | Not started | - |
 | 3. Retro De-accumulation | 0/2 | Not started | - |
-| 4. Spec-driven Design Contract | 0/TBD | Not started | - |
+| 4. Spec-driven Design Contract | 0/2 | Not started | - |
 | 5. Lean Skills & SSOT | 0/TBD | Not started | - |
 | 6. Hygiene & Orphans | 0/TBD | Not started | - |
 | 7. Invocable Distribution | 0/TBD | Not started | - |
