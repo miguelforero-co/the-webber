@@ -2,7 +2,7 @@
 
 ## What This Is
 
-The Webber is an agentic harness that designs award-grade websites from a single instruction by referencing massively and "stealing with criterion." This milestone restructures it into a **clean, non-accumulative "Spec-driven Design" harness** — the design-world analog of GSD's spec-driven *development*. The harness must be a tightly-defined repository whose only contents are its current spec (doctrine, criterion-as-instructions, neutral primitives, skills, engine); all per-project and per-run state lives **outside** the harness, and improvements **modify the spec in place** rather than appending history.
+The Webber is an agentic harness that designs award-grade websites from a single instruction by referencing massively and "stealing with criterion." This milestone restructures it into a **clean, non-accumulative "Spec-driven Design" harness** — the design-world analog of GSD's spec-driven *development*. The end-goal is an **invocable system like GSD**: not a folder you open, but something installed to a runtime home that you invoke in *any* project to start the full design pipeline (Phase 7). The harness must be a tightly-defined repository whose only contents are its current spec (doctrine, criterion-as-instructions, neutral primitives, skills, engine); all per-project and per-run state lives **outside** the harness, and improvements **modify the spec in place** rather than appending history.
 
 ## Core Value
 
@@ -73,6 +73,8 @@ The Webber is an agentic harness that designs award-grade websites from a single
 | Retro proposes reviewed spec diffs; never auto-appends run learnings | Retro is the root-cause write-back engine; severing it satisfies the zero-accumulation invariant | — Pending |
 | Skip GSD's generic domain/stack/features research | The four-investigation diagnosis is a deeper, purpose-built substitute | ✓ Good |
 | Standard granularity (5-8 phases), Opus (Quality) for planning agents | Owner choices; matches scientific, step-by-step method and "no escatimes" | ✓ Good |
+| Invocable distribution is the end-goal (Phase 7; DIST promoted v2→v1) | Owner: "yo abro esto en un proyecto y él empieza todo ese flujo… como get shit done" | — Pending |
+| Run the rebuild autonomously — advance through phases without per-gate approval | Owner: "Dale avanza, tú ya tienes la indicación" | — Pending |
 
 ## Evolution
 

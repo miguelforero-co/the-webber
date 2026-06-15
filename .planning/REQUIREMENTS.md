@@ -40,14 +40,21 @@ Requirements for this restructure milestone. Each maps to exactly one roadmap ph
 - [ ] **HYG-02**: Reference/primitive material is timeless (no dated freshness sweeps) and image-model routing has one canonical, correct table (the `gpt-image-1.5` contradiction resolved)
 - [ ] **HYG-03**: Orphaned code/scaffolding is wired in or removed — `engine/evaluator/verdict.mjs`, `scripts/genimg.ts` home, stale `.gitkeep` files, and `library/`→`primitives/` leftovers
 
+### Invocable System
+
+> Promoted from v2 → v1 after the owner clarified the end-goal: The Webber must be a system you **invoke in any project** (like GSD), not a folder you open.
+
+- [ ] **DIST-01**: The harness installs to a runtime home (e.g. `~/.claude/`) and its skills/commands + conductor are invocable from an arbitrary project directory, without copying the organism into that project
+- [ ] **DIST-02**: Invoking the harness in any project starts the full pipeline loop and writes ALL run state/outputs to that project's workspace, never back into the harness distribution
+- [ ] **DIST-03**: The loop is deterministic and self-describing — the same gate questions/checkpoints fire every run, it knows where it is via externalized state, and it advances/saves the same way every time (verifiable by invoking it cold in a fresh throwaway project)
+
 ## v2 Requirements
 
 Deferred — acknowledged but not in this milestone.
 
-### Distribution
+### Distribution polish
 
-- **DIST-01**: Package the harness as a versioned, replaceable distribution (npm-style clean install like GSD)
-- **DIST-02**: A compact JSON status resolver (`webber-tools query`) analogous to GSD's `gsd-tools query init`
+- **DIST-04**: A compact JSON status resolver (`webber-tools query`) analogous to GSD's `gsd-tools query init` (nice-to-have; the conductor can read state via `engine/state.mjs` until then)
 
 ## Out of Scope
 
@@ -57,7 +64,7 @@ Deferred — acknowledged but not in this milestone.
 | Changing generated-site design quality | This milestone is harness structure, not site aesthetics |
 | Adding new pipeline phases / specialist roles | Restructure existing, don't expand |
 | Removing criterion as a concept | Criterion stays as law; it changes form (instructions that permeate), not existence |
-| npm packaging / distribution mechanism | Adopt GSD patterns, not its packaging, this milestone (see v2) |
+| Publishing to a public registry (npm publish) | Invocable install to a runtime home is in scope (Phase 7, DIST-01); public distribution is not |
 
 ## Traceability
 
@@ -78,10 +85,13 @@ Deferred — acknowledged but not in this milestone.
 | HYG-01 | Phase 6 | Pending |
 | HYG-02 | Phase 6 | Pending |
 | HYG-03 | Phase 6 | Pending |
+| DIST-01 | Phase 7 | Pending |
+| DIST-02 | Phase 7 | Pending |
+| DIST-03 | Phase 7 | Pending |
 
 **Coverage:**
-- v1 requirements: 15 total
-- Mapped to phases: 15 ✓
+- v1 requirements: 18 total
+- Mapped to phases: 18 ✓
 - Unmapped: 0 ✓
 
 ---

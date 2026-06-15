@@ -18,6 +18,7 @@ A brownfield, surgical restructure of The Webber into a clean, non-accumulative 
 - [ ] **Phase 4: Spec-driven Design Contract** - Criterion as permeating instructions, de-historicized docs, one named contract
 - [ ] **Phase 5: Lean Skills & SSOT** - Thin skills via progressive disclosure; one canonical home per fact; zero dead links
 - [ ] **Phase 6: Hygiene & Orphans** - Archive build/run history, de-date references, resolve the image-model contradiction, wire-or-remove orphans
+- [ ] **Phase 7: Invocable Distribution** - Package the harness so it installs to a runtime home and runs its full pipeline when invoked in ANY project (like GSD), state in the project workspace
 
 ## Phase Details
 
@@ -87,19 +88,31 @@ Plans:
   3. Orphaned code/scaffolding is wired in or removed — `engine/evaluator/verdict.mjs`, `scripts/genimg.ts`'s home, stale `.gitkeep` files in populated dirs, and `library/`→`primitives/` leftovers are each resolved.
 **Plans**: TBD
 
+### Phase 7: Invocable Distribution
+**Goal**: The Webber works like GSD — not a folder you open, but a system you **invoke in any project** and it runs the full design pipeline (consistent questions, loops, knowing when/where/how to save and advance), with all state in that project's workspace.
+**Depends on**: Phases 1-6 (the harness must be clean, non-accumulative, state-externalized, and lean before it can be cleanly packaged and invoked anywhere)
+**Requirements**: DIST-01, DIST-02, DIST-03
+**Success Criteria** (what must be TRUE):
+  1. The harness installs to a runtime home (e.g. `~/.claude/`) and its skills/commands + conductor are invocable from an arbitrary project directory — like `gsd-core` — without copying the organism into that project.
+  2. Invoking the harness in any project starts the pipeline loop (`/webber` conductor or the brief→…→retro flow) and writes ALL run state/outputs to that project's workspace, never back into the harness distribution.
+  3. The loop is deterministic and self-describing: the same gate questions/checkpoints fire every run, it knows where it is via the externalized state (Phase 2), and it advances/saves the same way every time — verifiable by invoking it cold in a fresh throwaway project.
+**Plans**: TBD
+**Notes**: This is the capstone that realizes the owner's end-goal ("yo abro esto en un proyecto y él empieza todo ese flujo"). Mirror GSD's install/runtime-home pattern (`bin/install.js` → `~/.claude/...`); do NOT require opening the the-webber folder. The DIST items were originally v2 — promoted to v1 after the owner clarified invocability is the point of the system.
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Gate Repair | 0/2 | Planned | - |
+| 1. Gate Repair | 2/2 | ✓ Complete | 2026-06-15 |
 | 2. State Externalization | 0/TBD | Not started | - |
 | 3. Retro De-accumulation | 0/TBD | Not started | - |
 | 4. Spec-driven Design Contract | 0/TBD | Not started | - |
 | 5. Lean Skills & SSOT | 0/TBD | Not started | - |
 | 6. Hygiene & Orphans | 0/TBD | Not started | - |
+| 7. Invocable Distribution | 0/TBD | Not started | - |
 
 ## Locked — do not regress
 
