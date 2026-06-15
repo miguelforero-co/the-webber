@@ -225,5 +225,87 @@ const contract = existsSync(join(ROOT, "doctrine/spec-driven-design.md"))
 check("contract states the zero-accumulation invariant",
   /zero-accumulation|never .* append|modif.* in place/i.test(contract));
 
+// ===========================================================================
+// Phase 6 — Hygiene & Orphans (HYG-02)
+//
+// Locks the HYG-02 contract executably BEFORE Plan 06-02's de-date edits run, so
+// the de-date is proven correct (and over-stripping is caught) the moment 06-02
+// runs the suite. Three additions, RED-first the same way Assertions 1-9 were:
+//   - (A) WIDENED dated-provenance ban over primitives/ + research/ — RED NOW because
+//         those files still carry `VERIFIED 2026-` tags, dated freshness-sweep prose,
+//         dated run-provenance, and run-name retro tags. GREEN after 06-02 strips them.
+//   - (B) IMAGE-SSOT assertion — research/brand-prompting.md must route transparency via
+//         a POINTER to imagery-tiers.md, never restate `gpt-image-1.5`. RED NOW on the
+//         live `| Any PNG with transparent background | openai/gpt-image-1.5 |` row +
+//         the missing imagery-tiers.md pointer. GREEN after 06-02 collapses the table.
+//   - (C) PRESERVATION assertion (anti-over-strip) — the timeless content (birefnet,
+//         Nano Banana, flood-fill, the T-templates, the WHERE-to-hunt source list)
+//         MUST stay grep-present. GREEN NOW and MUST STAY GREEN through 06-02's strips.
+//
+// SCOPE (mitigates T-06-01, Tampering): the dated-provenance corpus is an EXPLICIT
+// primitives/ + research/ file list, NEVER a repo glob — it excludes .planning/ and
+// docs/genesis/ so diagnosis/archive text can't false-positive (same idiom as
+// Assertion 8). Every sediment regex is anchored to the provenance FORM
+// (`VERIFIED \d{4}-`, `freshness sweep \d{4}-`, `\(<run-name> …\)`, `Origin: …retro`,
+// or a bare `\d{4}-\d{2}-\d{2}` — verified in 06-RESEARCH §2 to be ONLY run-dates in
+// these files, never a timeless version string), NEVER the bare concept word.
+//
+// COLLISION GUARD (mitigates T-06-03, the #1 trap): the image-SSOT regex bans the
+// ROUTING FORM (`transparent…gpt-image-1.5` on one line), so it does NOT flag the
+// legitimate "gpt-image-1.5 unavailable on this fal account" EXPLANATION in
+// imagery-tiers.md — and a positive preservation check below asserts that explanation
+// MUST survive.
+//
+// NOTE for Plan 06-02: 06-02 renames research/2026-06-11-foundation.md → foundation.md;
+// when it does, it MUST update the filename in PRIM_RESEARCH below in the same change.
+// ===========================================================================
+
+// --- (A) Widened dated-provenance ban over primitives/ + research/ (RED until 06-02) ---
+// Explicit file list, NOT a repo glob (see SCOPE above).
+const PRIM_RESEARCH = [
+  "primitives/sources.md",
+  "primitives/patterns/imagery-tiers.md",
+  "primitives/patterns/commerce-presence.md",
+  "primitives/patterns/product-photography.md",
+  "research/brand-prompting.md",
+  "research/motion-stack.md",
+  "research/sources-verified.md",
+  "research/vlm-critique.md",
+  "research/2026-06-11-foundation.md", // 06-02 renames this → research/foundation.md; update here in the SAME change
+].map((f) => readFileSync(join(ROOT, f), "utf8")).join("\n");
+
+check("no VERIFIED-YYYY tag in primitives/research", !/VERIFIED\s+\d{4}-/i.test(PRIM_RESEARCH));
+check("no freshness-sweep run tag in primitives/research", !/freshness sweep\s+\d{4}-/i.test(PRIM_RESEARCH));
+check("no dated run-provenance in primitives/research", !/\d{4}-\d{2}-\d{2}/.test(PRIM_RESEARCH));
+check("no run-name retro tag in primitives/research",
+  !/\((?:dental-kids|cafe-la-pepita|streetwear-store|cifra|lukas)[^)]*\)/i.test(PRIM_RESEARCH));
+check("no 'Origin: …retro' provenance in primitives/research", !/Origin:[^.\n]*retro/i.test(PRIM_RESEARCH));
+
+// --- (B) Image-SSOT: brand-prompting points to imagery-tiers.md, never restates the route ---
+// RED NOW: the §1.1 routing table still carries the gpt-image-1.5 transparency row and
+// no pointer to imagery-tiers.md. GREEN after 06-02 replaces the table with a pointer.
+const brandPrompting = readFileSync(join(ROOT, "research/brand-prompting.md"), "utf8");
+// Routing-form ban (collision-guarded — the "unavailable" explanation lives in imagery-tiers.md, not here):
+check("brand-prompting routes transparency via a pointer, not gpt-image-1.5",
+  !/transparent[^\n]*gpt-image-1\.5/i.test(brandPrompting));
+// Canonical pointer must land:
+check("brand-prompting points image routing to imagery-tiers.md", /imagery-tiers\.md/.test(brandPrompting));
+// Collision-guard proof (GREEN now, STAYS green): the legitimate "unavailable" explanation survives.
+check("imagery-tiers keeps the gpt-image-1.5-unavailable explanation",
+  /gpt-image-1\.5 unavailable/i.test(readFileSync(join(ROOT, "primitives/patterns/imagery-tiers.md"), "utf8")));
+
+// --- (C) Preservation (anti-over-strip): timeless content MUST survive 06-02 (GREEN, STAYS green) ---
+const imageryTiers = readFileSync(join(ROOT, "primitives/patterns/imagery-tiers.md"), "utf8");
+for (const t of ["birefnet", "Nano Banana", "flood-fill"]) {
+  check(`imagery-tiers content preserved: ${t}`, imageryTiers.includes(t));
+}
+for (const t of ["T-1", "T-7"]) {
+  check(`brand-prompting template preserved: ${t}`, brandPrompting.includes(t));
+}
+// The WHERE-to-hunt map is the timeless heart of sources.md — its source-list heading must survive.
+const sources = readFileSync(join(ROOT, "primitives/sources.md"), "utf8");
+check("sources.md WHERE-to-hunt map preserved: Miguel's source list",
+  sources.includes("Miguel's source list"));
+
 console.log(pass ? "\nCLEAN TEST: PASS" : "\nCLEAN TEST: FAIL");
 process.exit(pass ? 0 : 1);
