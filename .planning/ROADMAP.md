@@ -58,7 +58,10 @@ Plans:
   1. Retro writes per-run learnings only to `$WORKSPACE/<project>/RETRO.md` and never appends into harness `primitives/`, `criterion/`, `doctrine/`, or `research/` — the `retro/SKILL.md` auto-write-back steps (`:11,12,22,25,28`) no longer mutate the harness.
   2. Any harness spec improvement a run surfaces is captured as a proposed, owner-reviewed diff — never an automatic write-back triggered by the run itself.
   3. The "retro is not done until it changes the harness" enforcement is reframed so a clean run can complete without mutating the spec (a no-change retro is valid).
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 03-01-PLAN.md — Extend clean-test.mjs with RETRO-01/02 write-verb-scoped assertions (Wave 0, RED-first)
+- [ ] 03-02-PLAN.md — Rewrite retro/SKILL.md to project-only capture + reframe both enforcement sites (webber:55) + principles:25 clause (turns clean-test GREEN)
 
 ### Phase 4: Spec-driven Design Contract
 **Goal**: The owner's criterion lives as do/don't instructions woven into the spec rather than a siloed accumulating folder, every doc is de-historicized, and the harness states its own loop and invariant once.
@@ -111,7 +114,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 |-------|----------------|--------|-----------|
 | 1. Gate Repair | 2/2 | ✓ Complete | 2026-06-15 |
 | 2. State Externalization | 0/2 | Not started | - |
-| 3. Retro De-accumulation | 0/TBD | Not started | - |
+| 3. Retro De-accumulation | 0/2 | Not started | - |
 | 4. Spec-driven Design Contract | 0/TBD | Not started | - |
 | 5. Lean Skills & SSOT | 0/TBD | Not started | - |
 | 6. Hygiene & Orphans | 0/TBD | Not started | - |
