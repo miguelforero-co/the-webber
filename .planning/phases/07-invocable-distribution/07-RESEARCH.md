@@ -260,7 +260,7 @@ description: The conductor — drive an approved-brief project through the pipel
 ---
 @~/.claude/the-webber/doctrine/pipeline.md
 @~/.claude/the-webber/doctrine/gates.md
-Run the conductor loop from @~/.claude/the-webber/skills/webber/conductor.md end-to-end.
+Run the conductor loop from @~/.claude/the-webber/.claude/skills/webber/SKILL.md end-to-end.
 ```
 
 ## State of the Art
@@ -349,17 +349,17 @@ GSD's installer is ~12k lines / 16 runtimes — far beyond this milestone's scop
 | D5 | npm publish vs local install | REQUIREMENTS.md:68 keeps public `npm publish` Out of Scope; install-to-home is in scope. Confirm the installer ships via `npx <git-url>` / local tarball, not a public registry. | Honor Out of Scope: install from the repo/tarball, not a published registry, for this milestone. |
 | D6 | Reconcile the stale retro line in the entrypoint | CLAUDE.md:24 ("retro is mandatory… accumulates neutral primitives") contradicts Phase 3/4. | Rewrite from `doctrine/spec-driven-design.md` when authoring AGENTS.md; flag if Phases 3-5 land before 7. |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Does Antigravity's "ephemeral, file-based" skill model persist a SKILL.md the same way Claude does, or release it after the task?**
    - What we know: Antigravity skills are "lightweight, ephemeral task definitions… context released when done" [CITED: medium/google-cloud Antigravity skills]; GSD nonetheless installs SKILL.md to its probed home with a converter.
    - What's unclear: whether a long-running conductor loop survives Antigravity's context-release model.
-   - Recommendation: defer Antigravity to 7.3; validate the loop-survival empirically there. Codex (stable SKILL.md) is the safer second agent.
+   - **RESOLVED (disposition: DEFERRED to Phase 7.3).** Antigravity is out of the locked MVP (D1 = Claude + Codex). Loop-survival under Antigravity's context-release model will be validated empirically in 7.3 when its descriptor/converter are added. Codex (stable SKILL.md) is the MVP's second agent, so this question does not block Phase 7's MVP.
 
 2. **Exact Codex AGENTS.md search order from an arbitrary project dir.**
    - What we know: Codex reads AGENTS.md natively, closest-file-wins hierarchy [CITED: codex.danielvaughan.com].
-   - What's unclear: whether a *global* (`~/.codex`) AGENTS.md is read, or only project-tree ones — which affects whether the installer writes a home-level or project-level entrypoint.
-   - Recommendation: verify at plan time against Codex docs; design the installer to write whichever scope Codex actually reads (likely both home + project pointer).
+   - What was unclear: whether a *global* (`~/.codex`) AGENTS.md is read, or only project-tree ones — which affects whether the installer writes a home-level or project-level entrypoint.
+   - **RESOLVED (verified 2026-06-15 via web).** Codex builds its instruction chain once per session from a **global `~/.codex/AGENTS.md`** (or `$CODEX_HOME/AGENTS.md`) — read as the ROOT of the chain — concatenated with every project-tree `AGENTS.md` from the git root down to cwd (closer-to-cwd = higher precedence, root-first/leaf-last, capped ~32 KiB). An `AGENTS.override.md` at a level supersedes that level's `AGENTS.md`. **Implication for Plan 02:** writing the home-level `<codexHome>/AGENTS.md` is correct and sufficient for MVP invocability — Codex reads it in EVERY project dir without copying the organism. No project-level pointer is required for the MVP; project-tree files (if a user adds them) layer on top with higher precedence, which is the desired behavior, not a conflict. [VERIFIED: codegateway.dev/agents-md-playbook-2026; codex.danielvaughan.com/2026/03/26/agents-md-advanced-patterns; thepromptshelf.dev/blog/agents-md-codex-setup-guide-2026]
 
 ## Environment Availability
 
