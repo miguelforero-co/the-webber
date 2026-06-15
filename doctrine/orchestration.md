@@ -43,10 +43,11 @@ After every dispatch returns, the orchestrator VERIFIES before consuming: output
 ## Parallelism & frugality (hard)
 
 - Parallel only when outputs are disjoint files (analysts on separate references: yes; builders on one file: never).
-- ≤5 concurrent dispatches; ≤6-8 fresh ingested references per project; larger fan-outs need owner approval with a cost estimate.
+- ≤5 concurrent dispatches by default; larger fan-outs need owner approval with a cost estimate. **Exception: bench `analyst` dispatches may run up to 8 concurrent in ONE wave** — they are disjoint reads (one reference each, separate files), the canonical safe fan-out, and the ≤5 cap was just forcing a wasteful second wave that nearly doubled bench wall-clock. This carve-out is analysts-only; every other role stays ≤5.
+- ≤6-8 fresh ingested references per project.
 - Every project's referencing is FRESH — there is no stored reference corpus to query first (it biased the look; removed, `docs/genesis/flow-fix-no-library-bias.md`). `primitives/` holds only neutral HOW + the hunt map (`sources.md`).
 - Image generation: ALWAYS the async queue (submit → fetch by base namespace), never sync.
-- Subagents are good when cheap and surgically instructed; what's forbidden is unscoped fan-out and delegating senior creative judgment. (Origin: a deep-research workflow once burned the monthly limit with 100+ agents.)
+- Subagents are good when cheap and surgically instructed; what's forbidden is unscoped fan-out and delegating senior creative judgment.
 
 ## Disposable scaffolds
 
