@@ -60,7 +60,7 @@ Plans:
   3. The "retro is not done until it changes the harness" enforcement is reframed so a clean run can complete without mutating the spec (a no-change retro is valid).
 **Plans**: 2 plans
 Plans:
-- [ ] 03-01-PLAN.md — Extend clean-test.mjs with RETRO-01/02 write-verb-scoped assertions (Wave 0, RED-first)
+- [x] 03-01-PLAN.md — Extend clean-test.mjs with RETRO-01/02 write-verb-scoped assertions (Wave 0, RED-first)
 - [ ] 03-02-PLAN.md — Rewrite retro/SKILL.md to project-only capture + reframe both enforcement sites (webber:55) + principles:25 clause (turns clean-test GREEN)
 
 ### Phase 4: Spec-driven Design Contract

@@ -20,8 +20,8 @@ Requirements for this restructure milestone. Each maps to exactly one roadmap ph
 
 ### Retro De-accumulation
 
-- [ ] **RETRO-01**: Retro writes its per-run learnings only to the project workspace (e.g. `$WORKSPACE/<project>/RETRO.md`) and never appends into harness `primitives/`, `criterion/`, `doctrine/`, or `research/`
-- [ ] **RETRO-02**: Harness spec improvements happen as deliberate, owner-reviewed edits (a proposed diff), never as an automatic write-back triggered by a project run
+- [x] **RETRO-01**: Retro writes its per-run learnings only to the project workspace (e.g. `$WORKSPACE/<project>/RETRO.md`) and never appends into harness `primitives/`, `criterion/`, `doctrine/`, or `research/`
+- [x] **RETRO-02**: Harness spec improvements happen as deliberate, owner-reviewed edits (a proposed diff), never as an automatic write-back triggered by a project run
 
 ### Spec-driven Design
 
@@ -75,8 +75,8 @@ Deferred — acknowledged but not in this milestone.
 | STATE-01 | Phase 2 | Complete |
 | STATE-02 | Phase 2 | Complete |
 | STATE-03 | Phase 2 | Complete |
-| RETRO-01 | Phase 3 | Pending |
-| RETRO-02 | Phase 3 | Pending |
+| RETRO-01 | Phase 3 | Complete |
+| RETRO-02 | Phase 3 | Complete |
 | SPEC-01 | Phase 4 | Pending |
 | SPEC-02 | Phase 4 | Pending |
 | SPEC-03 | Phase 4 | Pending |
