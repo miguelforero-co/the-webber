@@ -1,0 +1,106 @@
+# Roadmap: The Webber — Spec-driven Design Rebuild
+
+## Overview
+
+A brownfield, surgical restructure of The Webber into a clean, non-accumulative "Spec-driven Design" harness — the design-world analog of GSD's spec-driven *development*. The diagnosis (`.planning/research/DIAGNOSIS.md`) proved the pipeline spine and single-sourced model table are sound; this milestone does **not** rebuild them. It repairs a live critical regression (gates silently disabled, entrypoint pointing at a deleted file), relocates all per-project/run state out of the harness into `$WORKSPACE/<project>/`, severs the retro write-back loop that re-accumulates sediment, rewrites the criterion as do/don't instructions that permeate the spec, thins the skills via `@`-include progressive disclosure with zero dead links, and clears the historical/orphan detritus. Each phase restores or hardens one structural property; together they make the harness pass the clean test.
+
+**Definition of done (whole milestone):** You can `rm -rf` all project/run state and the harness remains intact, runnable, with gates enforced and zero dead references — and no project run can write sediment back into the harness.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+- [ ] **Phase 1: Gate Repair** - Restore deterministic gate enforcement and a non-dangling session entrypoint
+- [ ] **Phase 2: State Externalization** - Move all per-project/run state out of the harness into `$WORKSPACE/<project>/`; pass the clean test
+- [ ] **Phase 3: Retro De-accumulation** - Sever the write-back loop; learnings go to the project, spec edits become reviewed diffs
+- [ ] **Phase 4: Spec-driven Design Contract** - Criterion as permeating instructions, de-historicized docs, one named contract
+- [ ] **Phase 5: Lean Skills & SSOT** - Thin skills via progressive disclosure; one canonical home per fact; zero dead links
+- [ ] **Phase 6: Hygiene & Orphans** - Archive build/run history, de-date references, resolve the image-model contradiction, wire-or-remove orphans
+
+## Phase Details
+
+### Phase 1: Gate Repair
+**Goal**: The deterministic safety net every later phase relies on works again — gates enforce regardless of run-state location, and a fresh session loads with zero dead references.
+**Depends on**: Nothing (first phase — fixes the live regression that blocks everything)
+**Requirements**: GATE-01, GATE-02
+**Success Criteria** (what must be TRUE):
+  1. The Stop hook (`gate-guard.mjs`) never silently `exit(0)`s into a no-op because its state location is absent — gate enforcement runs deterministically whether or not run-state exists.
+  2. A pending gate whose artifact is missing/empty blocks stop (exit 2 + actionable stderr); a satisfied gate passes — verifiable by simulating both.
+  3. Opening a fresh or resuming session via `CLAUDE.md` loads correctly: every path it points at exists, with no reference to the deleted `state/` tree.
+**Plans**: TBD
+**Notes**: GATE's *correctness* fix must stay unblocked. The hook reads its pending-gate directive from a state location — Phase 1 may either make enforcement location-agnostic now and let Phase 2 finalize the new home, or land the hook fix together with the new state location if that proves cleaner. Either way, leaving Phase 1 with gates verifiably enforcing is the gate for Phase 1 itself. Do NOT regress the phase→skill→artifact→gate-check spine or `engine/verify/gate-check.mjs`.
+
+### Phase 2: State Externalization
+**Goal**: Every per-project/run artifact lives in `$WORKSPACE/<project>/`, never in the harness repo — and the harness provably survives deletion of all such state.
+**Depends on**: Phase 1 (enforcement must be sound before its state substrate moves; sequence adjacently — GATE-01's location-independent design and STATE-01 are tightly coupled)
+**Requirements**: STATE-01, STATE-02, STATE-03
+**Success Criteria** (what must be TRUE):
+  1. Progress ledgers, run logs, and session handoff are written to `$WORKSPACE/<project>/`; no skill or hook writes `PROGRESS-*.md`, `runs/`, or `STATE.md` inside the harness (the writers in `webber/SKILL.md`, `direction/SKILL.md`, `retro/SKILL.md` are repointed).
+  2. The harness passes a "clean test": after deleting all project/run state, the harness is intact and runnable, and gates still enforce — verifiable by a check.
+  3. A resuming session loads project status from a compact source co-located with the project (in `$WORKSPACE/<project>/`), not from in-harness state files; the entrypoint reflects this.
+**Plans**: TBD
+**Notes**: `engine/state.mjs` already analyzes `$WORKSPACE/<slug>/` and is NOT dead (naming collision with the deleted `state/` dir) — reuse, don't rebuild. Resolve the location contradiction the diagnosis flagged (hook read ledgers in-harness while gate-check operated on the workspace).
+
+### Phase 3: Retro De-accumulation
+**Goal**: The harness stops learning by silently writing run-specific sediment into itself — the root-cause contamination channel is closed; improvements become deliberate, reviewed edits.
+**Depends on**: Phase 2 (retro writes learnings to the project workspace, which must exist as the externalized state target first)
+**Requirements**: RETRO-01, RETRO-02
+**Success Criteria** (what must be TRUE):
+  1. Retro writes per-run learnings only to `$WORKSPACE/<project>/RETRO.md` and never appends into harness `primitives/`, `criterion/`, `doctrine/`, or `research/` — the `retro/SKILL.md` auto-write-back steps (`:11,12,22,25,28`) no longer mutate the harness.
+  2. Any harness spec improvement a run surfaces is captured as a proposed, owner-reviewed diff — never an automatic write-back triggered by the run itself.
+  3. The "retro is not done until it changes the harness" enforcement is reframed so a clean run can complete without mutating the spec (a no-change retro is valid).
+**Plans**: TBD
+
+### Phase 4: Spec-driven Design Contract
+**Goal**: The owner's criterion lives as do/don't instructions woven into the spec rather than a siloed accumulating folder, every doc is de-historicized, and the harness states its own loop and invariant once.
+**Depends on**: Phase 3 (de-accumulation must be in force before reshaping criterion into permeating instructions, so the new form starts clean)
+**Requirements**: SPEC-01, SPEC-02, SPEC-03
+**Success Criteria** (what must be TRUE):
+  1. The criterion is expressed as do/don't instructions referenced by the skills that need them (it permeates the spec); it is no longer a folder whose files accumulate per-run provenance.
+  2. Criterion, doctrine, and primitives are de-historicized — no per-run provenance tags (`RATIFIED — dental-kids/BRAVA v1`), dated case logs, or "how to add" growth contracts remain; a rule reads as the current rule, edited in place.
+  3. One documented "Spec-driven Design" contract exists stating the loop and the zero-accumulation invariant, referenced from `CLAUDE.md` (edited deliberately as a spec file, never regenerated).
+**Plans**: TBD
+**Notes**: `CLAUDE.md` is The Webber's harness entrypoint under restructure — treat it as a spec file to edit deliberately. Do NOT regenerate or overwrite it via any generic claude-md step. Criterion stays as law; only its form changes.
+
+### Phase 5: Lean Skills & SSOT
+**Goal**: Skills are thin orchestrators that reference shared doctrine/criterion via progressive disclosure, every fact has exactly one canonical home, and every cross-reference resolves to a file that exists.
+**Depends on**: Phase 4 (the permeating-criterion form and the contract are the references skills will `@`-include; thin against the final shape, not a moving target)
+**Requirements**: LEAN-01, LEAN-02
+**Success Criteria** (what must be TRUE):
+  1. Skills no longer restate pipeline/gate/dimension definitions inline — bench rings + 5 dimensions (`bench/SKILL.md`, `analyst.md`), gate checklists, and the model table are referenced from their canonical home, not duplicated.
+  2. Every fact has exactly one canonical home (the SSOT violations the diagnosis listed are collapsed to single sources).
+  3. Zero dead links across the harness — every cross-reference resolves to an existing file, verifiable by a link check (the ~13 dangling refs from the `state/` and `library/` teardowns are gone).
+**Plans**: TBD
+
+### Phase 6: Hygiene & Orphans
+**Goal**: The running harness contains only load-bearing, timeless, correct, wired material — build/run history archived out, references de-dated, the image-model contradiction resolved, and every orphan wired in or removed.
+**Depends on**: Phase 5 (final consolidation; runs largely independent and may parallelize, but lands last so SSOT/link cleanup doesn't re-orphan files)
+**Requirements**: HYG-01, HYG-02, HYG-03
+**Success Criteria** (what must be TRUE):
+  1. Build/run history (`docs/genesis/*`, run histories) is archived out of the running harness, leaving only load-bearing docs (e.g. `flow-fix-no-library-bias.md`).
+  2. Reference/primitive material is timeless (no dated freshness sweeps), and image-model routing has one canonical, correct table — the `gpt-image-1.5` transparency contradiction between the global `~/CLAUDE.md` and `primitives/patterns/imagery-tiers.md`/`principles.md` is resolved to one source.
+  3. Orphaned code/scaffolding is wired in or removed — `engine/evaluator/verdict.mjs`, `scripts/genimg.ts`'s home, stale `.gitkeep` files in populated dirs, and `library/`→`primitives/` leftovers are each resolved.
+**Plans**: TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Gate Repair | 0/TBD | Not started | - |
+| 2. State Externalization | 0/TBD | Not started | - |
+| 3. Retro De-accumulation | 0/TBD | Not started | - |
+| 4. Spec-driven Design Contract | 0/TBD | Not started | - |
+| 5. Lean Skills & SSOT | 0/TBD | Not started | - |
+| 6. Hygiene & Orphans | 0/TBD | Not started | - |
+
+## Locked — do not regress
+
+From the diagnosis (`.planning/research/DIAGNOSIS.md`), confirmed clean and out of scope to rebuild:
+- The pipeline spine: `fase → skill → artefacto → gate-check` lines up across all 10 phases; every gated artifact has a matching key in `engine/verify/gate-check.mjs`.
+- The single-sourced capability→model table in `doctrine/orchestration.md` (zero model names in agent bodies).
+- Fresh-per-project referencing (no stored reference corpus in the organism).

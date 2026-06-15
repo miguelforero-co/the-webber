@@ -61,31 +61,29 @@ Deferred — acknowledged but not in this milestone.
 
 ## Traceability
 
-Populated during roadmap creation.
-
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| GATE-01 | TBD | Pending |
-| GATE-02 | TBD | Pending |
-| STATE-01 | TBD | Pending |
-| STATE-02 | TBD | Pending |
-| STATE-03 | TBD | Pending |
-| RETRO-01 | TBD | Pending |
-| RETRO-02 | TBD | Pending |
-| SPEC-01 | TBD | Pending |
-| SPEC-02 | TBD | Pending |
-| SPEC-03 | TBD | Pending |
-| LEAN-01 | TBD | Pending |
-| LEAN-02 | TBD | Pending |
-| HYG-01 | TBD | Pending |
-| HYG-02 | TBD | Pending |
-| HYG-03 | TBD | Pending |
+| GATE-01 | Phase 1 | Pending |
+| GATE-02 | Phase 1 | Pending |
+| STATE-01 | Phase 2 | Pending |
+| STATE-02 | Phase 2 | Pending |
+| STATE-03 | Phase 2 | Pending |
+| RETRO-01 | Phase 3 | Pending |
+| RETRO-02 | Phase 3 | Pending |
+| SPEC-01 | Phase 4 | Pending |
+| SPEC-02 | Phase 4 | Pending |
+| SPEC-03 | Phase 4 | Pending |
+| LEAN-01 | Phase 5 | Pending |
+| LEAN-02 | Phase 5 | Pending |
+| HYG-01 | Phase 6 | Pending |
+| HYG-02 | Phase 6 | Pending |
+| HYG-03 | Phase 6 | Pending |
 
 **Coverage:**
 - v1 requirements: 15 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 15 ⚠️
+- Mapped to phases: 15 ✓
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-06-15*
-*Last updated: 2026-06-15 after initialization*
+*Last updated: 2026-06-15 after roadmap creation*
