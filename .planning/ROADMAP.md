@@ -47,7 +47,7 @@ Plans:
 **Plans**: 2 plans
 Plans:
 - [x] 02-01-PLAN.md — Clean-test (RED): engine/verify/clean-test.mjs proving no state/ dir, no residual in-harness state write targets, gates still enforce (STATE-02)
-- [ ] 02-02-PLAN.md — Repoint the 5 writers + 2 concept refs to $WORKSPACE/<slug>/PROGRESS.md; drop global state/STATE.md + dead state/roadmap.md; turn clean-test GREEN (STATE-01, STATE-03)
+- [x] 02-02-PLAN.md — Repoint the 5 writers + 2 concept refs to $WORKSPACE/<slug>/PROGRESS.md; drop global state/STATE.md + dead state/roadmap.md; turn clean-test GREEN (STATE-01, STATE-03)
 **Notes**: `engine/state.mjs` already analyzes `$WORKSPACE/<slug>/` and is NOT dead (naming collision with the deleted `state/` dir) — reuse, don't rebuild. Resolve the location contradiction the diagnosis flagged (hook read ledgers in-harness while gate-check operated on the workspace).
 
 ### Phase 3: Retro De-accumulation

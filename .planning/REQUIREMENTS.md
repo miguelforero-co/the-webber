@@ -14,9 +14,9 @@ Requirements for this restructure milestone. Each maps to exactly one roadmap ph
 
 ### State Externalization
 
-- [ ] **STATE-01**: All per-project run state (progress ledgers, run logs, session handoff) is written to `$WORKSPACE/<project>/`, never inside the harness repo
+- [x] **STATE-01**: All per-project run state (progress ledgers, run logs, session handoff) is written to `$WORKSPACE/<project>/`, never inside the harness repo
 - [x] **STATE-02**: The harness passes the "clean test" — deleting all project/run state leaves the harness intact and runnable (verifiable by a check)
-- [ ] **STATE-03**: A resuming session loads project status from a compact source co-located with the project, not from in-harness state files
+- [x] **STATE-03**: A resuming session loads project status from a compact source co-located with the project, not from in-harness state files
 
 ### Retro De-accumulation
 
@@ -72,9 +72,9 @@ Deferred — acknowledged but not in this milestone.
 |-------------|-------|--------|
 | GATE-01 | Phase 1 | Complete |
 | GATE-02 | Phase 1 | Complete |
-| STATE-01 | Phase 2 | Pending |
+| STATE-01 | Phase 2 | Complete |
 | STATE-02 | Phase 2 | Complete |
-| STATE-03 | Phase 2 | Pending |
+| STATE-03 | Phase 2 | Complete |
 | RETRO-01 | Phase 3 | Pending |
 | RETRO-02 | Phase 3 | Pending |
 | SPEC-01 | Phase 4 | Pending |

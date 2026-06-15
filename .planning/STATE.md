@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 02-01-PLAN.md (clean-test RED for STATE-02)
-last_updated: "2026-06-15T17:44:32.378Z"
+status: verifying
+stopped_at: Completed 02-02-PLAN.md (state writers externalized; clean-test GREEN)
+last_updated: "2026-06-15T17:53:52.635Z"
 last_activity: 2026-06-15
 progress:
   total_phases: 7
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 4
-  completed_plans: 3
-  percent: 75
+  completed_plans: 4
+  percent: 100
 ---
 
 # Project State
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-06-15)
 
 Phase: 02 (state-externalization) — EXECUTING
 Plan: 2 of 2
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-06-15
 
 Progress: [░░░░░░░░░░] 0%
@@ -55,6 +55,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P01 | 4 | 2 tasks | 4 files |
 | Phase 01 P02 | 3 | 2 tasks | 2 files |
 | Phase 02 P01 | 8 | 1 tasks | 1 files |
+| Phase 02 P02 | 6 | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -70,6 +71,7 @@ Recent decisions affecting current work:
 - [Phase 01]: GATE-01: gate enforcement made location-agnostic — hook resolves $WORKSPACE from webber.config.json and scans $WORKSPACE/<slug>/PROGRESS.md; silent exit(0)-on-missing-state/ removed; fail-loud on unresolvable config (locked decision A1 / Option A).
 - [Phase 01]: GATE-02: CLAUDE.md session-start repointed to the live analyzer (node engine/state.mjs analyze $WORKSPACE/<slug>); zero state/ dead refs; guarded by entrypoint-links.test.mjs. Lines 7/9 and invariants/hard-rules left verbatim.
 - [Phase 02]: STATE-02: clean-test (engine/verify/clean-test.mjs) ships RED-first — explicit LIVE allowlist grep (excl. docs/genesis + .planning) for residual state/ write targets; gate enforcement proven via spawnSync. GREEN-able by Plan 02-02 repoints.
+- [Phase 02]: STATE-01: all residual in-harness state write instructions (W1-W5) + doctrine/README concept refs (C1-C2) repointed to $WORKSPACE/<slug>/PROGRESS.md; global state/STATE.md write dropped, dead state/roadmap.md pointer removed; clean-test GREEN.
 
 ### Pending Todos
 
@@ -91,6 +93,6 @@ Items acknowledged and carried forward:
 
 ## Session Continuity
 
-Last session: 2026-06-15T17:44:32.318Z
-Stopped at: Completed 02-01-PLAN.md (clean-test RED for STATE-02)
+Last session: 2026-06-15T17:53:44.071Z
+Stopped at: Completed 02-02-PLAN.md (state writers externalized; clean-test GREEN)
 Resume file: None
