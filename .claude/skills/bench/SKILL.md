@@ -10,9 +10,7 @@ Taste comes from real, human-celebrated references, **hunted fresh every single 
 **The contract** (in/out artifacts, the closure gate): `doctrine/pipeline.md` phase 3 + §B. **The closure gate is law:** `doctrine/gates.md` GATE 1 — build is BLOCKED until it passes. **Hunting URLs ≠ a closed bench** (the Portfolio-2026 failure: breadth without depth → slop). This skill is the procedure; the gate and the spine are linked, not restated.
 
 ## 0. Derive the REQUIRED build-dimensions (from brief + assessment)
-Before hunting, decide what this project actually needs. Read the brief + assessment and list the downstream phases → the dimensions whose findings they consume. The menu:
-
-`branding` · `photography (art direction)` · `packaging` · `product-photography` · `web design (layout/UI)` · `motion` · `typography` · `color` · `voice/copy` · `illustration`
+Before hunting, decide what this project actually needs. Read the brief + assessment and list the downstream phases → the dimensions whose findings they consume. The build-dimension menu is defined in `doctrine/pipeline.md` §B; choose only the dimensions this project's downstream phases consume.
 
 **This is CONDITIONAL on the project.** A consultancy has no packaging or product-photography; a SaaS has no packaging; a one-pager may not need illustration. Only hunt the dimensions this project's downstream phases will actually consume. Write the required list at the top of `bench-directions.md` — it defines what GATE 1 must cover.
 
@@ -20,11 +18,7 @@ Before hunting, decide what this project actually needs. Read the brief + assess
 Where good references live NOW changes constantly. One pass over current design forums/galleries/communities to refresh the hunt map; one targeted "did a new tool/technique appear for what this project needs?" search. Start from `primitives/sources.md` (the owner's source list) and update its statuses. Minutes, not a phase. There are no "library candidates to re-verify" — every reference is hunted fresh.
 
 ## 2. The 3-ring hunt (fresh, wide, every project)
-Skim dozens cheaply (gallery thumbnails, quick fetches; `scripts/hunt.ts` for fold-only boards) across **three concentric rings**, then ingest the 6-8 WINNERS that best cover the required dimensions:
-
-1. **Ring 1 — In-industry.** The project's own category (gin → gin sites; architecture → architecture studios). Steal structure/copy/conversion decisions ("they already tested what works").
-2. **Ring 2 — Adjacent-premium.** The neighbouring category at the same quality tier (gin → premium spirits/liquor; SaaS → adjacent dev-tools). Steal positioning and craft moves the direct industry under-uses.
-3. **Ring 3 — Same use-case, different industry / state-of-the-art.** Premium consumer in general, award-winners, pure design referents matching the brief's tone. Steal by sensation, cross-industry.
+The three rings (in-industry · adjacent-premium · same-use-case-cross-industry) are defined in `doctrine/pipeline.md` §B — hunt all three. Skim dozens cheaply (gallery thumbnails, quick fetches; `scripts/hunt.ts` for fold-only boards) across the rings, then ingest the 6-8 WINNERS that best cover the required dimensions. How bench steals per ring: from ring 1 steal structure/copy/conversion decisions ("they already tested what works"); from ring 2 steal positioning and craft moves the direct industry under-uses; from ring 3 steal by sensation, cross-industry.
 
 The owner's loved references from the brief ALWAYS enter the winner set. Select winners so that **every required build-dimension (§0) is covered by at least one strong reference** — aim for 2-3 per dimension so the direction has choices.
 
