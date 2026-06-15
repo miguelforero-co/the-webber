@@ -106,12 +106,15 @@ Plans:
 ### Phase 7: Invocable Distribution
 **Goal**: The Webber works like GSD — not a folder you open, but a system you **invoke in any project** and it runs the full design pipeline (consistent questions, loops, knowing when/where/how to save and advance), with all state in that project's workspace.
 **Depends on**: Phases 1-6 (the harness must be clean, non-accumulative, state-externalized, and lean before it can be cleanly packaged and invoked anywhere)
-**Requirements**: DIST-01, DIST-02, DIST-03
+**Requirements**: DIST-01, DIST-02, DIST-03, DIST-05
 **Success Criteria** (what must be TRUE):
   1. The harness installs to a runtime home (e.g. `~/.claude/`) and its skills/commands + conductor are invocable from an arbitrary project directory — like `gsd-core` — without copying the organism into that project.
   2. Invoking the harness in any project starts the pipeline loop (`/webber` conductor or the brief→…→retro flow) and writes ALL run state/outputs to that project's workspace, never back into the harness distribution.
   3. The loop is deterministic and self-describing: the same gate questions/checkpoints fire every run, it knows where it is via the externalized state (Phase 2), and it advances/saves the same way every time — verifiable by invoking it cold in a fresh throwaway project.
-**Plans**: TBD
+**Plans**: 2 plans (MVP = research 7.1 + 7.2, expressed as waves)
+Plans:
+- [ ] 07-01-PLAN.md — Wave 1 (spine, Claude): bin/install.js + capability.json + stage neutral core to <home>/the-webber/ + universal AGENTS.md (+ CLAUDE.md) + path-resolution fix (home-anchored adapters) + gate-as-CLI; cold Claude install verifiable (DIST-01/02/05)
+- [ ] 07-02-PLAN.md — Wave 2 (registry + Codex): capabilities/codex/capability.json + descriptor-driven --codex/--all + optional Stop-hook net; ≥2-agent (Claude+Codex) cold-invoke proof (DIST-03)
 **Notes**: This is the capstone that realizes the owner's end-goal ("yo abro esto en un proyecto y él empieza todo ese flujo"). Mirror GSD's install/runtime-home pattern (`bin/install.js` → `~/.claude/...`); do NOT require opening the the-webber folder. The DIST items were originally v2 — promoted to v1 after the owner clarified invocability is the point of the system.
 
 **Researched 2026-06-15 (NOT built):** full SOTA cross-agent research in `07-invocable-distribution/07-RESEARCH.md`. Arch: npm package + `bin` installer + capability registry → stage neutral core once + generate thin per-agent adapters (@-include core); AGENTS.md universal + CLAUDE.md; gate authority = `gate-check.mjs` CLI (Stop hook degrades to optional safety net). **Owner decisions (2026-06-15): build in a FRESH session; MVP agent set = Claude Code + Codex.** Split: **7.1** self-contained package + universal AGENTS.md + Claude install + path-resolution fix; **7.2** capability registry + Codex (satisfies DIST-03 ≥2-agent cold-invoke test); **7.3** (deferred) Antigravity/Gemini + hook-degradation hardening + plugin manifests. Resume: read 07-RESEARCH.md, then `/gsd-plan-phase 7` (consider `/gsd-insert-phase` to materialize 7.1/7.2/7.3).
