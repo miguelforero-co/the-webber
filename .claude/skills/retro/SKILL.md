@@ -28,4 +28,4 @@ Write `$WORKSPACE/<project>/RETRO.md`: what the harness got wrong (failure | pha
 Update `primitives/sources.md` statuses touched this run; note in the relevant `research/` doc anything that contradicted it. If a model upgrade happened, check whether a scaffold component became dead weight (`doctrine/orchestration.md`) and remove it.
 
 ## 7. Close
-`node scripts/primitives-index.ts` · commit everything · if a meta-loop test run, record results against the success criteria in `state/runs/`.
+`node scripts/primitives-index.ts` · commit everything · if a meta-loop test run, record results against the success criteria in `$WORKSPACE/<slug>/` (e.g. the project's RETRO.md / run log).

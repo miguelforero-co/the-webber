@@ -55,6 +55,6 @@ When `state.mjs` reports `done`:
 1. Confirm `retro` ran (the harness must improve — a neutral primitive, a ratified tell, or a profile/skill fix; `.claude/skills/retro/SKILL.md`). Retro is part of done, not optional.
 2. Capture the finished site (desktop + mobile) for the owner.
 3. **Notify the owner** with: the live preview path, the final slop report (zero criticals) + evaluator scores, the per-checkpoint auto-decisions and their rationale (direction chosen, any WOW flag), and anything escalated. This is the owner's review moment — the one place a human looks, at the end.
-4. Update `state/STATE.md` and `state/PROGRESS-<slug>.md` to closed.
+4. Mark `$WORKSPACE/<slug>/PROGRESS.md` closed (final gate-passed line / done marker).
 
 The owner provides the brief and reviews the result. Everything between is yours to run, gated, and accountable on disk.
