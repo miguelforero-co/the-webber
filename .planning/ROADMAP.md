@@ -29,7 +29,10 @@ A brownfield, surgical restructure of The Webber into a clean, non-accumulative 
   1. The Stop hook (`gate-guard.mjs`) never silently `exit(0)`s into a no-op because its state location is absent — gate enforcement runs deterministically whether or not run-state exists.
   2. A pending gate whose artifact is missing/empty blocks stop (exit 2 + actionable stderr); a satisfied gate passes — verifiable by simulating both.
   3. Opening a fresh or resuming session via `CLAUDE.md` loads correctly: every path it points at exists, with no reference to the deleted `state/` tree.
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 01-01-PLAN.md — GATE-01: location-agnostic Stop-hook enforcement (scan `$WORKSPACE/<slug>/PROGRESS.md`, fail loud on unresolvable config) + repoint conductor directive + hook README coherence + new subprocess test
+- [ ] 01-02-PLAN.md — GATE-02: hand-edit CLAUDE.md session-start to the live `engine/state.mjs` analyzer (zero `state/` dead refs) + new link-existence test
 **Notes**: GATE's *correctness* fix must stay unblocked. The hook reads its pending-gate directive from a state location — Phase 1 may either make enforcement location-agnostic now and let Phase 2 finalize the new home, or land the hook fix together with the new state location if that proves cleaner. Either way, leaving Phase 1 with gates verifiably enforcing is the gate for Phase 1 itself. Do NOT regress the phase→skill→artifact→gate-check spine or `engine/verify/gate-check.mjs`.
 
 ### Phase 2: State Externalization
@@ -91,7 +94,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Gate Repair | 0/TBD | Not started | - |
+| 1. Gate Repair | 0/2 | Planned | - |
 | 2. State Externalization | 0/TBD | Not started | - |
 | 3. Retro De-accumulation | 0/TBD | Not started | - |
 | 4. Spec-driven Design Contract | 0/TBD | Not started | - |
