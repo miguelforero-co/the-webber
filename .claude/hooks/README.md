@@ -9,13 +9,13 @@ The Webber's gates are not advisory prose (that was the predecessor's single poi
 3. **The automation — this hook.** A `Stop` hook (`.claude/settings.json`) runs `gate-guard.mjs`, which blocks the agent from stopping while a declared gate is failing.
 
 ## How the gate guard works
-Before the orchestrator advances past a phase, it writes a directive into that project's ledger `state/PROGRESS-<project>.md`:
+Before the orchestrator advances past a phase, it writes a directive into that project's ledger `$WORKSPACE/<slug>/PROGRESS.md`:
 
 ```
 gate-pending: <phase> | <projectPath>
 ```
 
-On every Stop, `gate-guard.mjs` scans `state/PROGRESS-*.md` for `gate-pending:` lines, runs `gate-check` for each, and:
+On every Stop, `gate-guard.mjs` resolves `$WORKSPACE` (from `webber.config.json`, or `WEBBER_WORKSPACE`), scans each `$WORKSPACE/<slug>/PROGRESS.md` for `gate-pending:` lines, runs `gate-check` for each, and:
 - **all pass** → silent exit 0 (the orchestrator then clears the directive and records the gate as passed);
 - **any fails** → exit 2 with the missing artifacts on stderr, which Claude Code feeds back — the phase cannot be quietly skipped.
 

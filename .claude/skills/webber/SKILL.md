@@ -23,7 +23,7 @@ Repeat until done:
 2. **Done?** If `done` → go to **Finish**.
 3. **Run the next phase.** Load `.claude/skills/<nextPhase>/SKILL.md` and execute it, dispatching specialists per `doctrine/orchestration.md` (one unit of work per dispatch, inputs/outputs by path, verify each return before consuming). Synthesis and creative judgment stay in this main loop — never delegated.
 4. **Stand in for the owner at this phase's checkpoint** (see below).
-5. **Close the gate, honestly.** Before advancing, append to `state/PROGRESS-<slug>.md`:
+5. **Close the gate, honestly.** Before advancing, append to `$WORKSPACE/<slug>/PROGRESS.md`:
    `gate-pending: <phase> | $WORKSPACE/<slug>`
    then run `node engine/verify/gate-check.mjs <phase> $WORKSPACE/<slug>`.
    - **PASS** → replace the `gate-pending:` line with `gate-passed: <phase> | <date>`, record what was produced, loop.
