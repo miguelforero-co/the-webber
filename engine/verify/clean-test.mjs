@@ -133,5 +133,97 @@ const principles = readFileSync(join(ROOT, "doctrine/principles.md"), "utf8");
 check("principles.md drops the 'It grows: every critique may propose new tells' auto-grow mandate",
   !/It grows:\s*every critique may propose new tells/i.test(principles));
 
+// ===========================================================================
+// Phase 4 — Spec-driven Design Contract (SPEC-01 / SPEC-02 / SPEC-03)
+//
+// Assertions 7-9 lock "the criterion is current LAW, the history is gone, and a
+// single contract names the zero-accumulation invariant." They are RED-first the
+// same way Assertions 1-6 were:
+//   - Assertion 7 (PRESERVATION) is GREEN NOW and must STAY green through every
+//     de-historicization strip in Plan 04-02. It is the safety net: if a strip
+//     deletes a real taste rule (not just its dated provenance), this goes RED.
+//   - Assertion 8 (SEDIMENT ABSENCE) is RED NOW — the dated provenance / growth
+//     contracts still live in criterion/ + doctrine/; it goes GREEN as 04-02 strips.
+//   - Assertion 9 (CONTRACT) is RED NOW — doctrine/spec-driven-design.md does not
+//     yet exist and CLAUDE.md does not yet reference it; goes GREEN when 04-02
+//     writes the contract + the one CLAUDE.md link.
+//
+// SCOPE — same allowlist discipline as the header: Assertions 8-9 read an EXPLICIT
+// criterion/ + doctrine/ file list, NEVER a repo glob. They deliberately EXCLUDE
+// .planning/, docs/genesis/, research/, primitives/, node_modules — those carry the
+// migration's own diagnosis text and the Phase-6 de-dating targets, and would
+// false-positive (RESEARCH Pitfall 1 + Scope-Trap Boundaries).
+//
+// COLLISION GUARD (the #1 verification trap, RESEARCH Pitfall 1): `RATIFIED —`,
+// `(ratified —`, `(proposed —`, `RATIFIED instance (` are provenance TAGS to strip;
+// `ratified tell`, `ratified ones`, `a ratified slop-tell` are CONCEPT NOUNS that
+// MUST survive. Every sediment regex below is anchored to the provenance FORM (an
+// em-dash / a date / `instance (` follows), NEVER the bare word — so the concept
+// nouns are never matched. (Verified: the live criterion/principles concept-noun
+// lines do not satisfy any regex below.)
+// ===========================================================================
+
+// --- Assertion 7: SPEC-01/guardrail content PRESERVATION (GREEN now, must STAY green) ---
+// A stable identifier for every rule cluster MUST still be grep-present. These pass
+// pre-strip and must never go RED — the executable form of the Taste-Content
+// Preservation Manifest (04-RESEARCH §"Taste-Content Preservation Manifest").
+const slop = readFileSync(join(ROOT, "criterion/profiles/miguel/slop-tells.md"), "utf8");
+// Identifiers matched verbatim against the LIVE file (includes() is case-sensitive):
+// the live headings capitalise the first word ("Split hero", "Three identical…"),
+// so the identifiers carry the live casing — the goal is GREEN-now.
+const KEEP_TELLS = [
+  "Space Grotesk", "glassmorphism", "Split hero", "cobalt", "amber", "cream + coral",
+  "Three identical feature cards", "Generic centered hero", "Ghosting text scrim",
+  "Trusted by", "Emojis used as icons", "Sparkle", "Building before the bench is CLOSED",
+  "Hover scale(1.05)", "claude-coral-palette", "Redundant decorative line",
+];
+for (const t of KEEP_TELLS) check(`slop-tell preserved: ${t}`, slop.includes(t));
+// Count proxy: the blocklist must not shrink. Live count is 51 bullet lines; floor 49
+// stays GREEN now and goes RED the moment a rule line is deleted (margin = 2).
+check("slop-tells bullet count >= 49", (slop.match(/^\s*-\s/gm) || []).length >= 49);
+
+const crit = readFileSync(join(ROOT, "criterion/profiles/miguel/criterion.md"), "utf8");
+for (const k of ["MASSIVE", "synthetic harmony", "code-theft", "award-bar",
+  "split hero is BANNED", "Doubts first", "generated, never hand-drawn", "Curiosity"]) {
+  check(`criterion preserved: ${k}`, crit.includes(k));
+}
+
+const cases = readFileSync(join(ROOT, "criterion/profiles/miguel/cases.md"), "utf8");
+for (const c of ["Estufas", "Agencia", "Lukas", "Morena", "Taller Vega"]) {
+  check(`case preserved: ${c}`, cases.includes(c));
+}
+
+// --- Assertion 8: SPEC-02 sediment ABSENCE (criterion+doctrine; RED until 04-02 strips) ---
+// Explicit criterion/ + doctrine/ corpus — NOT a repo glob (see SCOPE above).
+// gates.md / pipeline.md are already date-clean (RESEARCH A1) and out of scope here.
+const CRIT = ["criterion.md", "slop-tells.md", "cases.md", "rubric.md", "color-rules.md", "type-rules.md", "intake.md"]
+  .map((f) => readFileSync(join(ROOT, "criterion/profiles/miguel", f), "utf8")).join("\n");
+const DOCT = ["principles.md", "orchestration.md"]
+  .map((f) => readFileSync(join(ROOT, "doctrine", f), "utf8")).join("\n");
+const SPEC = CRIT + "\n" + DOCT;
+
+// Every regex is anchored to the provenance FORM, never the bare word (collision guard).
+check("no RATIFIED— provenance tag", !/RATIFIED\s+(?:instance\s*\(|—|-)/.test(SPEC));
+check("no (proposed — …) provenance tag", !/\(proposed\s+—/i.test(SPEC));
+check("no (ratified — …) provenance tag", !/\(ratified\s+—/i.test(SPEC));
+check("no 'living document'/'living blocklist'", !/living\s+(?:document|blocklist)/i.test(SPEC));
+check("no 'How to add' growth contract", !/how to add/i.test(SPEC));
+check("no 'add the case here' growth contract", !/add the case here|add .* as a new exemplar/i.test(SPEC));
+check("no 'harness run N' case key", !/harness run\s*\d/i.test(SPEC));
+check("no dated 'Proven YYYY-' war-story", !/Proven\s+\d{4}-\d{2}-\d{2}/.test(SPEC));
+check("no other dated provenance (YYYY-MM-DD)", !/\d{4}-\d{2}-\d{2}/.test(SPEC));
+check("no '<!-- ingested … -->' provenance", !/<!--\s*ingested/i.test(SPEC));
+check("no 'owner-approved YYYY' carve-out tag", !/owner-approved\s+\d{4}/i.test(SPEC));
+
+// --- Assertion 9: SPEC-03 contract doc exists + referenced (RED until 04-02 writes it) ---
+check("spec-driven-design contract exists", existsSync(join(ROOT, "doctrine/spec-driven-design.md")));
+const claudemd = readFileSync(join(ROOT, "CLAUDE.md"), "utf8");
+check("CLAUDE.md references the contract", /doctrine\/spec-driven-design\.md/.test(claudemd));
+const contract = existsSync(join(ROOT, "doctrine/spec-driven-design.md"))
+  ? readFileSync(join(ROOT, "doctrine/spec-driven-design.md"), "utf8")
+  : "";
+check("contract states the zero-accumulation invariant",
+  /zero-accumulation|never .* append|modif.* in place/i.test(contract));
+
 console.log(pass ? "\nCLEAN TEST: PASS" : "\nCLEAN TEST: FAIL");
 process.exit(pass ? 0 : 1);
