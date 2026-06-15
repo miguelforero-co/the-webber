@@ -88,7 +88,7 @@ Plans:
 **Plans**: 2 plans
 Plans:
 - [x] 05-01-PLAN.md — Wave 0 (RED-first): new engine/verify/links-test.mjs link guard + SSOT-proxy + preservation-proxy (RED on the 2 library/ leftovers; proxies green)
-- [ ] 05-02-PLAN.md — Wave 1: fix the 2 library/→primitives/ dead links + dedup bench/analyst/brand to pointers (turns links-test GREEN)
+- [x] 05-02-PLAN.md — Wave 1: fix the 2 library/→primitives/ dead links + dedup bench/analyst/brand to pointers (turns links-test GREEN)
 
 ### Phase 6: Hygiene & Orphans
 **Goal**: The running harness contains only load-bearing, timeless, correct, wired material — build/run history archived out, references de-dated, the image-model contradiction resolved, and every orphan wired in or removed.
