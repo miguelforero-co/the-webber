@@ -36,9 +36,9 @@ Requirements for this restructure milestone. Each maps to exactly one roadmap ph
 
 ### Hygiene & Orphans
 
-- [ ] **HYG-01**: Build/run history (`docs/genesis/`, run histories) is archived out of the running harness, leaving only load-bearing docs
-- [ ] **HYG-02**: Reference/primitive material is timeless (no dated freshness sweeps) and image-model routing has one canonical, correct table (the `gpt-image-1.5` contradiction resolved)
-- [ ] **HYG-03**: Orphaned code/scaffolding is wired in or removed — `engine/evaluator/verdict.mjs`, `scripts/genimg.ts` home, stale `.gitkeep` files, and `library/`→`primitives/` leftovers
+- [x] **HYG-01**: Build/run history (`docs/genesis/`, run histories) is archived out of the running harness, leaving only load-bearing docs
+- [x] **HYG-02**: Reference/primitive material is timeless (no dated freshness sweeps) and image-model routing has one canonical, correct table (the `gpt-image-1.5` contradiction resolved)
+- [x] **HYG-03**: Orphaned code/scaffolding is wired in or removed — `engine/evaluator/verdict.mjs`, `scripts/genimg.ts` home, stale `.gitkeep` files, and `library/`→`primitives/` leftovers
 
 ### Invocable System
 
@@ -82,9 +82,9 @@ Deferred — acknowledged but not in this milestone.
 | SPEC-03 | Phase 4 | In Progress |
 | LEAN-01 | Phase 5 | Complete |
 | LEAN-02 | Phase 5 | Complete |
-| HYG-01 | Phase 6 | Pending |
-| HYG-02 | Phase 6 | Pending |
-| HYG-03 | Phase 6 | Pending |
+| HYG-01 | Phase 6 | Complete |
+| HYG-02 | Phase 6 | Complete |
+| HYG-03 | Phase 6 | Complete |
 | DIST-01 | Phase 7 | Pending |
 | DIST-02 | Phase 7 | Pending |
 | DIST-03 | Phase 7 | Pending |

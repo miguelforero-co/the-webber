@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: "Completed 06-01-PLAN.md (clean-test widened to primitives/research: dated-provenance ban + image-SSOT RED-first, preservation GREEN; Assertions 1-9 intact; only clean-test.mjs committed, owner WIP untouched)"
-last_updated: "2026-06-15T20:09:39.928Z"
+status: verifying
+stopped_at: Completed 06-02-PLAN.md (archived 5 genesis docs, de-dated primitives/research, collapsed brand-prompting to imagery-tiers pointer, renamed foundation.md, removed verdict.mjs + 6 .gitkeep; clean-test + links-test + full suite GREEN; owner WIP preserved unstaged)
+last_updated: "2026-06-15T20:27:13.467Z"
 last_activity: 2026-06-15
 progress:
   total_phases: 7
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 12
-  completed_plans: 11
-  percent: 92
+  completed_plans: 12
+  percent: 100
 ---
 
 # Project State
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-06-15)
 
 Phase: 06 (hygiene-orphans) — EXECUTING
 Plan: 2 of 2
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-06-15
 
 Progress: [░░░░░░░░░░] 0%
@@ -63,6 +63,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 05 P01 | 14 | 2 tasks | 1 files |
 | Phase 05-lean-skills-ssot P02 | 9 | 3 tasks | 5 files |
 | Phase 06 P01 | 9 | 1 tasks | 1 files |
+| Phase 06 P02 | 38 | 2 tasks | 24 files |
 
 ## Accumulated Context
 
@@ -87,6 +88,8 @@ Recent decisions affecting current work:
 - [Phase 05-lean-skills-ssot]: LEAN-02: 2 dead library/->primitives/ paths fixed token-only (gpt-image-1.5 contradiction left for Phase 6)
 - [Phase 05-lean-skills-ssot]: LEAN-01: bench rings/menu + analyst 5-dimensions point to pipeline.md §B; brand mark-gen law points to criterion — procedures preserved, proxies green
 - [Phase 06]: HYG-02 made executable RED-first: clean-test widened to primitives/+research/ (dated-provenance ban) + image-SSOT assertion (brand-prompting -> imagery-tiers pointer, not gpt-image-1.5) — RED now; preservation net (birefnet/Nano Banana/flood-fill/T-templates/source list) + the 'gpt-image-1.5 unavailable' explanation GREEN now and must stay green through 06-02. Assertions 1-9 intact.
+- [Phase 06]: HYG-01/02/03: 5 genesis docs archived (flow-fix kept), primitives/research de-dated (timeless content intact), brand-prompting §1.1 collapsed to the imagery-tiers pointer (in-harness gpt-image-1.5 contradiction resolved), foundation.md renamed, verdict.mjs + 6 .gitkeep removed, genimg.ts untouched; full suite GREEN, owner WIP preserved unstaged
+- [Phase 06]: engine/evaluator/ removal dangled 3 live link refs (critique SKILL, critic, rubric); repointed each to the agent-driven Pass-B evaluator (how it actually runs) rather than the never-wired verdict.mjs code path
 
 ### Pending Todos
 
@@ -108,6 +111,6 @@ Items acknowledged and carried forward:
 
 ## Session Continuity
 
-Last session: 2026-06-15T20:09:31.073Z
-Stopped at: Completed 06-01-PLAN.md (clean-test widened to primitives/research: dated-provenance ban + image-SSOT RED-first, preservation GREEN; Assertions 1-9 intact; only clean-test.mjs committed, owner WIP untouched)
+Last session: 2026-06-15T20:26:57.443Z
+Stopped at: Completed 06-02-PLAN.md (archived 5 genesis docs, de-dated primitives/research, collapsed brand-prompting to imagery-tiers pointer, renamed foundation.md, removed verdict.mjs + 6 .gitkeep; clean-test + links-test + full suite GREEN; owner WIP preserved unstaged)
 Resume file: None
