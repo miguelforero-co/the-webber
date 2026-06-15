@@ -1,6 +1,6 @@
 # Evaluation rubric — Miguel profile
 
-> This file makes "good design" gradable against the owner's taste, anchored to his recorded reactions; the owner tunes it deliberately. The evaluator (`engine/evaluator/`) reads this; the human gate remains the final word.
+> This file makes "good design" gradable against the owner's taste, anchored to his recorded reactions; the owner tunes it deliberately. The evaluator (the dispatched scoring pass in the critique loop) reads this; the human gate remains the final word.
 
 ## The four criteria (weighted)
 
