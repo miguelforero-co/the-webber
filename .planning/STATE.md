@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 03-02-PLAN.md (retro de-accumulation GREEN; clean-test passes)
-last_updated: "2026-06-15T18:20:22.088Z"
+status: executing
+stopped_at: "Completed 04-01-PLAN.md (SPEC clean-test assertions: preservation GREEN, sediment+contract RED-first)"
+last_updated: "2026-06-15T18:46:39.221Z"
 last_activity: 2026-06-15
 progress:
   total_phases: 7
   completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
-  percent: 100
+  total_plans: 8
+  completed_plans: 7
+  percent: 88
 ---
 
 # Project State
@@ -21,13 +21,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-15)
 
 **Core value:** Zero accumulative state — delete every project/run artifact and the harness is still intact, runnable, with gates enforced; no run ever writes sediment back into the harness.
-**Current focus:** Phase 03 — retro-deaccumulation
+**Current focus:** Phase 04 — spec-driven-design-contract
 
 ## Current Position
 
-Phase: 03 (retro-deaccumulation) — EXECUTING
+Phase: 04 (spec-driven-design-contract) — EXECUTING
 Plan: 2 of 2
-Status: Phase complete — ready for verification
+Status: Ready to execute
 Last activity: 2026-06-15
 
 Progress: [░░░░░░░░░░] 0%
@@ -58,6 +58,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 02 P02 | 6 | 2 tasks | 7 files |
 | Phase 03-retro-deaccumulation P01 | 7 | 1 tasks | 1 files |
 | Phase 03 P02 | 12 | 2 tasks | 3 files |
+| Phase 04-spec-driven-design-contract P01 | 18 | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -75,6 +76,7 @@ Recent decisions affecting current work:
 - [Phase 02]: STATE-02: clean-test (engine/verify/clean-test.mjs) ships RED-first — explicit LIVE allowlist grep (excl. docs/genesis + .planning) for residual state/ write targets; gate enforcement proven via spawnSync. GREEN-able by Plan 02-02 repoints.
 - [Phase 02]: STATE-01: all residual in-harness state write instructions (W1-W5) + doctrine/README concept refs (C1-C2) repointed to $WORKSPACE/<slug>/PROGRESS.md; global state/STATE.md write dropped, dead state/roadmap.md pointer removed; clean-test GREEN.
 - [Phase 03]: Retro de-accumulated: a project run can never mutate the harness; learnings + proposals go only to $WORKSPACE/<slug>/RETRO.md (RETRO-01/02)
+- [Phase 04-spec-driven-design-contract]: SPEC-01/02/03 made executable RED-first: clean-test Assertions 7-9 — PRESERVATION GREEN-now (the safety net 04-02 re-runs after each strip), sediment-ABSENCE + contract RED-now (provenance-form-anchored, concept-noun safe).
 
 ### Pending Todos
 
@@ -96,6 +98,6 @@ Items acknowledged and carried forward:
 
 ## Session Continuity
 
-Last session: 2026-06-15T18:20:22.086Z
-Stopped at: Completed 03-02-PLAN.md (retro de-accumulation GREEN; clean-test passes)
+Last session: 2026-06-15T18:46:30.261Z
+Stopped at: Completed 04-01-PLAN.md (SPEC clean-test assertions: preservation GREEN, sediment+contract RED-first)
 Resume file: None

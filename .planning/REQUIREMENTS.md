@@ -77,9 +77,9 @@ Deferred — acknowledged but not in this milestone.
 | STATE-03 | Phase 2 | Complete |
 | RETRO-01 | Phase 3 | Complete |
 | RETRO-02 | Phase 3 | Complete |
-| SPEC-01 | Phase 4 | Pending |
-| SPEC-02 | Phase 4 | Pending |
-| SPEC-03 | Phase 4 | Pending |
+| SPEC-01 | Phase 4 | In Progress |
+| SPEC-02 | Phase 4 | In Progress |
+| SPEC-03 | Phase 4 | In Progress |
 | LEAN-01 | Phase 5 | Pending |
 | LEAN-02 | Phase 5 | Pending |
 | HYG-01 | Phase 6 | Pending |

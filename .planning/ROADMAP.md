@@ -73,7 +73,7 @@ Plans:
   3. One documented "Spec-driven Design" contract exists stating the loop and the zero-accumulation invariant, referenced from `CLAUDE.md` (edited deliberately as a spec file, never regenerated).
 **Plans**: 2 plans
 Plans:
-- [ ] 04-01-PLAN.md — Wave 0: extend clean-test.mjs with PRESERVATION (green-now) + SEDIMENT-ABSENCE (red-now) + contract assertions
+- [x] 04-01-PLAN.md — Wave 0: extend clean-test.mjs with PRESERVATION (green-now) + SEDIMENT-ABSENCE (red-now) + contract assertions
 - [ ] 04-02-PLAN.md — Wave 1: de-historicize criterion/ + doctrine, absorb owner WIP, write spec-driven-design.md + CLAUDE.md link (turns clean-test green)
 **Notes**: `CLAUDE.md` is The Webber's harness entrypoint under restructure — treat it as a spec file to edit deliberately. Do NOT regenerate or overwrite it via any generic claude-md step. Criterion stays as law; only its form changes.
 
