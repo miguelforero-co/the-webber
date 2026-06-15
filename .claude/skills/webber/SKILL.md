@@ -52,7 +52,7 @@ Phase 6→7 iterate: build a batch → run `node engine/slop-detector/detect.mjs
 
 ## Finish (notify on done)
 When `state.mjs` reports `done`:
-1. Confirm `retro` ran (the harness must improve — a neutral primitive, a ratified tell, or a profile/skill fix; `.claude/skills/retro/SKILL.md`). Retro is part of done, not optional.
+1. Confirm `retro` ran and wrote `$WORKSPACE/<slug>/RETRO.md` (learnings + any proposed harness changes; `.claude/skills/retro/SKILL.md`). Retro is part of done; surfacing zero harness changes is valid.
 2. Capture the finished site (desktop + mobile) for the owner.
 3. **Notify the owner** with: the live preview path, the final slop report (zero criticals) + evaluator scores, the per-checkpoint auto-decisions and their rationale (direction chosen, any WOW flag), and anything escalated. This is the owner's review moment — the one place a human looks, at the end.
 4. Mark `$WORKSPACE/<slug>/PROGRESS.md` closed (final gate-passed line / done marker).
