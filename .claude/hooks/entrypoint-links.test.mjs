@@ -39,18 +39,21 @@ check("session-start section found in CLAUDE.md", startIdx !== -1 && sessionStar
 check("zero `state/` references in session-start", !/state\//.test(sessionStart));
 
 // (row 1-02-01b) Every backtick-quoted PATH in session-start resolves on disk.
-// A token counts as a repo path if it contains an internal "/" or ends in ".md". Runtime-
-// resolved tokens ($WORKSPACE/...) and slash-commands (`/webber` — starts with "/", no
-// further separator, not a .md) are skipped: they are not repo files.
-const isSlashCommand = (t) => /^\/[A-Za-z][\w-]*$/.test(t);
+// A backtick token may be a bare path (`doctrine/pipeline.md`) OR a whole command
+// (`node engine/state.mjs analyze $WORKSPACE/<slug> --json`). Split each token on
+// whitespace and validate only the WORDS that look like a repo path — a word containing
+// an internal "/" or ending in ".md". Skip:
+//   - slash-commands (`/webber`)            — not a repo file
+//   - $WORKSPACE-rooted words ($WORKSPACE/…) — runtime-resolved, not in the repo
+//   - bare command names / flags (`node`, `--json`) — not path-shaped, filtered out
+const isSlashCommand = (w) => /^\/[A-Za-z][\w-]*$/.test(w);
+const looksLikePath = (w) => (w.includes("/") || /\.md$/.test(w)) && !isSlashCommand(w);
 const tokens = [...sessionStart.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
-const pathTokens = tokens.filter((t) => (t.includes("/") || /\.md$/.test(t)) && !isSlashCommand(t));
-for (const raw of pathTokens) {
-  // strip runtime placeholders; skip tokens rooted at $WORKSPACE
-  if (raw.startsWith("$WORKSPACE")) continue;
-  // drop a trailing "<slug>" / "<project>" placeholder segment and any flags after a space
+const pathWords = tokens.flatMap((t) => t.split(/\s+/)).filter(looksLikePath);
+for (const raw of pathWords) {
+  if (raw.startsWith("$WORKSPACE") || raw.startsWith("$")) continue; // runtime-resolved
+  // drop a trailing "/<slug>" / "/<project>" placeholder segment and any residual placeholder
   const cleaned = raw
-    .replace(/\s.*$/, "")          // drop "analyze ..." style trailing args if any slipped in
     .replace(/\/<[^>]+>.*$/, "")   // drop "/<slug>" and anything after it
     .replace(/<[^>]+>/g, "");      // strip any residual placeholder
   if (!cleaned || cleaned.startsWith("$")) continue;
