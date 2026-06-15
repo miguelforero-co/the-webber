@@ -22,7 +22,7 @@
 // Usage:  node bin/install.js install --claude   (or: npx the-webber install --claude)
 // Exit:   0 = installed, 2 = bad invocation.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, cpSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, cpSync, readdirSync } from "node:fs";
 import { join, resolve, dirname, isAbsolute } from "node:path";
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -31,21 +31,40 @@ import { fileURLToPath } from "node:url";
 const PKG_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 // The neutral core dirs staged into <configHome>/the-webber/ (confirmed present on disk).
-const CORE_DIRS = ["doctrine", "criterion", "primitives", "engine", ".claude/skills"];
+// `.claude/hooks` ships the gate-guard.mjs net: staged under <home>/the-webber/.claude/hooks/,
+// the hook's own `ROOT = …/.. /..` resolves to <home>/the-webber/ (the staged core), so the
+// body is portable as-is and the optional Stop-hook can be wired home-anchored (Plan 02 step 4).
+const CORE_DIRS = ["doctrine", "criterion", "primitives", "engine", ".claude/skills", ".claude/hooks"];
 // webber.config.json is the conductor's config (workspace/activeProfile/modelTable) — stage it too.
 const CORE_FILES = ["webber.config.json"];
 
 const MARKER_START = "<!-- the-webber:start (managed by installer) -->";
 const MARKER_END = "<!-- the-webber:end -->";
 
-// --- flag parse: read `install --<runtime>` from argv. Only --claude for MVP; --codex/--all
-//     arrive in Plan 02. NO auto-detect — explicit flags only (RESEARCH § State of the Art). ---
+// --- flag parse: read `install --<runtime>` from argv. `--all` expands to EVERY descriptor in
+//     capabilities/ (registry-driven — adding a runtime is adding a JSON dir, not a flag branch);
+//     `--<id>` selects that one runtime iff capabilities/<id>/capability.json exists. NO auto-detect
+//     — explicit flags only (RESEARCH § State of the Art). ---
 export function selectRuntimesFromArgs(argv) {
   const flags = argv.filter((a) => a.startsWith("--")).map((a) => a.slice(2));
-  const runtimes = [];
-  if (flags.includes("claude")) runtimes.push("claude");
-  // (Plan 02: --codex pushes "codex"; --all expands to every capabilities/* descriptor.)
-  return runtimes;
+  const available = listCapabilities();
+  const selected = new Set();
+  if (flags.includes("all")) for (const id of available) selected.add(id);
+  for (const id of available) if (flags.includes(id)) selected.add(id);
+  // Preserve descriptor (alphabetical) order so --all is deterministic across runs.
+  return available.filter((id) => selected.has(id));
+}
+
+// --- enumerate the runtime registry: every capabilities/<id>/ holding a capability.json. The
+//     install surface for a runtime IS its descriptor file; --all reads this list (no hardcoded
+//     runtime set in install.js — DIST-03 single-source). ---
+export function listCapabilities() {
+  const dir = join(PKG_ROOT, "capabilities");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && existsSync(join(dir, e.name, "capability.json")))
+    .map((e) => e.name)
+    .sort();
 }
 
 // --- load a runtime's capability descriptor — the single source for its install surface.
@@ -165,18 +184,63 @@ export function writeEntrypoint(configHome, descriptor) {
   return dest;
 }
 
-// --- top-level install: descriptor-driven, one path per runtime selected. ---
+// --- OPTIONAL Stop-hook net (descriptor-driven). Wired ONLY where the descriptor declares a
+//     hooksSurface that supports a Stop-equivalent (claude `settings-json`, codex `codex-hooks.json`);
+//     `none` → no hook (the conductor CLI gate-check stays the primary authority regardless — T-7-08,
+//     RESEARCH § Gate Portability point 3). The hook BODY is identical across runtimes (the staged
+//     gate-guard.mjs); only the REGISTRATION surface differs (07-PATTERNS.md:164-184). The command is
+//     home-anchored to the validated absolute <configHome> (T-7-07: no user string interpolated). The
+//     config is MERGED marker-guarded — never blind-overwrite a user's settings.json/codex-hooks.json
+//     (T-7-01). Returns the wired config path, or null when the surface is `none`/unsupported. ---
+export function wireGateHook(configHome, descriptor) {
+  const surface = descriptor.runtime.hooksSurface;
+  // Descriptor-driven gate: wire the optional hook ONLY where the surface supports a Stop-equivalent.
+  // A future `hooksSurface: "none"` runtime gets NO hook here automatically (CLI gate still enforces).
+  if (!(surface && descriptor.runtime.hooksSurface !== "none")) return null;
+  const stagedRoot = join(configHome, "the-webber");
+  // The hook ships inside the staged core under .claude/hooks/; home-anchored, NOT repo-relative.
+  const hookCmd = `node "${join(stagedRoot, ".claude", "hooks", "gate-guard.mjs")}"`;
+  // Both supported surfaces hold the same JSON Stop shape; the filename is the only per-dialect
+  // difference (settings.json vs codex-hooks.json). Keep the wiring data-driven off the surface.
+  const fileBySurface = { "settings-json": "settings.json", "codex-hooks.json": "codex-hooks.json" };
+  const fileName = fileBySurface[surface];
+  if (!fileName) return null; // unknown surface → omit the hook, CLI gate still enforces.
+  const dest = join(configHome, fileName);
+
+  // The marker-tagged managed Stop entry. Tagging it lets a re-run replace ONLY our entry while
+  // leaving the user's other hooks intact.
+  const MANAGED_TAG = "the-webber:gate-guard";
+  const managedEntry = { matcher: "*", "the-webber-managed": MANAGED_TAG, hooks: [ { type: "command", command: hookCmd } ] };
+
+  let cfg = {};
+  if (existsSync(dest)) {
+    try { cfg = JSON.parse(readFileSync(dest, "utf8")); } catch { cfg = {}; }
+  }
+  if (!cfg.hooks || typeof cfg.hooks !== "object") cfg.hooks = {};
+  const stop = Array.isArray(cfg.hooks.Stop) ? cfg.hooks.Stop : [];
+  // Replace any prior the-webber-managed entry; preserve every user-authored Stop entry.
+  const kept = stop.filter((e) => !(e && e["the-webber-managed"] === MANAGED_TAG));
+  kept.push(managedEntry);
+  cfg.hooks.Stop = kept;
+  writeFileSync(dest, JSON.stringify(cfg, null, 2) + "\n");
+  return dest;
+}
+
+// --- top-level install: descriptor-driven, one path per runtime selected. No per-runtime branch:
+//     entrypoint, adapter, and the optional hook are all read off the loaded descriptor. ---
 export function install(runtimes, opts = {}) {
   const results = [];
   for (const id of runtimes) {
     const descriptor = loadCapability(id);
     const configHome = resolveConfigHome(descriptor.runtime.configHome, opts);
     const stagedRoot = stageCore(configHome);
-    // Adapter generation is the descriptor's converter contract; for MVP the one converter is
-    // the Claude SKILL adapter. (Plan 02 adds the Codex AGENTS-adapter under the same dispatch.)
+    // The thin SKILL adapter is cross-agent (the SKILL.md @-include format is runtime-neutral —
+    // RESEARCH § Standard Stack), so the one generator, keyed off the resolved home, serves every
+    // descriptor's converter contract. We do NOT fork the generator per runtime.
     const adapter = generateClaudeAdapter(configHome);
     const entrypoint = writeEntrypoint(configHome, descriptor);
-    results.push({ id, configHome, stagedRoot, adapter, entrypoint });
+    const gateHook = wireGateHook(configHome, descriptor);
+    results.push({ id, configHome, stagedRoot, adapter, entrypoint, gateHook });
   }
   return results;
 }
@@ -187,7 +251,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const cmd = args[0];
   const runtimes = selectRuntimesFromArgs(args);
   if (cmd !== "install" || runtimes.length === 0) {
-    console.error("usage: node bin/install.js install --claude");
+    console.error("usage: node bin/install.js install --claude | --codex | --all");
     process.exit(2);
   }
   const results = install(runtimes);
@@ -196,6 +260,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.log(`  staged core:  ${r.stagedRoot}`);
     console.log(`  adapter:      ${r.adapter}`);
     console.log(`  entrypoint:   ${r.entrypoint}`);
+    if (r.gateHook) console.log(`  gate hook:    ${r.gateHook}`);
   }
   process.exit(0);
 }
