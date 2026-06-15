@@ -50,4 +50,4 @@ After every dispatch returns, the orchestrator VERIFIES before consuming: output
 
 ## Disposable scaffolds
 
-Each scaffold component encodes an assumption about what the model can't do alone; those assumptions go stale as models improve (the predecessor dropped context-resets at one model generation, sprint-decomposition at the next). Re-audit the harness on every model upgrade and remove dead-weight components. Open re-audit items live in `state/roadmap.md`, never here.
+Each scaffold component encodes an assumption about what the model can't do alone; those assumptions go stale as models improve (the predecessor dropped context-resets at one model generation, sprint-decomposition at the next). Re-audit the harness on every model upgrade and remove dead-weight components; track open re-audit items in the active project's workspace, never in doctrine.

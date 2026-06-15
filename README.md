@@ -15,7 +15,6 @@ A standalone, model-agnostic, designer-agnostic agent that produces award-grade 
 | `.claude/` | Native discovery homes: `skills/` (phase procedures, thin) · `agents/` (capability-based contracts) · `hooks/` (gate enforcement) |
 | `scripts/` | Deterministic mechanics: capture · extract · hunt · motion-capture · mech-check · primitives-index |
 | `research/` | Cited research backing the design |
-| `state/` | **Live state** (the only volatile docs): `STATE.md` · `roadmap.md` · `runs/` (history) |
 | `$WORKSPACE/<project>/` | **The websites — outside this organism**: brief, assessment, fresh `bench/`, direction, motion, SOURCES, `site/`, critiques |
 
 ## How a project runs

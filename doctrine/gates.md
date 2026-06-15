@@ -44,7 +44,7 @@ Build is BLOCKED until GATE 3 passes.
 Fresh, rendered review → slop/evaluator pass → zero critical (ratified-tell) findings → then the craft pass. Showing a build to the owner without a slop report at zero criticals is FORBIDDEN. "Just the skeleton" / "client is frustrated" are NOT exceptions — they are exactly when this gate matters most.
 
 ### GATE 5 — A PROGRESS ledger per project
-Each project keeps `state/PROGRESS-<project>.md` recording which gates passed and what is blocked. A resuming agent must read it and know exactly what is and isn't done. Conversational pivots get RE-BASELINED into the gates, never left as scratch notes while the build runs from a moving target.
+Each project keeps `$WORKSPACE/<slug>/PROGRESS.md` recording which gates passed and what is blocked. A resuming agent must read it and know exactly what is and isn't done. Conversational pivots get RE-BASELINED into the gates, never left as scratch notes while the build runs from a moving target.
 
 ## Why the successful runs succeeded (the contrast)
 taller-vega, cifra, lukas, cafe-la-pepita each ran the pipeline to completion: bench closed into analyzed references → direction traced to tokens (specimen rendered) → motion.md → build stealing per-section with a full SOURCES.md → slop + craft loop → imagery/brand. Presence of the artifacts is the proxy for "the process ran." Absence is the proxy for slop.
