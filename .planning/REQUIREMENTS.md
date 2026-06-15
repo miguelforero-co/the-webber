@@ -46,7 +46,7 @@ Requirements for this restructure milestone. Each maps to exactly one roadmap ph
 
 - [x] **DIST-01**: The harness is a distributable package with an installer that detects the agent/runtime and installs it into the correct home with the correct per-agent entrypoint (`CLAUDE.md` for Claude Code; `AGENTS.md` for Codex/Antigravity/others), invocable from an arbitrary project dir without copying the organism into it
 - [x] **DIST-02**: Invoking the harness in any project (any supported agent) starts the full pipeline loop and writes ALL run state/outputs to that project's workspace, never back into the harness distribution
-- [ ] **DIST-03**: The neutral core (doctrine/criterion/primitives/engine) stays single-source; per-agent adapters are GENERATED from it (no duplicated per-runtime copies); the loop is deterministic + self-describing — verifiable by installing into a fresh throwaway project under ≥2 agents and invoking cold
+- [x] **DIST-03**: The neutral core (doctrine/criterion/primitives/engine) stays single-source; per-agent adapters are GENERATED from it (no duplicated per-runtime copies); the loop is deterministic + self-describing — verifiable by installing into a fresh throwaway project under ≥2 agents and invoking cold
 - [x] **DIST-05**: A universal, agent-agnostic instruction surface (`AGENTS.md` standard) so agents without Claude-specific features can still drive the pipeline
 
 ## v2 Requirements
@@ -88,7 +88,7 @@ Deferred — acknowledged but not in this milestone.
 | HYG-03 | Phase 6 | Complete |
 | DIST-01 | Phase 7 | Complete |
 | DIST-02 | Phase 7 | Complete |
-| DIST-03 | Phase 7 | Pending |
+| DIST-03 | Phase 7 | Complete |
 | DIST-05 | Phase 7 | Complete |
 
 **Coverage:**

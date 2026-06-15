@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 07-01-PLAN.md (installer + capability descriptor + universal AGENTS.md + marker-guarded CLAUDE.md; DIST-01/02/05 GREEN; full suite GREEN)
-last_updated: "2026-06-15T23:16:02.273Z"
+status: verifying
+stopped_at: Completed 07-02-PLAN.md (codex descriptor + --codex/--all registry + optional Stop-hook; DIST-03 GREEN; full suite GREEN)
+last_updated: "2026-06-15T23:23:16.415Z"
 last_activity: 2026-06-15
 progress:
   total_phases: 7
-  completed_phases: 6
+  completed_phases: 7
   total_plans: 14
-  completed_plans: 13
-  percent: 93
+  completed_plans: 14
+  percent: 100
 ---
 
 # Project State
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-06-15)
 
 Phase: 07 (invocable-distribution) — EXECUTING
 Plan: 2 of 2
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-06-15
 
 Progress: [░░░░░░░░░░] 0%
@@ -65,6 +65,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 06 P01 | 9 | 1 tasks | 1 files |
 | Phase 06 P02 | 38 | 2 tasks | 24 files |
 | Phase 07 P01 | 7 | 3 tasks | 9 files |
+| Phase 07 P02 | 4 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -94,6 +95,9 @@ Recent decisions affecting current work:
 - [Phase 07]: DIST-01/02/05: descriptor-driven installer stages neutral core to <home>/the-webber/ + generates home-anchored Claude SKILL adapter + marker-guarded entrypoint (registry over branching; built-ins only)
 - [Phase 07]: Pitfall 1 closed for the core: adapter @-includes + AGENTS.md core paths are $WEBBER_HOME-anchored; project stays the <projectDir> CLI arg
 - [Phase 07]: DIST-02 proven by clean-test Assertion 10: installed home byte-for-byte unmutated after a simulated run; entrypoint writes idempotent across 3 runs (T-7-01)
+- [Phase 07]: DIST-03: installer generalized to a registry — adding Codex was adding capabilities/codex/capability.json, not editing install.js (--all enumerates capabilities/* off disk; no if(runtime===) branch)
+- [Phase 07]: DIST-03: optional Stop-hook is descriptor-driven (hooksSurface !== none) — marker-tagged merge into settings.json/codex-hooks.json, home-anchored command; CLI gate-check stays primary authority on every runtime
+- [Phase 07]: DIST-03 proven: same neutral core staged byte-identically into a Claude home + a Codex home (install-multi-agent.test.mjs); Codex entrypoint is AGENTS.md, gate-guard.mjs portable as-is
 
 ### Pending Todos
 
@@ -115,6 +119,6 @@ Items acknowledged and carried forward:
 
 ## Session Continuity
 
-Last session: 2026-06-15T23:15:54.489Z
-Stopped at: Completed 07-01-PLAN.md (installer + capability descriptor + universal AGENTS.md + marker-guarded CLAUDE.md; DIST-01/02/05 GREEN; full suite GREEN)
+Last session: 2026-06-15T23:23:04.792Z
+Stopped at: Completed 07-02-PLAN.md (codex descriptor + --codex/--all registry + optional Stop-hook; DIST-03 GREEN; full suite GREEN)
 Resume file: None
