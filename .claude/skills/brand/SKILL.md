@@ -15,11 +15,7 @@ Brand references are hunted fresh too — The Dieline / BP&O / Brand New / Fonts
 ## 1. Wordmark + isotype direction (2-3 options, each citing its reference lineage)
 Typeface, weight, case, tracking, any modification. The owner's isotype style: "abstracción de la inicial, muy vectorial, muy plano" (`criterion/profiles/<owner>/criterion.md`).
 
-**Marks are ALWAYS generated, NEVER hand-authored SVG** (owner law, `criterion/profiles/<owner>/criterion.md` — "brand logos should never be made from svgs"). A hand-drawn SVG mark is a ratified slop-tell. By mark type:
-- **Vectorial/flat marks** (logotype, geometric isotype, abstract symbol): generate with gpt-image-2 (flat, single-colour on white, vector-style) → vectorize (vtracer/potrace/fal-vectorize) → hand-clean (node reduction, grid snap, single fill). **The SVG is the TRACE, never the origin.**
-- **Illustrative marks**: generate with Flux dev → raster, or trace if clean.
-- **Simple geometric UI icons** (interface, not identity): hand-written SVG is fine.
-- A stub SVG may stand in for SIZING ONLY until the generated-then-traced mark replaces it — it is forbidden as a production mark.
+Marks are ALWAYS generated, never hand-authored SVG — the generate→vectorize→trace law and the by-mark-type routing live in `criterion/profiles/<owner>/criterion.md` (a hand-drawn SVG mark is a ratified tell, `criterion/profiles/<owner>/slop-tells.md`). Follow that law here; do not restate it.
 
 ## 2. Icon system spec
 Technique (stroke weight, corner language, grid, fill/stroke) + the 6-10 named icons the site needs — each drawn as inline SVG by hand (interface icons, per above).
