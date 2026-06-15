@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 04-02-PLAN.md (criterion+doctrine de-historicized, contract written, clean-test fully GREEN)
-last_updated: "2026-06-15T18:55:29.071Z"
+status: executing
+stopped_at: "Completed 05-01-PLAN.md (RED-first links-test: link guard RED on 2 library/ leftovers, SSOT+preservation proxies GREEN)"
+last_updated: "2026-06-15T19:18:02.646Z"
 last_activity: 2026-06-15
 progress:
   total_phases: 7
   completed_phases: 4
-  total_plans: 8
-  completed_plans: 8
-  percent: 100
+  total_plans: 10
+  completed_plans: 9
+  percent: 90
 ---
 
 # Project State
@@ -21,13 +21,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-15)
 
 **Core value:** Zero accumulative state — delete every project/run artifact and the harness is still intact, runnable, with gates enforced; no run ever writes sediment back into the harness.
-**Current focus:** Phase 04 — spec-driven-design-contract
+**Current focus:** Phase 05 — lean-skills-ssot
 
 ## Current Position
 
-Phase: 04 (spec-driven-design-contract) — EXECUTING
+Phase: 05 (lean-skills-ssot) — EXECUTING
 Plan: 2 of 2
-Status: Phase complete — ready for verification
+Status: Ready to execute
 Last activity: 2026-06-15
 
 Progress: [░░░░░░░░░░] 0%
@@ -60,6 +60,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 03 P02 | 12 | 2 tasks | 3 files |
 | Phase 04-spec-driven-design-contract P01 | 18 | 2 tasks | 1 files |
 | Phase 04 P02 | 22 | 3 tasks | 11 files |
+| Phase 05 P01 | 14 | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -79,6 +80,8 @@ Recent decisions affecting current work:
 - [Phase 03]: Retro de-accumulated: a project run can never mutate the harness; learnings + proposals go only to $WORKSPACE/<slug>/RETRO.md (RETRO-01/02)
 - [Phase 04-spec-driven-design-contract]: SPEC-01/02/03 made executable RED-first: clean-test Assertions 7-9 — PRESERVATION GREEN-now (the safety net 04-02 re-runs after each strip), sediment-ABSENCE + contract RED-now (provenance-form-anchored, concept-noun safe).
 - [Phase 04-spec-driven-design-contract]: SPEC-01/02/03 realized: criterion + doctrine de-historicized to active LAW (owner WIP absorbed — rules+why kept, dates stripped, preservation GREEN throughout); doctrine/spec-driven-design.md states the loop + zero-accumulation invariant + criterion-is-law, referenced once from CLAUDE.md; clean-test fully GREEN
+- [Phase 05]: links-test: library/ added to REPO_ROOTS so the 2 rename-leftover paths are existence-checked (RED fires for the right reason)
+- [Phase 05]: links-test: strip #anchor fragments before existsSync (orchestration.md#capability-model-table is a real-file heading anchor, not a dead link)
 
 ### Pending Todos
 
@@ -100,6 +103,6 @@ Items acknowledged and carried forward:
 
 ## Session Continuity
 
-Last session: 2026-06-15T18:55:20.256Z
-Stopped at: Completed 04-02-PLAN.md (criterion+doctrine de-historicized, contract written, clean-test fully GREEN)
+Last session: 2026-06-15T19:17:54.190Z
+Stopped at: Completed 05-01-PLAN.md (RED-first links-test: link guard RED on 2 library/ leftovers, SSOT+preservation proxies GREEN)
 Resume file: None

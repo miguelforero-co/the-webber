@@ -31,8 +31,8 @@ Requirements for this restructure milestone. Each maps to exactly one roadmap ph
 
 ### Lean Skills & Single Source of Truth
 
-- [ ] **LEAN-01**: Skills are thin orchestrators that reference shared doctrine/criterion (progressive disclosure) instead of restating pipeline/gate/dimension definitions
-- [ ] **LEAN-02**: Every fact has exactly one canonical home and every cross-reference resolves to an existing file (zero dead links, verifiable)
+- [x] **LEAN-01**: Skills are thin orchestrators that reference shared doctrine/criterion (progressive disclosure) instead of restating pipeline/gate/dimension definitions
+- [x] **LEAN-02**: Every fact has exactly one canonical home and every cross-reference resolves to an existing file (zero dead links, verifiable)
 
 ### Hygiene & Orphans
 
@@ -80,8 +80,8 @@ Deferred — acknowledged but not in this milestone.
 | SPEC-01 | Phase 4 | In Progress |
 | SPEC-02 | Phase 4 | In Progress |
 | SPEC-03 | Phase 4 | In Progress |
-| LEAN-01 | Phase 5 | Pending |
-| LEAN-02 | Phase 5 | Pending |
+| LEAN-01 | Phase 5 | Complete |
+| LEAN-02 | Phase 5 | Complete |
 | HYG-01 | Phase 6 | Pending |
 | HYG-02 | Phase 6 | Pending |
 | HYG-03 | Phase 6 | Pending |

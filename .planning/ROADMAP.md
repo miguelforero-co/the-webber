@@ -87,7 +87,7 @@ Plans:
   3. Zero dead links across the harness — every cross-reference resolves to an existing file, verifiable by a link check (the ~13 dangling refs from the `state/` and `library/` teardowns are gone).
 **Plans**: 2 plans
 Plans:
-- [ ] 05-01-PLAN.md — Wave 0 (RED-first): new engine/verify/links-test.mjs link guard + SSOT-proxy + preservation-proxy (RED on the 2 library/ leftovers; proxies green)
+- [x] 05-01-PLAN.md — Wave 0 (RED-first): new engine/verify/links-test.mjs link guard + SSOT-proxy + preservation-proxy (RED on the 2 library/ leftovers; proxies green)
 - [ ] 05-02-PLAN.md — Wave 1: fix the 2 library/→primitives/ dead links + dedup bench/analyst/brand to pointers (turns links-test GREEN)
 
 ### Phase 6: Hygiene & Orphans
