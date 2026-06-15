@@ -45,6 +45,10 @@ Strip from `criterion/profiles/miguel/*` and `doctrine/*`:
 - Do NOT de-date primitives/research (Phase 6). Do NOT wire skills/dedup (Phase 5).
 - `criterion/profiles/miguel/intake.md` is the owner's raw intake — preserve as-is unless it carries pure dated provenance.
 
+### Owner WIP + "why" (decided 2026-06-15)
+- **Absorb the owner's uncommitted criterion/doctrine edits INTO Phase 4.** The owner has substantive new taste rules in the working tree (`criterion.md`, `slop-tells.md`, `principles.md` — e.g. ghosting text-scrim, redundant decorative line, cross-sibling convergence, brand-logos-always-generated). Preserve EVERY rule; strip the dated provenance (`RATIFIED — Miguel, 2026-06-14`, `Proven 2026-06-14`, `owner-approved 2026-06-13`, `three-site batch`). The owner chose to NOT commit the dated form separately — Phase 4's commits contain only the de-historicized result. (Stage carefully: these files mix owner hunks with the reshape; the de-historicized end-state is what gets committed.)
+- **Keep the "why" / rationale of each tell** (e.g. "**Why:** hand-authored SVG brand marks read vibe-coded"). The rationale is living law, not history. Strip only dates, run-tags, "RATIFIED —" provenance, "living document", "how to add", "harness run N". A tell reads: the rule + its why, no archaeology.
+
 ### Verifiability
 - Extend `engine/verify/clean-test.mjs` (or add a focused check) asserting: no provenance/growth-contract patterns remain in `criterion/` + `doctrine/` (e.g., no `RATIFIED —`, no `living document`, no `How to add`, no `harness run [0-9]`, no dated `Proven [0-9]{4}-` in criterion/doctrine). And: the Spec-driven Design contract doc exists AND is referenced from `CLAUDE.md`.
 - Content-preservation proxy: assert the count/names of actual slop-tells (and key rule headers) are unchanged — a grep that the rule identifiers still exist.
