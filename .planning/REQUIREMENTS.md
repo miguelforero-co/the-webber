@@ -25,9 +25,9 @@ Requirements for this restructure milestone. Each maps to exactly one roadmap ph
 
 ### Spec-driven Design
 
-- [ ] **SPEC-01**: The owner's criterion is expressed as do/don't instructions referenced by the skills that need them (permeating the spec), not a siloed folder that accumulates
-- [ ] **SPEC-02**: Criterion, doctrine, and primitives are de-historicized — no per-run provenance tags, dated case logs, or "how to add" growth contracts; a rule is the current rule, edited in place
-- [ ] **SPEC-03**: The harness has one documented "Spec-driven Design" contract stating the loop and the zero-accumulation invariant, referenced from the entrypoint
+- [x] **SPEC-01**: The owner's criterion is expressed as do/don't instructions referenced by the skills that need them (permeating the spec), not a siloed folder that accumulates
+- [x] **SPEC-02**: Criterion, doctrine, and primitives are de-historicized — no per-run provenance tags, dated case logs, or "how to add" growth contracts; a rule is the current rule, edited in place
+- [x] **SPEC-03**: The harness has one documented "Spec-driven Design" contract stating the loop and the zero-accumulation invariant, referenced from the entrypoint
 
 ### Lean Skills & Single Source of Truth
 

@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: "Completed 04-01-PLAN.md (SPEC clean-test assertions: preservation GREEN, sediment+contract RED-first)"
-last_updated: "2026-06-15T18:46:39.221Z"
+status: verifying
+stopped_at: Completed 04-02-PLAN.md (criterion+doctrine de-historicized, contract written, clean-test fully GREEN)
+last_updated: "2026-06-15T18:55:29.071Z"
 last_activity: 2026-06-15
 progress:
   total_phases: 7
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 8
-  completed_plans: 7
-  percent: 88
+  completed_plans: 8
+  percent: 100
 ---
 
 # Project State
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-06-15)
 
 Phase: 04 (spec-driven-design-contract) — EXECUTING
 Plan: 2 of 2
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-06-15
 
 Progress: [░░░░░░░░░░] 0%
@@ -59,6 +59,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 03-retro-deaccumulation P01 | 7 | 1 tasks | 1 files |
 | Phase 03 P02 | 12 | 2 tasks | 3 files |
 | Phase 04-spec-driven-design-contract P01 | 18 | 2 tasks | 1 files |
+| Phase 04 P02 | 22 | 3 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -77,6 +78,7 @@ Recent decisions affecting current work:
 - [Phase 02]: STATE-01: all residual in-harness state write instructions (W1-W5) + doctrine/README concept refs (C1-C2) repointed to $WORKSPACE/<slug>/PROGRESS.md; global state/STATE.md write dropped, dead state/roadmap.md pointer removed; clean-test GREEN.
 - [Phase 03]: Retro de-accumulated: a project run can never mutate the harness; learnings + proposals go only to $WORKSPACE/<slug>/RETRO.md (RETRO-01/02)
 - [Phase 04-spec-driven-design-contract]: SPEC-01/02/03 made executable RED-first: clean-test Assertions 7-9 — PRESERVATION GREEN-now (the safety net 04-02 re-runs after each strip), sediment-ABSENCE + contract RED-now (provenance-form-anchored, concept-noun safe).
+- [Phase 04-spec-driven-design-contract]: SPEC-01/02/03 realized: criterion + doctrine de-historicized to active LAW (owner WIP absorbed — rules+why kept, dates stripped, preservation GREEN throughout); doctrine/spec-driven-design.md states the loop + zero-accumulation invariant + criterion-is-law, referenced once from CLAUDE.md; clean-test fully GREEN
 
 ### Pending Todos
 
@@ -98,6 +100,6 @@ Items acknowledged and carried forward:
 
 ## Session Continuity
 
-Last session: 2026-06-15T18:46:30.261Z
-Stopped at: Completed 04-01-PLAN.md (SPEC clean-test assertions: preservation GREEN, sediment+contract RED-first)
+Last session: 2026-06-15T18:55:20.256Z
+Stopped at: Completed 04-02-PLAN.md (criterion+doctrine de-historicized, contract written, clean-test fully GREEN)
 Resume file: None
