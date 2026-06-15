@@ -1,6 +1,6 @@
 # Evaluation rubric — Miguel profile
 
-> **Seed only — the full calibration pass is Phase 4.** This file makes "good design" gradable against the owner's taste, anchored to his already-recorded reactions. The evaluator (`engine/evaluator/`) reads this; the human gate remains the final word.
+> This file makes "good design" gradable against the owner's taste, anchored to his recorded reactions; the owner tunes it deliberately. The evaluator (`engine/evaluator/`) reads this; the human gate remains the final word.
 
 ## The four criteria (weighted)
 
@@ -48,10 +48,3 @@ Each row scores the project's FINAL state *relative to its own brief*, and carri
 2. **Score the converged state, not the first draft** (criteria: failed v1, liked post-iteration — the loop's whole point).
 3. **The WOW bar is real** (cafe-morena passed tells but failed the owner).
 4. **"Unique" comes from references, not from memory** (Portfolio-2026 tried to be different from the model's own taste and converged to generic).
-
-When the owner overrides an evaluator verdict, add the case here as a new exemplar with its contextual reasoning (cheap preference learning).
-
-## Phase-4 follow-up (open)
-- Tune the exact 0-4 anchors per criterion against a short owner scoring pass on fresh examples.
-- Confirm the weights (×3/×3/×1/×1) and thresholds hold on real runs.
-- Decide the pass threshold for the weighted total vs the per-criterion gates.

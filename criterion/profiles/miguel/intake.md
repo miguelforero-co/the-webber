@@ -4,8 +4,6 @@
 
 ---
 
-<!-- ingested 2026-06-11: §1-§12 → library/miguel-criterion.md, typography/color miguel-rules, patterns/miguel-cases, sources.md, slop-tells, heroes, brief/bench/critique/direction skills, motion-designer/illustrator/brand-designer contracts -->
-
 ## 1. Cómo arrancas tú un proyecto
 - Cuando te llega un brief, ¿qué es lo PRIMERO que haces antes de buscar referencias?
   - Lo primero es digerir el brief, qué es lo que se quiere lograr, cuál es el alcance esperado, qué tipo de website quieren, si es súper animado, si es estático, cuántas páginas, qué es lo que se quiere lograr. Ver si hay cosas que no están definidas, que hay que preguntar. Y empezar a digerir toda esa información para entender y hacer como un mapa mental. Ok, esto es un home, son varias páginas, hay un árbol, el cliente quiere algo animado, quiere algo 3D, quiere motion, quiere un single page, quiere algo rápido, quiere algo muy guau, como calibrar esas cosas. Y con eso hacer como un score map, o un mapa de puntaje, de cómo encaja eso dentro de lo que voy a construir. Y obviamente pues ya después salgo a buscar muchas, muchas referencias.
@@ -158,9 +156,7 @@ Just go see it yourself
 
 > 
 
-<!-- ingested 2026-06-12: §13 → miguel-criterion.md (code-theft law, award-bar hero, doubts-first), slop-tells.md (5 ratified tells), patterns/heroes.md, bench/build/critique skills -->
-
-## 13. Post-run Criteria (feedback verbal, 2026-06-12 — transcrito de Miguel)
+## 13. Post-run Criteria
 
 **Lo que le gustó:** el proceso de construcción del logo y el logo mismo; la referenciación para definir estilos; los estilos de tipografía y el manual ("me parece que funciona"); la coherencia de estilo de los íconos metálicos iridiscentes ("me parecen muy bonitos").
 

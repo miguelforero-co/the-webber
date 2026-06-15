@@ -1,4 +1,4 @@
-# Color & imagery language — Miguel's rules (LAW, CALIBRATION §3)
+# Color & imagery language — Miguel's rules (LAW)
 
 ## Palette structure
 

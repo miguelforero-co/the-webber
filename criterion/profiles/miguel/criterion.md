@@ -1,6 +1,6 @@
 # Miguel's criterion — the master law
 
-Source: `intake.md` (the raw calibration, ingested 2026-06-11). His words outrank every reference-derived rule. Quotes preserved because the specificity IS the criterion.
+Source: `intake.md`. His words outrank every reference-derived rule. Quotes preserved because the specificity IS the criterion.
 
 ## The one non-negotiable: MASSIVE referencing
 
@@ -47,23 +47,38 @@ Estufas case: aspirational-but-budget audience → colorful, dynamic, popular br
 
 A critique that passes "correct but unremarkable" work has failed. Taller-vega = the standard so far; cafe-morena = the cautionary tale (passed critique, failed Miguel).
 
-## The code-theft law (§13 — Criteria post-run, 2026-06-12)
+## The code-theft law
 
 > "El paradigma de esto es robar. No siento que esté robando. Siento que hace una investigación, la documenta y se queda ahí… Lo que yo quiero es que nos robemos los shaders. Nos robemos las imágenes. **Nos robemos el código** y los volvamos a construir nosotros. Porque siempre vas a hacer copias estáticas de lo que yo veo animado."
 
 Operational meaning: for any reference whose value is MOTION (shader, gradient animado, 3D, interacción), screenshots are NOT theft — they produce static imitations. The bench must read the reference's **source**: fetch its JS bundles, identify the libraries (three.js, GSAP, custom GLSL, @paper-design/shaders…), extract the actual technique (shader params, easing values, geometry) and rebuild it in our stack. Research that ends as a document nobody applies is a FAILED bench: every analysis must trace to something visible in the build (the critique verifies this).
 
-## The award-bar hero (§13)
+## The award-bar hero
 
 > "Quiero un hero impresionante. **Digno ganador de un premio.** Si tú crees que un hero texto a la izquierda y una imagen pixelada a la derecha se va a ganar un premio, eso te lo identifica mi papá."
 
 The split hero is BANNED (no longer "last resort"). The hero bar is award-worthy: full-height shader / gradient / 3D / animated matter. A shader that exists but lacks craft fails too: "puede funcionar pero **le falta amor**."
 
-## Doubts first, never pilot silently (§13)
+## Doubts first, never pilot silently
 
 > "Primero dígame: no entiendo acá y acá… si lo puedo hacer, no lo puedo hacer. Pero es que se mete una piloteada donde arranca y entrega unas mierdas tan feas."
 
 Before any build phase: state doubts, capability honesty (what IS achievable at quality in the timeframe vs not), and the defaults you'll take — THEN work. Delivering unreviewed guesses costs more trust than admitting limits.
+
+## Brand logos are ALWAYS generated, never hand-drawn SVG
+
+> "brand logos should never be made from svgs they should be made using image generation then if needed convert to svg"
+
+**Rule:** the production wordmark mark, isotype, and any drawn brand mark are ALWAYS generated via an image model first (gpt-image-2 for flat vector-style marks on white; Flux for illustrative/painted marks). SVGs of brand marks are always the OUTPUT of a trace/vectorize step, never the starting point.
+
+**Why:** hand-authored SVG brand marks read vibe-coded (this is a ratified slop-tell). The geometry may be correct but lacks the natural imprecision and aesthetic authority that comes from a properly conditioned image-generation step.
+
+**How to apply by mark type:**
+- **Vectorial/flat marks** (logotype, geometric isotype, abstract symbol): generate with gpt-image-2 (flat, single-colour on white, vector-style) → vectorize with vtracer/potrace/fal-vectorize → hand-clean (node reduction, grid snap, single fill). The SVG is the TRACE, not the origin.
+- **Illustrative marks** (detailed, textured, expressive): generate with Flux dev → use as raster OR trace if clean enough.
+- **Simple geometric UI icons** (not brand marks): hand-written SVG is acceptable — these are interface elements, not identity marks.
+
+The brand stub SVG pattern (`meridiano-isotype-stub.svg` created in gin-premium brand phase) is explicitly forbidden as a production mark. It may serve as a sizing placeholder ONLY until the generated-then-traced mark replaces it.
 
 ## Brand identity survives implementation (§13)
 

@@ -1,4 +1,4 @@
-# Typography — Miguel's rules (LAW, CALIBRATION §4)
+# Typography — Miguel's rules (LAW)
 
 ## Banned (his words)
 
