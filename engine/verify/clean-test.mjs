@@ -26,6 +26,18 @@
 // .claude/hooks/entrypoint-links.test.mjs (static grep over live files) +
 // .claude/hooks/gate-guard.test.mjs (spawnSync exit-code assertions).
 // Run: node engine/verify/clean-test.mjs   (exit 0 = GREEN, non-zero = RED)
+//
+// Assertions 4-6 (RETRO-01 / RETRO-02) extend this clean-contract the same way
+// Assertions 1-3b lock STATE-02: a project run can never mutate the harness.
+//   - Assertion 4 bans any harness-write-back directive in retro/SKILL.md and requires
+//     retro to route learnings to $WORKSPACE/<slug>/RETRO.md (RETRO-01).
+//   - Assertion 5 bans the "failed retro / harness must improve" mandate at BOTH
+//     enforcement sites (retro/SKILL.md + webber/SKILL.md) (RETRO-02).
+//   - Assertion 6 bans principles.md's "It grows… auto-grow" accumulation mandate (RETRO-02).
+// Written RED-FIRST (mirrors STATE-02): they MUST fail against the current retro/webber/
+// principles files, which still carry the banned directives; Plan 03-02 turns them GREEN
+// by rewriting those files. The WRITEBACK regex is write-verb-scoped (see Assertion 4) so it
+// targets WRITE directives toward harness dirs, not descriptive mentions of those dirs.
 
 import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
@@ -96,6 +108,30 @@ const emptyWs = mkdtempSync(join(tmpdir(), "webber-clean-ws-"));
 }
 
 rmSync(emptyWs, { recursive: true, force: true });
+
+// --- Assertion 4: retro/SKILL.md has ZERO harness-write-back directives (RETRO-01) ---
+// Ban a WRITE VERB pointed at a harness dir within the same clause. Verb-scoped so the
+// skill can still DESCRIBE the dirs without flagging (see RESEARCH Pitfall 2).
+const retro = readFileSync(join(ROOT, ".claude/skills/retro/SKILL.md"), "utf8");
+const WRITE_VERB = "(?:promote|append|add|write|edit|update|propose it in|propose into)";
+const HARNESS_DIR = "(?:primitives|criterion|doctrine|research)/";
+const WRITEBACK = new RegExp(WRITE_VERB + "[^.\\n]{0,80}`?" + HARNESS_DIR, "i");
+check("retro/SKILL.md has no harness-write-back directive", !WRITEBACK.test(retro));
+
+// retro must route learnings to the project workspace (RETRO-01)
+check("retro/SKILL.md writes to $WORKSPACE/<slug>/RETRO.md",
+  /\$WORKSPACE\/<(?:slug|project)>\/RETRO\.md/.test(retro));
+
+// --- Assertion 5: the no-change-retro-valid reframe, BOTH enforcement sites (RETRO-02) ---
+const FAILED_MANDATE = /(failed retro|harness must improve|NOT done until retro|must change the harness)/i;
+check("retro/SKILL.md drops the 'failed retro / must mutate' mandate", !FAILED_MANDATE.test(retro));
+const webber = readFileSync(join(ROOT, ".claude/skills/webber/SKILL.md"), "utf8");
+check("webber/SKILL.md drops the 'harness must improve' retro mandate", !FAILED_MANDATE.test(webber));
+
+// --- Assertion 6: principles.md no longer mandates auto-growth (the :25 clause) (RETRO-02) ---
+const principles = readFileSync(join(ROOT, "doctrine/principles.md"), "utf8");
+check("principles.md drops the 'It grows: every critique may propose new tells' auto-grow mandate",
+  !/It grows:\s*every critique may propose new tells/i.test(principles));
 
 console.log(pass ? "\nCLEAN TEST: PASS" : "\nCLEAN TEST: FAIL");
 process.exit(pass ? 0 : 1);
