@@ -51,16 +51,20 @@ const pathWords = allTokens.flatMap((t) => t.split(/\s+/)).filter((w) => {
 
 // Normalize a token to a repo-relative path, or null if it is runtime-resolved / not a repo file.
 const toRepoRelative = (raw) => {
-  let w = raw.replace(/^@/, ""); // drop a leading @ on an include
+  let w = raw.replace(/^@/, "");        // drop a leading @ on an include
+  w = w.replace(/^["'`]+|["'`]+$/g, ""); // strip surrounding quotes/backticks
+  // Runtime-resolved roots are not repo files — skip them (check BEFORE prefix stripping).
+  if (w.startsWith("$WORKSPACE")) return null;
   // Home-anchored forms → strip the home prefix, keep the core-relative remainder.
   //   $WEBBER_HOME/doctrine/pipeline.md            → doctrine/pipeline.md
   //   ~/.claude/the-webber/doctrine/pipeline.md    → doctrine/pipeline.md
-  //   <home>/the-webber/doctrine/pipeline.md       → doctrine/pipeline.md
+  //   <agentHome>/the-webber/doctrine/pipeline.md  → doctrine/pipeline.md
   w = w.replace(/^\$WEBBER_HOME\/?/, "");
-  w = w.replace(/^~?\/?\.?[\w./-]*?the-webber\//, ""); // strip any …the-webber/ prefix
-  // Runtime-resolved roots are not repo files — skip them.
-  if (w.startsWith("$WORKSPACE") || w.startsWith("$")) return null;
-  if (w.startsWith("~")) return null;
+  w = w.replace(/^.*?the-webber\//, ""); // strip any …the-webber/ prefix (incl. <agentHome>/, ~/.claude/)
+  // After stripping, a bare "the-webber/" placeholder (no remainder) is not a repo file.
+  if (w === "" || w === "the-webber" || w === "the-webber/") return null;
+  // Any remaining runtime-rooted token is not a repo file.
+  if (w.startsWith("$") || w.startsWith("~")) return null;
   // Drop a trailing "/<slug>"/"/<project>" placeholder and any residual placeholder.
   w = w.replace(/\/<[^>]+>.*$/, "").replace(/<[^>]+>/g, "");
   if (!w || w.startsWith("$")) return null;
