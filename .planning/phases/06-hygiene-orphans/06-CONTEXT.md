@@ -34,6 +34,10 @@
 - `scripts/genimg.ts` (untracked): the image-gen CLI referenced only by the owner's GLOBAL `~/CLAUDE.md`, not by any harness skill, yet the harness's illustration/brand/product-photographer phases DO generate images. Decision: either ADOPT it into the harness (track it + have the image phases call it + reconcile its routing with the canonical imagery-tiers.md table) OR leave it explicitly OUT (a tool that lives with the owner's global doctrine, not the organism). Researcher recommends; flag to owner if it's a real product decision. Do not silently delete an untracked owner file.
 - Stale `.gitkeep` in populated dirs: `scripts/`, `.claude/hooks/`, `primitives/patterns/`, `engine/evaluator/`, `engine/verify/`, `engine/slop-detector/` all now have real files → remove their `.gitkeep`.
 
+### Owner-delegated decisions (2026-06-15, "elige tú")
+- **verdict.mjs → REMOVE** (`engine/evaluator/verdict.mjs` + `engine/evaluator/test.mjs` + the engine/README paragraph describing it). It's tested but uninvoked; the evaluator scores as an agent/VLM process on live pixels, so deterministic rubric-scoring code doesn't match how critique runs. Recoverable from git. If `engine/evaluator/` ends up empty, drop it (or leave a `.gitkeep` ONLY if a doc still references the dir — check).
+- **genimg.ts → LEAVE OUT** (no action on the file). Untracked owner global tool; adopting it imports the gpt-image-1.5 contradiction; deleting an untracked owner file is not ours to do. Just ensure no harness skill claims to call it.
+
 ### Guardrails
 - Do NOT touch engine LOGIC (gate-check, state, slop-detector/detect, the test suites that are wired), the spine, the model table, or Phases 1-5 outcomes.
 - Preserve the timeless CONTENT of primitives/research; strip only dates/sediment.
