@@ -44,7 +44,10 @@ Plans:
   1. Progress ledgers, run logs, and session handoff are written to `$WORKSPACE/<project>/`; no skill or hook writes `PROGRESS-*.md`, `runs/`, or `STATE.md` inside the harness (the writers in `webber/SKILL.md`, `direction/SKILL.md`, `retro/SKILL.md` are repointed).
   2. The harness passes a "clean test": after deleting all project/run state, the harness is intact and runnable, and gates still enforce — verifiable by a check.
   3. A resuming session loads project status from a compact source co-located with the project (in `$WORKSPACE/<project>/`), not from in-harness state files; the entrypoint reflects this.
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 02-01-PLAN.md — Clean-test (RED): engine/verify/clean-test.mjs proving no state/ dir, no residual in-harness state write targets, gates still enforce (STATE-02)
+- [ ] 02-02-PLAN.md — Repoint the 5 writers + 2 concept refs to $WORKSPACE/<slug>/PROGRESS.md; drop global state/STATE.md + dead state/roadmap.md; turn clean-test GREEN (STATE-01, STATE-03)
 **Notes**: `engine/state.mjs` already analyzes `$WORKSPACE/<slug>/` and is NOT dead (naming collision with the deleted `state/` dir) — reuse, don't rebuild. Resolve the location contradiction the diagnosis flagged (hook read ledgers in-harness while gate-check operated on the workspace).
 
 ### Phase 3: Retro De-accumulation
@@ -107,7 +110,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Gate Repair | 2/2 | ✓ Complete | 2026-06-15 |
-| 2. State Externalization | 0/TBD | Not started | - |
+| 2. State Externalization | 0/2 | Not started | - |
 | 3. Retro De-accumulation | 0/TBD | Not started | - |
 | 4. Spec-driven Design Contract | 0/TBD | Not started | - |
 | 5. Lean Skills & SSOT | 0/TBD | Not started | - |
