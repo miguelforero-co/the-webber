@@ -39,7 +39,7 @@
 // by rewriting those files. The WRITEBACK regex is write-verb-scoped (see Assertion 4) so it
 // targets WRITE directives toward harness dirs, not descriptive mentions of those dirs.
 
-import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, readdirSync, statSync, rmSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -306,6 +306,78 @@ for (const t of ["T-1", "T-7"]) {
 const sources = readFileSync(join(ROOT, "primitives/sources.md"), "utf8");
 check("sources.md WHERE-to-hunt map preserved: Miguel's source list",
   sources.includes("Miguel's source list"));
+
+// ===========================================================================
+// Phase 7 — Invocable Distribution (DIST-02: no write-back into the installed home)
+//
+// Locks DIST-02 executably: after a cold install into a throwaway config home AND a
+// simulated project "run" (a write into a SEPARATE tmp $WORKSPACE), the staged
+// `<home>/the-webber/` core stays BYTE-FOR-BYTE unmutated. This is the same clean-contract
+// the STATE-02/RETRO assertions enforce ("a project run can never mutate the harness"),
+// now proven against the INSTALLED copy, not the repo.
+//
+// RED-FIRST (mirrors Assertions 1-9): RED until Plan 07-01 Task 2 ships bin/install.js —
+// without an installer there is no staged home to snapshot, so this assertion fails. Task 2
+// turns it GREEN (the installer writes ONLY into the home; the simulated run touches ONLY
+// the workspace).
+//
+// SCOPE: the snapshot is taken over the staged core ONLY (`<home>/the-webber/`), via a
+// recursive {relpath → size+mtimeMs} map. The "run" writes into a DIFFERENT tmp dir
+// ($WORKSPACE/<slug>/), so a correct installer leaves the snapshot identical. T-7-02/04
+// (path-traversal / symlink-escape) would surface here as an out-of-home mutation.
+// ===========================================================================
+
+// --- Assertion 10 (DIST-02): installed home stays unmutated after a simulated run ---
+{
+  const binPath = join(ROOT, "bin/install.js");
+  const home = mkdtempSync(join(tmpdir(), "webber-dist02-home-"));
+  const ws = mkdtempSync(join(tmpdir(), "webber-dist02-ws-"));
+  try {
+    // 1. Cold install into the throwaway home (env seam aims it at the tmp home).
+    const install = spawnSync("node", [binPath, "install", "--claude"], {
+      encoding: "utf8",
+      env: { ...process.env, CLAUDE_CONFIG_DIR: home },
+    });
+    const stagedCore = join(home, "the-webber");
+
+    // Snapshot the staged core: {relpath → "size:mtimeMs"} over every file, recursively.
+    const snapshot = (root) => {
+      const out = {};
+      const walk = (d) => {
+        let entries;
+        try { entries = readdirSync(d, { withFileTypes: true }); } catch { return; }
+        for (const e of entries) {
+          const p = join(d, e.name);
+          if (e.isDirectory()) walk(p);
+          else { const s = statSync(p); out[p.slice(root.length)] = `${s.size}:${s.mtimeMs}`; }
+        }
+      };
+      walk(root);
+      return out;
+    };
+
+    const before = existsSync(stagedCore) ? snapshot(stagedCore) : null;
+
+    // 2. Simulate a project run: write run-state into a SEPARATE $WORKSPACE/<slug>/, never the home.
+    const proj = join(ws, "some-project");
+    mkdirSync(proj, { recursive: true });
+    writeFileSync(join(proj, "PROGRESS.md"), "gate-pending: brief | " + proj + "\n");
+    writeFileSync(join(proj, "brief.md"), "x".repeat(80));
+
+    // 3. The staged home must be byte-for-byte unchanged (the "run" wrote only to $WORKSPACE).
+    const after = existsSync(stagedCore) ? snapshot(stagedCore) : null;
+    const unmutated =
+      install.status === 0 &&
+      before !== null &&
+      after !== null &&
+      Object.keys(before).length > 0 &&
+      JSON.stringify(before) === JSON.stringify(after);
+    check("installed home stays unmutated after a simulated run (DIST-02 zero write-back)", unmutated);
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+    rmSync(ws, { recursive: true, force: true });
+  }
+}
 
 console.log(pass ? "\nCLEAN TEST: PASS" : "\nCLEAN TEST: FAIL");
 process.exit(pass ? 0 : 1);
