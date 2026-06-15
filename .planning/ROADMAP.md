@@ -113,7 +113,7 @@ Plans:
   3. The loop is deterministic and self-describing: the same gate questions/checkpoints fire every run, it knows where it is via the externalized state (Phase 2), and it advances/saves the same way every time — verifiable by invoking it cold in a fresh throwaway project.
 **Plans**: 2 plans (MVP = research 7.1 + 7.2, expressed as waves)
 Plans:
-- [ ] 07-01-PLAN.md — Wave 1 (spine, Claude): bin/install.js + capability.json + stage neutral core to <home>/the-webber/ + universal AGENTS.md (+ CLAUDE.md) + path-resolution fix (home-anchored adapters) + gate-as-CLI; cold Claude install verifiable (DIST-01/02/05)
+- [x] 07-01-PLAN.md — Wave 1 (spine, Claude): bin/install.js + capability.json + stage neutral core to <home>/the-webber/ + universal AGENTS.md (+ CLAUDE.md) + path-resolution fix (home-anchored adapters) + gate-as-CLI; cold Claude install verifiable (DIST-01/02/05)
 - [ ] 07-02-PLAN.md — Wave 2 (registry + Codex): capabilities/codex/capability.json + descriptor-driven --codex/--all + optional Stop-hook net; ≥2-agent (Claude+Codex) cold-invoke proof (DIST-03)
 **Notes**: This is the capstone that realizes the owner's end-goal ("yo abro esto en un proyecto y él empieza todo ese flujo"). Mirror GSD's install/runtime-home pattern (`bin/install.js` → `~/.claude/...`); do NOT require opening the the-webber folder. The DIST items were originally v2 — promoted to v1 after the owner clarified invocability is the point of the system.
 

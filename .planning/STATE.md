@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 06-02-PLAN.md (archived 5 genesis docs, de-dated primitives/research, collapsed brand-prompting to imagery-tiers pointer, renamed foundation.md, removed verdict.mjs + 6 .gitkeep; clean-test + links-test + full suite GREEN; owner WIP preserved unstaged)
-last_updated: "2026-06-15T20:27:13.467Z"
+status: executing
+stopped_at: Completed 07-01-PLAN.md (installer + capability descriptor + universal AGENTS.md + marker-guarded CLAUDE.md; DIST-01/02/05 GREEN; full suite GREEN)
+last_updated: "2026-06-15T23:16:02.273Z"
 last_activity: 2026-06-15
 progress:
   total_phases: 7
   completed_phases: 6
-  total_plans: 12
-  completed_plans: 12
-  percent: 100
+  total_plans: 14
+  completed_plans: 13
+  percent: 93
 ---
 
 # Project State
@@ -21,13 +21,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-15)
 
 **Core value:** Zero accumulative state — delete every project/run artifact and the harness is still intact, runnable, with gates enforced; no run ever writes sediment back into the harness.
-**Current focus:** Phase 06 — hygiene-orphans
+**Current focus:** Phase 07 — invocable-distribution
 
 ## Current Position
 
-Phase: 06 (hygiene-orphans) — EXECUTING
+Phase: 07 (invocable-distribution) — EXECUTING
 Plan: 2 of 2
-Status: Phase complete — ready for verification
+Status: Ready to execute
 Last activity: 2026-06-15
 
 Progress: [░░░░░░░░░░] 0%
@@ -64,6 +64,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 05-lean-skills-ssot P02 | 9 | 3 tasks | 5 files |
 | Phase 06 P01 | 9 | 1 tasks | 1 files |
 | Phase 06 P02 | 38 | 2 tasks | 24 files |
+| Phase 07 P01 | 7 | 3 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -90,6 +91,9 @@ Recent decisions affecting current work:
 - [Phase 06]: HYG-02 made executable RED-first: clean-test widened to primitives/+research/ (dated-provenance ban) + image-SSOT assertion (brand-prompting -> imagery-tiers pointer, not gpt-image-1.5) — RED now; preservation net (birefnet/Nano Banana/flood-fill/T-templates/source list) + the 'gpt-image-1.5 unavailable' explanation GREEN now and must stay green through 06-02. Assertions 1-9 intact.
 - [Phase 06]: HYG-01/02/03: 5 genesis docs archived (flow-fix kept), primitives/research de-dated (timeless content intact), brand-prompting §1.1 collapsed to the imagery-tiers pointer (in-harness gpt-image-1.5 contradiction resolved), foundation.md renamed, verdict.mjs + 6 .gitkeep removed, genimg.ts untouched; full suite GREEN, owner WIP preserved unstaged
 - [Phase 06]: engine/evaluator/ removal dangled 3 live link refs (critique SKILL, critic, rubric); repointed each to the agent-driven Pass-B evaluator (how it actually runs) rather than the never-wired verdict.mjs code path
+- [Phase 07]: DIST-01/02/05: descriptor-driven installer stages neutral core to <home>/the-webber/ + generates home-anchored Claude SKILL adapter + marker-guarded entrypoint (registry over branching; built-ins only)
+- [Phase 07]: Pitfall 1 closed for the core: adapter @-includes + AGENTS.md core paths are $WEBBER_HOME-anchored; project stays the <projectDir> CLI arg
+- [Phase 07]: DIST-02 proven by clean-test Assertion 10: installed home byte-for-byte unmutated after a simulated run; entrypoint writes idempotent across 3 runs (T-7-01)
 
 ### Pending Todos
 
@@ -111,6 +115,6 @@ Items acknowledged and carried forward:
 
 ## Session Continuity
 
-Last session: 2026-06-15T20:26:57.443Z
-Stopped at: Completed 06-02-PLAN.md (archived 5 genesis docs, de-dated primitives/research, collapsed brand-prompting to imagery-tiers pointer, renamed foundation.md, removed verdict.mjs + 6 .gitkeep; clean-test + links-test + full suite GREEN; owner WIP preserved unstaged)
+Last session: 2026-06-15T23:15:54.489Z
+Stopped at: Completed 07-01-PLAN.md (installer + capability descriptor + universal AGENTS.md + marker-guarded CLAUDE.md; DIST-01/02/05 GREEN; full suite GREEN)
 Resume file: None
