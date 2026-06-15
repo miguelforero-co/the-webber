@@ -1,0 +1,15 @@
+{
+  "id": "claude",
+  "runtime": {
+    "configHome": { "kind": "dot-home", "name": ".claude", "env": ["CLAUDE_CONFIG_DIR"] },
+    "configFormat": "settings-json",
+    "entrypoint": "CLAUDE.md",
+    "artifactLayout": {
+      "global": [ { "kind": "skills", "destSubpath": "skills", "prefix": "the-webber-", "nesting": "flat", "converter": "convertToClaudeSkill" } ],
+      "local":  [ { "kind": "commands", "destSubpath": "commands/webber" } ]
+    },
+    "commandStyle": "slash-hyphen",
+    "hooksSurface": "settings-json",
+    "hookEvents": "claude"
+  }
+}

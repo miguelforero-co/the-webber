@@ -6,6 +6,19 @@
   "engines": {
     "node": ">=23"
   },
+  "bin": {
+    "the-webber": "bin/install.js"
+  },
+  "files": [
+    "bin",
+    "capabilities",
+    "doctrine",
+    "criterion",
+    "primitives",
+    "engine",
+    ".claude/skills",
+    "entrypoints"
+  ],
   "dependencies": {
     "dembrandt": "^0.18.0",
     "designlang": "^12.16.0",
