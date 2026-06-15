@@ -10,7 +10,7 @@ Requirements for this restructure milestone. Each maps to exactly one roadmap ph
 ### Gate Repair (critical, urgent)
 
 - [x] **GATE-01**: Gate enforcement runs deterministically whether or not run-state exists — the Stop hook never silently `exit(0)`s into a no-op when its state location is absent
-- [ ] **GATE-02**: The session entrypoint (`CLAUDE.md`) points only at files that exist; a fresh or resuming session loads correctly with zero dead references
+- [x] **GATE-02**: The session entrypoint (`CLAUDE.md`) points only at files that exist; a fresh or resuming session loads correctly with zero dead references
 
 ### State Externalization
 
@@ -64,7 +64,7 @@ Deferred — acknowledged but not in this milestone.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | GATE-01 | Phase 1 | Complete |
-| GATE-02 | Phase 1 | Pending |
+| GATE-02 | Phase 1 | Complete |
 | STATE-01 | Phase 2 | Pending |
 | STATE-02 | Phase 2 | Pending |
 | STATE-03 | Phase 2 | Pending |

@@ -32,7 +32,7 @@ A brownfield, surgical restructure of The Webber into a clean, non-accumulative 
 **Plans**: 2 plans
 Plans:
 - [x] 01-01-PLAN.md — GATE-01: location-agnostic Stop-hook enforcement (scan `$WORKSPACE/<slug>/PROGRESS.md`, fail loud on unresolvable config) + repoint conductor directive + hook README coherence + new subprocess test
-- [ ] 01-02-PLAN.md — GATE-02: hand-edit CLAUDE.md session-start to the live `engine/state.mjs` analyzer (zero `state/` dead refs) + new link-existence test
+- [x] 01-02-PLAN.md — GATE-02: hand-edit CLAUDE.md session-start to the live `engine/state.mjs` analyzer (zero `state/` dead refs) + new link-existence test
 **Notes**: GATE's *correctness* fix must stay unblocked. The hook reads its pending-gate directive from a state location — Phase 1 may either make enforcement location-agnostic now and let Phase 2 finalize the new home, or land the hook fix together with the new state location if that proves cleaner. Either way, leaving Phase 1 with gates verifiably enforcing is the gate for Phase 1 itself. Do NOT regress the phase→skill→artifact→gate-check spine or `engine/verify/gate-check.mjs`.
 
 ### Phase 2: State Externalization
