@@ -114,6 +114,8 @@ Plans:
 **Plans**: TBD
 **Notes**: This is the capstone that realizes the owner's end-goal ("yo abro esto en un proyecto y él empieza todo ese flujo"). Mirror GSD's install/runtime-home pattern (`bin/install.js` → `~/.claude/...`); do NOT require opening the the-webber folder. The DIST items were originally v2 — promoted to v1 after the owner clarified invocability is the point of the system.
 
+**Researched 2026-06-15 (NOT built):** full SOTA cross-agent research in `07-invocable-distribution/07-RESEARCH.md`. Arch: npm package + `bin` installer + capability registry → stage neutral core once + generate thin per-agent adapters (@-include core); AGENTS.md universal + CLAUDE.md; gate authority = `gate-check.mjs` CLI (Stop hook degrades to optional safety net). **Owner decisions (2026-06-15): build in a FRESH session; MVP agent set = Claude Code + Codex.** Split: **7.1** self-contained package + universal AGENTS.md + Claude install + path-resolution fix; **7.2** capability registry + Codex (satisfies DIST-03 ≥2-agent cold-invoke test); **7.3** (deferred) Antigravity/Gemini + hook-degradation hardening + plugin manifests. Resume: read 07-RESEARCH.md, then `/gsd-plan-phase 7` (consider `/gsd-insert-phase` to materialize 7.1/7.2/7.3).
+
 ## Progress
 
 **Execution Order:**
