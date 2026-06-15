@@ -85,7 +85,10 @@ Plans:
   1. Skills no longer restate pipeline/gate/dimension definitions inline — bench rings + 5 dimensions (`bench/SKILL.md`, `analyst.md`), gate checklists, and the model table are referenced from their canonical home, not duplicated.
   2. Every fact has exactly one canonical home (the SSOT violations the diagnosis listed are collapsed to single sources).
   3. Zero dead links across the harness — every cross-reference resolves to an existing file, verifiable by a link check (the ~13 dangling refs from the `state/` and `library/` teardowns are gone).
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 05-01-PLAN.md — Wave 0 (RED-first): new engine/verify/links-test.mjs link guard + SSOT-proxy + preservation-proxy (RED on the 2 library/ leftovers; proxies green)
+- [ ] 05-02-PLAN.md — Wave 1: fix the 2 library/→primitives/ dead links + dedup bench/analyst/brand to pointers (turns links-test GREEN)
 
 ### Phase 6: Hygiene & Orphans
 **Goal**: The running harness contains only load-bearing, timeless, correct, wired material — build/run history archived out, references de-dated, the image-model contradiction resolved, and every orphan wired in or removed.
