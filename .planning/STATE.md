@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 05-02-PLAN.md (2 dead library/ links fixed + bench/analyst/brand deduped to pointers; links-test GREEN, all proxies green, owner WIP untouched)
-last_updated: "2026-06-15T19:25:02.528Z"
+status: executing
+stopped_at: "Completed 06-01-PLAN.md (clean-test widened to primitives/research: dated-provenance ban + image-SSOT RED-first, preservation GREEN; Assertions 1-9 intact; only clean-test.mjs committed, owner WIP untouched)"
+last_updated: "2026-06-15T20:09:39.928Z"
 last_activity: 2026-06-15
 progress:
   total_phases: 7
   completed_phases: 5
-  total_plans: 10
-  completed_plans: 10
-  percent: 100
+  total_plans: 12
+  completed_plans: 11
+  percent: 92
 ---
 
 # Project State
@@ -21,13 +21,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-15)
 
 **Core value:** Zero accumulative state — delete every project/run artifact and the harness is still intact, runnable, with gates enforced; no run ever writes sediment back into the harness.
-**Current focus:** Phase 05 — lean-skills-ssot
+**Current focus:** Phase 06 — hygiene-orphans
 
 ## Current Position
 
-Phase: 05 (lean-skills-ssot) — EXECUTING
+Phase: 06 (hygiene-orphans) — EXECUTING
 Plan: 2 of 2
-Status: Phase complete — ready for verification
+Status: Ready to execute
 Last activity: 2026-06-15
 
 Progress: [░░░░░░░░░░] 0%
@@ -62,6 +62,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 04 P02 | 22 | 3 tasks | 11 files |
 | Phase 05 P01 | 14 | 2 tasks | 1 files |
 | Phase 05-lean-skills-ssot P02 | 9 | 3 tasks | 5 files |
+| Phase 06 P01 | 9 | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -85,6 +86,7 @@ Recent decisions affecting current work:
 - [Phase 05]: links-test: strip #anchor fragments before existsSync (orchestration.md#capability-model-table is a real-file heading anchor, not a dead link)
 - [Phase 05-lean-skills-ssot]: LEAN-02: 2 dead library/->primitives/ paths fixed token-only (gpt-image-1.5 contradiction left for Phase 6)
 - [Phase 05-lean-skills-ssot]: LEAN-01: bench rings/menu + analyst 5-dimensions point to pipeline.md §B; brand mark-gen law points to criterion — procedures preserved, proxies green
+- [Phase 06]: HYG-02 made executable RED-first: clean-test widened to primitives/+research/ (dated-provenance ban) + image-SSOT assertion (brand-prompting -> imagery-tiers pointer, not gpt-image-1.5) — RED now; preservation net (birefnet/Nano Banana/flood-fill/T-templates/source list) + the 'gpt-image-1.5 unavailable' explanation GREEN now and must stay green through 06-02. Assertions 1-9 intact.
 
 ### Pending Todos
 
@@ -106,6 +108,6 @@ Items acknowledged and carried forward:
 
 ## Session Continuity
 
-Last session: 2026-06-15T19:24:50.672Z
-Stopped at: Completed 05-02-PLAN.md (2 dead library/ links fixed + bench/analyst/brand deduped to pointers; links-test GREEN, all proxies green, owner WIP untouched)
+Last session: 2026-06-15T20:09:31.073Z
+Stopped at: Completed 06-01-PLAN.md (clean-test widened to primitives/research: dated-provenance ban + image-SSOT RED-first, preservation GREEN; Assertions 1-9 intact; only clean-test.mjs committed, owner WIP untouched)
 Resume file: None
