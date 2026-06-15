@@ -40,13 +40,14 @@ Requirements for this restructure milestone. Each maps to exactly one roadmap ph
 - [x] **HYG-02**: Reference/primitive material is timeless (no dated freshness sweeps) and image-model routing has one canonical, correct table (the `gpt-image-1.5` contradiction resolved)
 - [x] **HYG-03**: Orphaned code/scaffolding is wired in or removed — `engine/evaluator/verdict.mjs`, `scripts/genimg.ts` home, stale `.gitkeep` files, and `library/`→`primitives/` leftovers
 
-### Invocable System
+### Invocable System (cross-agent, state-of-the-art)
 
-> Promoted from v2 → v1 after the owner clarified the end-goal: The Webber must be a system you **invoke in any project** (like GSD), not a folder you open.
+> Promoted from v2 → v1 after the owner clarified the end-goal: The Webber must be a system you **invoke in any project** (like GSD), not a folder you open. Owner refined (2026-06-15): **state-of-the-art and cross-agent — usable with ANY agent (Claude Code, Codex, Antigravity, Gemini, …), not locked to one runtime.** Mirrors GSD's multi-runtime model (detect agent → emit the right entrypoint).
 
-- [ ] **DIST-01**: The harness installs to a runtime home (e.g. `~/.claude/`) and its skills/commands + conductor are invocable from an arbitrary project directory, without copying the organism into that project
-- [ ] **DIST-02**: Invoking the harness in any project starts the full pipeline loop and writes ALL run state/outputs to that project's workspace, never back into the harness distribution
-- [ ] **DIST-03**: The loop is deterministic and self-describing — the same gate questions/checkpoints fire every run, it knows where it is via externalized state, and it advances/saves the same way every time (verifiable by invoking it cold in a fresh throwaway project)
+- [ ] **DIST-01**: The harness is a distributable package with an installer that detects the agent/runtime and installs it into the correct home with the correct per-agent entrypoint (`CLAUDE.md` for Claude Code; `AGENTS.md` for Codex/Antigravity/others), invocable from an arbitrary project dir without copying the organism into it
+- [ ] **DIST-02**: Invoking the harness in any project (any supported agent) starts the full pipeline loop and writes ALL run state/outputs to that project's workspace, never back into the harness distribution
+- [ ] **DIST-03**: The neutral core (doctrine/criterion/primitives/engine) stays single-source; per-agent adapters are GENERATED from it (no duplicated per-runtime copies); the loop is deterministic + self-describing — verifiable by installing into a fresh throwaway project under ≥2 agents and invoking cold
+- [ ] **DIST-05**: A universal, agent-agnostic instruction surface (`AGENTS.md` standard) so agents without Claude-specific features can still drive the pipeline
 
 ## v2 Requirements
 
@@ -77,9 +78,9 @@ Deferred — acknowledged but not in this milestone.
 | STATE-03 | Phase 2 | Complete |
 | RETRO-01 | Phase 3 | Complete |
 | RETRO-02 | Phase 3 | Complete |
-| SPEC-01 | Phase 4 | In Progress |
-| SPEC-02 | Phase 4 | In Progress |
-| SPEC-03 | Phase 4 | In Progress |
+| SPEC-01 | Phase 4 | Complete |
+| SPEC-02 | Phase 4 | Complete |
+| SPEC-03 | Phase 4 | Complete |
 | LEAN-01 | Phase 5 | Complete |
 | LEAN-02 | Phase 5 | Complete |
 | HYG-01 | Phase 6 | Complete |
@@ -88,10 +89,11 @@ Deferred — acknowledged but not in this milestone.
 | DIST-01 | Phase 7 | Pending |
 | DIST-02 | Phase 7 | Pending |
 | DIST-03 | Phase 7 | Pending |
+| DIST-05 | Phase 7 | Pending |
 
 **Coverage:**
-- v1 requirements: 18 total
-- Mapped to phases: 18 ✓
+- v1 requirements: 19 total
+- Mapped to phases: 19 ✓
 - Unmapped: 0 ✓
 
 ---
