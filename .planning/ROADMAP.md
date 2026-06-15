@@ -61,7 +61,7 @@ Plans:
 **Plans**: 2 plans
 Plans:
 - [x] 03-01-PLAN.md — Extend clean-test.mjs with RETRO-01/02 write-verb-scoped assertions (Wave 0, RED-first)
-- [ ] 03-02-PLAN.md — Rewrite retro/SKILL.md to project-only capture + reframe both enforcement sites (webber:55) + principles:25 clause (turns clean-test GREEN)
+- [x] 03-02-PLAN.md — Rewrite retro/SKILL.md to project-only capture + reframe both enforcement sites (webber:55) + principles:25 clause (turns clean-test GREEN)
 
 ### Phase 4: Spec-driven Design Contract
 **Goal**: The owner's criterion lives as do/don't instructions woven into the spec rather than a siloed accumulating folder, every doc is de-historicized, and the harness states its own loop and invariant once.
