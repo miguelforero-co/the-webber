@@ -1,6 +1,6 @@
 # Research Findings — Website Harness Design
 
-**Date:** 2026-06-11 · **Method:** multi-agent deep research (5 search angles, 24 sources fetched, 120 claims extracted, 25 verified adversarially with 3 votes each) + local dissection of installed harnesses. The synthesis step of the workflow failed mid-run (monthly spend limit), so this document is the manually salvaged record. 16 claims survived 3-0 verification; 9 remain unverified leads (verification never ran — not refuted).
+**Method:** multi-agent deep research (5 search angles, 24 sources fetched, 120 claims extracted, 25 verified adversarially with 3 votes each) + local dissection of installed harnesses. The synthesis step of the workflow failed mid-run (monthly spend limit), so this document is the manually salvaged record. 16 claims survived 3-0 verification; 9 remain unverified leads (verification never ran — not refuted).
 
 Every finding below is mapped to the spec decision it produced. See `system/SPEC.md`.
 

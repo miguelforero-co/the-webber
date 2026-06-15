@@ -1,6 +1,6 @@
 # Brand Prompting Reference
 **For The Studio — brand-designer and illustrator agents**
-*Researched June 2026. ~18 sources synthesized.*
+*~18 sources synthesized.*
 
 ---
 
@@ -21,14 +21,9 @@
 
 These apply to every generation task regardless of asset type.
 
-### 1.1 Model routing (enforced by project CLAUDE.md)
+### 1.1 Model routing
 
-| Asset type | Model |
-|---|---|
-| Icons, SVG patterns, placeholders | Write SVG in code — never call a model |
-| Decorative illustration (no text, no brand) | Flux via `fal-ai/flux/schnell` or `/dev` |
-| Anything with text, brand name, or label | `openai/gpt-image-2` |
-| Any PNG with transparent background | `openai/gpt-image-1.5` |
+Model routing is canonical in `primitives/patterns/imagery-tiers.md` — see it, don't restate.
 
 ### 1.2 Quality tier defaults
 
@@ -92,7 +87,7 @@ GPT-image-2 can produce strong **logo concepts** and **isotype sketches** for ex
 - Request `white background, generous padding` to evaluate negative space properly.
 - Use the `n=4` parameter (or equivalent) to generate multiple explorations in one call.
 
-### 2.1b Reference-seeded generation — the Dribbble loop (Miguel, 2026-06-12)
+### 2.1b Reference-seeded generation — the Dribbble loop (Miguel)
 
 Plain text prompts converge on "generic startup sans" because the model fills gaps with its defaults. Miguel's prescribed exercise breaks this by anchoring every generation in **popularity-validated** branding:
 

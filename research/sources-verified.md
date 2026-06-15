@@ -1,6 +1,5 @@
 # Sources Verified — Fetchability & URL Patterns
 
-**Date:** 2026-06-11
 **Method:** Direct WebFetch on homepage + one category/filter page per source (≤25 fetches).
 **Purpose:** Mechanical reference for the bench skill — which sources can be fetched, how to hunt by industry/component.
 
@@ -83,7 +82,7 @@ These are used in-session via tools, not fetched by the bench skill.
 
 | Lead | Verdict |
 |------|---------|
-| **designlang** (RESEARCH.md: "native MCP server + Claude Code integration") | **Confirmed and mature.** Repo: `Manavarya09/design-extract` (the two names are the same project). 3.2k stars, 32 releases, latest v12.15.0 (2026-05-21). Ships MCP server, Claude Code plugin, VS Code extension, Figma plugin, DTCG tokens, Tailwind + shadcn config, WCAG scoring. High-priority complement to dembrandt — broader emitter surface (iOS, Android, Flutter). |
+| **designlang** (RESEARCH.md: "native MCP server + Claude Code integration") | **Confirmed and mature.** Repo: `Manavarya09/design-extract` (the two names are the same project). 3.2k stars, 32 releases, latest v12.15.0. Ships MCP server, Claude Code plugin, VS Code extension, Figma plugin, DTCG tokens, Tailwind + shadcn config, WCAG scoring. High-priority complement to dembrandt — broader emitter surface (iOS, Android, Flutter). |
 | **screenshot-to-code** (github.com/abi/screenshot-to-code) | **Confirmed and very mature.** 72.9k stars, 1,334+ commits, supports HTML+Tailwind/CSS, React+Tailwind, Vue+Tailwind, Bootstrap, Ionic. Self-hosted with OpenAI/Anthropic/Gemini keys; hosted at screenshottocode.com. Useful for reverse-engineering reference components from screenshots. |
 | **Manavarya09/design-extract** | **Same project as designlang above** — the GitHub user `Manavarya09` owns the `design-extract` repo, which is the designlang tool. Not a separate project. |
 

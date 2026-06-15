@@ -1,6 +1,6 @@
 # Commerce presence — a store must LOOK like a store
 
-Origin: cafe-la-pepita retro (2026-06-12), Miguel's checkpoint-3 feedback (LAW-grade):
+From Miguel's checkpoint feedback (LAW-grade):
 > "Me faltó un call to action durante todo el proceso a comprar, me faltaron la lista de los productos. Esto sigue siendo un e-commerce... Solo tengo un pequeño textico que me dice configurar el café, pero no parece un botón. Esto es una tienda. Tiene que verse como una tienda."
 
 ## The rule

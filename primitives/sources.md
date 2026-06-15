@@ -1,7 +1,7 @@
 # Source map — where criterion comes from
 
 Verified-as-we-go map for the bench phase. Status: `ok` = fetched successfully · `try` = untested · `blocked` = needs workaround.
-**Full verification with working URL patterns: `research/sources-verified.md` (2026-06-11) — use its patterns verbatim when hunting.**
+**Full verification with working URL patterns: `research/sources-verified.md` — use its patterns verbatim when hunting.**
 Key statuses: OK with patterns → SiteInspire, Lapa Ninja, Landing.love, One Page Love, Minimal Gallery, Httpster, Landing Folio, Awwwards (JS-heavy), Dribbble, Webflow Showcase, 21st.dev. BLOCKED (403, browser/Apify only) → Godly, Land-Book, Mobbin, SaaS Landing Page. DEAD → Nicely Done Club, Page Collective (remove). Call to Idea → JS-only routing, browser-only.
 Tool lead: **designlang/design-extract (same repo, 3.2k★)** — MCP server + Claude Code plugin + DTCG/Tailwind/shadcn emitters; evaluate as dembrandt complement (ROADMAP P1).
 
@@ -60,7 +60,7 @@ Hunt order starts here. "Empiezo leyendo foros de donde están hoy las referenci
 
 ## Motion references
 
-Freshness note (2026-06-11, cafe-la-pepita sweep): CSS scroll-driven animations now ship in ALL major browsers (Firefox 144 enabled mid-2026) — viable for simple scrub effects, zero-JS, compositor-thread. GSAP ScrollTrigger still required for pinning/sequencing/callbacks. Lenis is the 2026 industry standard for smooth momentum scroll. Heritage-spirits sites are poor fetch targets: Macallan = Cloudflare block, Glenfiddich = age-gate, Hennessy = maintenance (2026-06-11).
+Motion technique note: CSS scroll-driven animations now ship in all major browsers — viable for simple scrub effects, zero-JS, compositor-thread. GSAP ScrollTrigger still required for pinning/sequencing/callbacks. Lenis is the industry standard for smooth momentum scroll. Heritage-spirits sites are poor fetch targets: Macallan = Cloudflare block, Glenfiddich = age-gate, Hennessy = maintenance.
 
 | Source | What |
 |---|---|
@@ -68,7 +68,7 @@ Freshness note (2026-06-11, cafe-la-pepita sweep): CSS scroll-driven animations 
 | Motion (motion.dev) | React/JS animation library + docs |
 | Awwwards site-of-the-day breakdowns | how award sites use motion sparingly |
 
-### Generative / shader references (Miguel's law, 2026-06-12: "cosas tan importantes como un shader, busca SIEMPRE referencias buenas antes de construir a pulso")
+### Generative / shader references (Miguel's law: "cosas tan importantes como un shader, busca SIEMPRE referencias buenas antes de construir a pulso")
 NEVER hand-roll a shader / generative hero / complex interaction from memory. Source a good reference implementation first, steal the technique, then adapt. Galleries to mine BEFORE writing any GLSL/WebGL/canvas protagonist:
 | Source | What |
 |---|---|

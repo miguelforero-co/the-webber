@@ -1,6 +1,6 @@
 # Product photography — full presence, dressed sets, anchored consistency
 
-Origin: cafe-la-pepita retro (2026-06-12), Miguel's checkpoint-3 feedback.
+From Miguel's checkpoint feedback.
 
 ## 1. Full-presence gallery (PDP)
 

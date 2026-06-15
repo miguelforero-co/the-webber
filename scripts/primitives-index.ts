@@ -33,7 +33,7 @@ for (const section of ["patterns"]) {
 
 lines.push(
   "## Hunt map",
-  "- [sources.md](sources.md) — where to hunt for fresh references (verified source map)",
+  "- [sources.md](sources.md) — where to hunt for fresh references (the hunt map)",
   "",
   "> The owner's living slop-tells, type/color rules, cases and rubric live in the active",
   "> profile: `criterion/profiles/<owner>/` (see `webber.config.json`).",

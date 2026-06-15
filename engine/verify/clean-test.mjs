@@ -271,7 +271,7 @@ const PRIM_RESEARCH = [
   "research/motion-stack.md",
   "research/sources-verified.md",
   "research/vlm-critique.md",
-  "research/2026-06-11-foundation.md", // 06-02 renames this → research/foundation.md; update here in the SAME change
+  "research/foundation.md", // renamed from research/2026-06-11-foundation.md in Plan 06-02
 ].map((f) => readFileSync(join(ROOT, f), "utf8")).join("\n");
 
 check("no VERIFIED-YYYY tag in primitives/research", !/VERIFIED\s+\d{4}-/i.test(PRIM_RESEARCH));

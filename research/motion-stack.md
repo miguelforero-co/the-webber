@@ -1,4 +1,4 @@
-# Motion Stack Research — The Studio (June 2026)
+# Motion Stack Research — The Studio
 
 > Scope: state of the art for web motion in 2026, shader/gradient-mesh heroes, easing-theft procedure,
 > and micro-interaction component sources. Calibrated to Miguel's taste: one subtle thing moving,
