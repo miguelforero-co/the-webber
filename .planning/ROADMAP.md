@@ -98,7 +98,10 @@ Plans:
   1. Build/run history (`docs/genesis/*`, run histories) is archived out of the running harness, leaving only load-bearing docs (e.g. `flow-fix-no-library-bias.md`).
   2. Reference/primitive material is timeless (no dated freshness sweeps), and image-model routing has one canonical, correct table — the `gpt-image-1.5` transparency contradiction between the global `~/CLAUDE.md` and `primitives/patterns/imagery-tiers.md`/`principles.md` is resolved to one source.
   3. Orphaned code/scaffolding is wired in or removed — `engine/evaluator/verdict.mjs`, `scripts/genimg.ts`'s home, stale `.gitkeep` files in populated dirs, and `library/`→`primitives/` leftovers are each resolved.
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 06-01-PLAN.md — Wave 0 (RED-first): widen clean-test to ban dated provenance across primitives/+research/, add the image-SSOT assertion (no in-harness gpt-image-1.5 transparency route) + a preservation net (HYG-02)
+- [ ] 06-02-PLAN.md — Wave 1: archive 5 genesis docs, de-date primitives/+research/ + INDEX generator, collapse brand-prompting to the imagery-tiers pointer, rename foundation.md, remove verdict.mjs + 6 .gitkeep, leave genimg.ts untouched (HYG-01/02/03)
 
 ### Phase 7: Invocable Distribution
 **Goal**: The Webber works like GSD — not a folder you open, but a system you **invoke in any project** and it runs the full design pipeline (consistent questions, loops, knowing when/where/how to save and advance), with all state in that project's workspace.
@@ -123,7 +126,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 3. Retro De-accumulation | 0/2 | Not started | - |
 | 4. Spec-driven Design Contract | 0/2 | Not started | - |
 | 5. Lean Skills & SSOT | 0/TBD | Not started | - |
-| 6. Hygiene & Orphans | 0/TBD | Not started | - |
+| 6. Hygiene & Orphans | 0/2 | Not started | - |
 | 7. Invocable Distribution | 0/TBD | Not started | - |
 
 ## Locked — do not regress
