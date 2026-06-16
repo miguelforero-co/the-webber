@@ -2,3 +2,9 @@ node_modules/
 .DS_Store
 *.log
 .next/
+
+# Playwright MCP scratch output (screenshots, console logs, page snapshots)
+.playwright-mcp/
+
+# Generated image assets + cost log are per-run output, never harness state
+assets/generated/
