@@ -13,7 +13,7 @@ It works like a system you **invoke in any project** — not a folder you open. 
 Requires **Node ≥ 23**. Clone, then stage the harness into your agent's runtime home:
 
 ```bash
-git clone https://github.com/emeforero/the-webber.git
+git clone https://github.com/miguelforero-co/the-webber.git
 cd the-webber
 node bin/install.js install --claude     # Claude Code   → ~/.claude/
 # node bin/install.js install --codex    # Codex         → ~/.codex/
