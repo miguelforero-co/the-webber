@@ -23,7 +23,7 @@
 // Exit:   0 = installed, 2 = bad invocation.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, cpSync, readdirSync } from "node:fs";
-import { join, resolve, dirname, isAbsolute } from "node:path";
+import { join, resolve, relative, dirname, isAbsolute } from "node:path";
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 
@@ -87,17 +87,28 @@ export function resolveConfigHome(configHome, { env = process.env, home = homedi
     else if (configHome.kind === "dot-home-nested") candidate = join(home, configHome.parent, configHome.name);
     else throw new Error(`unsupported configHome.kind: ${configHome.kind}`);
   }
-  const resolved = resolve(candidate);
-  // T-7-02: refuse anything that isn't a concrete absolute path (a malicious env/descriptor
-  // that produced a `..` escape collapses under resolve(); a non-absolute remainder is rejected).
-  if (!isAbsolute(resolved) || resolved.split(/[\\/]/).includes("..")) {
-    throw new Error(`refusing unsafe config home: ${candidate}`);
+  // T-7-02 (WR-01): validate the RAW candidate BEFORE resolve() normalizes it away. resolve()
+  // always returns an absolute path and collapses every `..`, so a guard on the resolved value is
+  // dead code. A relative override (e.g. CLAUDE_CONFIG_DIR=foo) must be REJECTED, not silently
+  // resolved against the installer's cwd; a literal `..` segment must be refused pre-collapse.
+  if (!isAbsolute(candidate)) {
+    throw new Error(`refusing non-absolute config home: ${candidate}`);
   }
-  return resolved;
+  if (candidate.split(/[\\/]/).includes("..")) {
+    throw new Error(`refusing config home with '..' segment: ${candidate}`);
+  }
+  return resolve(candidate);
 }
 
 function expandTilde(p, home) {
   return p === "~" || p.startsWith("~/") ? join(home, p.slice(1)) : p;
+}
+
+// True iff path `p` resolves to a location at or under `root`. Uses path.relative rather than a
+// naive startsWith so a sibling-prefix collision (`<root>-evil/x`) is correctly REJECTED (WR-02).
+function within(root, p) {
+  const rel = relative(resolve(root), resolve(p));
+  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
 }
 
 // --- stage the neutral core into <configHome>/the-webber/. Wholesale replace on re-run
@@ -111,8 +122,8 @@ export function stageCore(configHome) {
     const src = join(PKG_ROOT, rel);
     if (!existsSync(src)) continue;
     const dest = join(stagedRoot, rel);
-    // T-7-04: dest must stay under stagedRoot.
-    if (!resolve(dest).startsWith(resolve(stagedRoot))) throw new Error(`refusing out-of-home dest: ${dest}`);
+    // T-7-04 (WR-02): dest must stay under stagedRoot (relative-based, not prefix-based).
+    if (!within(stagedRoot, dest)) throw new Error(`refusing out-of-home dest: ${dest}`);
     mkdirSync(dirname(dest), { recursive: true });
     cpSync(src, dest, { recursive: true, dereference: false });
   }
@@ -120,16 +131,20 @@ export function stageCore(configHome) {
     const src = join(PKG_ROOT, rel);
     if (!existsSync(src)) continue;
     const dest = join(stagedRoot, rel);
-    if (!resolve(dest).startsWith(resolve(stagedRoot))) throw new Error(`refusing out-of-home dest: ${dest}`);
+    if (!within(stagedRoot, dest)) throw new Error(`refusing out-of-home dest: ${dest}`);
     cpSync(src, dest, { dereference: false });
   }
   return stagedRoot;
 }
 
-// --- generate the thin Claude SKILL adapter at <configHome>/skills/webber/SKILL.md.
+// --- generate the thin, runtime-NEUTRAL SKILL adapter at <configHome>/skills/webber/SKILL.md.
 //     A 2-3 line `@`-include REWRITTEN to the resolved staged core (Pitfall 1 fix) — NOT the
-//     conductor body duplicated. The body lives in the staged core's .claude/skills/webber/SKILL.md. ---
-export function generateClaudeAdapter(configHome) {
+//     conductor body duplicated. The body lives in the staged core's .claude/skills/webber/SKILL.md.
+//     The SKILL.md markdown is read natively by every supported runtime (Claude + Codex both consume
+//     markdown skill files), so ONE generator serves all descriptors; per-runtime adapter formatting
+//     (descriptor.artifactLayout.converter) is reserved for a future runtime that needs a different
+//     shape (see capabilities/README.md). ---
+export function generateSkillAdapter(configHome) {
   const stagedRoot = join(configHome, "the-webber");
   const skillDir = join(configHome, "skills", "webber");
   mkdirSync(skillDir, { recursive: true });
@@ -146,6 +161,8 @@ export function generateClaudeAdapter(configHome) {
     "",
   ].join("\n");
   const dest = join(skillDir, "SKILL.md");
+  // IN-04: same containment boundary as stageCore, applied uniformly to every home-anchored write.
+  if (!within(configHome, dest)) throw new Error(`refusing out-of-home dest: ${dest}`);
   writeFileSync(dest, adapter);
   return dest;
 }
@@ -165,6 +182,7 @@ export function writeEntrypoint(configHome, descriptor) {
   const managed = `${MARKER_START}\n${body.trimEnd()}\n${MARKER_END}\n`;
 
   const dest = join(configHome, entrypointName);
+  if (!within(configHome, dest)) throw new Error(`refusing out-of-home dest: ${dest}`); // IN-04
   let next;
   if (existsSync(dest)) {
     const existing = readFileSync(dest, "utf8");
@@ -185,13 +203,14 @@ export function writeEntrypoint(configHome, descriptor) {
 }
 
 // --- OPTIONAL Stop-hook net (descriptor-driven). Wired ONLY where the descriptor declares a
-//     hooksSurface that supports a Stop-equivalent (claude `settings-json`, codex `codex-hooks.json`);
-//     `none` → no hook (the conductor CLI gate-check stays the primary authority regardless — T-7-08,
-//     RESEARCH § Gate Portability point 3). The hook BODY is identical across runtimes (the staged
-//     gate-guard.mjs); only the REGISTRATION surface differs (07-PATTERNS.md:164-184). The command is
-//     home-anchored to the validated absolute <configHome> (T-7-07: no user string interpolated). The
-//     config is MERGED marker-guarded — never blind-overwrite a user's settings.json/codex-hooks.json
-//     (T-7-01). Returns the wired config path, or null when the surface is `none`/unsupported. ---
+//     hooksSurface that holds a Claude-schema `Stop` entry — at MVP that is Claude's `settings-json`.
+//     `none` → no hook: the conductor CLI gate-check stays the PRIMARY authority on every runtime
+//     regardless (T-7-08, RESEARCH § Gate Portability point 3), so a runtime without a validated
+//     native hook surface (e.g. Codex, whose real hook dialect is TOML-shaped and is NOT yet
+//     implemented — see capabilities/README.md) degrades cleanly to CLI-gate-only rather than
+//     receiving an inert Claude-shaped file. The command is home-anchored to the validated absolute
+//     <configHome> (T-7-07: no user string interpolated). The config is MERGED marker-guarded — never
+//     blind-overwrite a user's settings.json (T-7-01). Returns the wired path, or null for `none`. ---
 export function wireGateHook(configHome, descriptor) {
   const surface = descriptor.runtime.hooksSurface;
   // Descriptor-driven gate: wire the optional hook ONLY where the surface supports a Stop-equivalent.
@@ -202,19 +221,30 @@ export function wireGateHook(configHome, descriptor) {
   const hookCmd = `node "${join(stagedRoot, ".claude", "hooks", "gate-guard.mjs")}"`;
   // Both supported surfaces hold the same JSON Stop shape; the filename is the only per-dialect
   // difference (settings.json vs codex-hooks.json). Keep the wiring data-driven off the surface.
-  const fileBySurface = { "settings-json": "settings.json", "codex-hooks.json": "codex-hooks.json" };
+  const fileBySurface = { "settings-json": "settings.json" };
   const fileName = fileBySurface[surface];
-  if (!fileName) return null; // unknown surface → omit the hook, CLI gate still enforces.
+  if (!fileName) return null; // unknown/unimplemented surface → omit the hook, CLI gate still enforces.
   const dest = join(configHome, fileName);
+  if (!within(configHome, dest)) throw new Error(`refusing out-of-home dest: ${dest}`); // IN-04
 
   // The marker-tagged managed Stop entry. Tagging it lets a re-run replace ONLY our entry while
   // leaving the user's other hooks intact.
   const MANAGED_TAG = "the-webber:gate-guard";
   const managedEntry = { matcher: "*", "the-webber-managed": MANAGED_TAG, hooks: [ { type: "command", command: hookCmd } ] };
 
+  // WR-04: NEVER silently discard a user's config. If an existing file won't parse, fail LOUD with
+  // a pointer rather than overwriting it with a fresh file holding only our managed entry.
   let cfg = {};
   if (existsSync(dest)) {
-    try { cfg = JSON.parse(readFileSync(dest, "utf8")); } catch { cfg = {}; }
+    const raw = readFileSync(dest, "utf8");
+    try {
+      cfg = JSON.parse(raw);
+    } catch (e) {
+      throw new Error(
+        `refusing to overwrite unparseable ${fileName} (would lose your config): ${e.message}. ` +
+        `Fix or remove ${dest} and re-run.`
+      );
+    }
   }
   if (!cfg.hooks || typeof cfg.hooks !== "object") cfg.hooks = {};
   const stop = Array.isArray(cfg.hooks.Stop) ? cfg.hooks.Stop : [];
@@ -234,10 +264,10 @@ export function install(runtimes, opts = {}) {
     const descriptor = loadCapability(id);
     const configHome = resolveConfigHome(descriptor.runtime.configHome, opts);
     const stagedRoot = stageCore(configHome);
-    // The thin SKILL adapter is cross-agent (the SKILL.md @-include format is runtime-neutral —
+    // The thin SKILL adapter is cross-agent (the SKILL.md @-include markdown is runtime-neutral —
     // RESEARCH § Standard Stack), so the one generator, keyed off the resolved home, serves every
-    // descriptor's converter contract. We do NOT fork the generator per runtime.
-    const adapter = generateClaudeAdapter(configHome);
+    // descriptor. We do NOT fork the generator per runtime.
+    const adapter = generateSkillAdapter(configHome);
     const entrypoint = writeEntrypoint(configHome, descriptor);
     const gateHook = wireGateHook(configHome, descriptor);
     results.push({ id, configHome, stagedRoot, adapter, entrypoint, gateHook });
@@ -251,6 +281,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const cmd = args[0];
   const runtimes = selectRuntimesFromArgs(args);
   if (cmd !== "install" || runtimes.length === 0) {
+    // IN-01: name unrecognized runtime flags instead of a bare usage line.
+    const available = listCapabilities();
+    const unknown = args
+      .filter((a) => a.startsWith("--"))
+      .map((a) => a.slice(2))
+      .filter((f) => f !== "all" && !available.includes(f));
+    if (cmd === "install" && unknown.length) {
+      console.error(`unknown runtime(s): ${unknown.join(", ")}. available: ${available.join(", ")}`);
+    }
     console.error("usage: node bin/install.js install --claude | --codex | --all");
     process.exit(2);
   }

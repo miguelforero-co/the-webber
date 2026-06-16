@@ -8,7 +8,6 @@
       "global": [ { "kind": "skills", "destSubpath": "skills", "prefix": "the-webber-", "nesting": "flat", "converter": "convertToCodexSkill" } ]
     },
     "commandStyle": "shell-var",
-    "hooksSurface": "codex-hooks.json",
-    "hookEvents": "codex"
+    "hooksSurface": "none"
   }
 }
