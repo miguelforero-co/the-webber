@@ -1,5 +1,6 @@
 {
   "name": "the-webber",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "The Webber — standalone, model-agnostic agentic website-creation harness. See README.md.",
@@ -17,7 +18,9 @@
     "primitives",
     "engine",
     ".claude/skills",
-    "entrypoints"
+    ".claude/hooks",
+    "entrypoints",
+    "webber.config.json"
   ],
   "dependencies": {
     "dembrandt": "^0.18.0",
