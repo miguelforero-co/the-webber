@@ -34,5 +34,14 @@ approved: <pending|date>
 ## Sourcing rules
 Typeface choices verified against a human editorial source (Typewolf, Fonts in Use) or an analyzed reference; check licensing before locking. Palette values extracted from references (`DESIGN.md` tokens) then adjusted deliberately — never generated from nothing. The owner's rules outrank all defaults.
 
+**Every PAID typeface names an available/OFL build-fallback at lock time** (gin-premium 2026-06-14: a direction locked GT Alpina *with* a Cormorant fallback but Neue Haas Unica with NONE, forcing a build-time scramble for the workhorse face). If the licensed face is not available to the static build, the named OFL fallback is what ships — and the specimen should be rendered in that fallback so GATE 2 verifies what will actually build, not an unlicensed approximation. Pick fallbacks that stay distinct from sibling projects' faces (anti self-convergence).
+
+## Cross-sibling divergence check (mandatory at lock — orchestrator-default convergence, `doctrine/principles.md` #3b)
+Fresh referencing does NOT stop the orchestrator from solving a recurring REQUIREMENT with the same DEVICE across projects (proven 2026-06-14: a giant footer wordmark in three sibling sites). Before locking, run this check — it is the guardrail:
+1. List THIS direction's **signature devices** — the *solution* chosen for each recurring requirement: the brand-scale moment (how the mark is SEEN big), the hero structure, the "always-something-moving" element, the section-rhythm device, the age-gate/commerce treatment, the iconic element's form.
+2. Read the recently-shipped siblings in `$WORKSPACE/*/` (their `direction.md` + `SOURCES.md` steal maps — DECISIONS only). For each signature device, confirm it is NOT the same solution a sibling already used.
+3. Any repeat → RE-DERIVE the device from THIS brief's stance, or justify in one line why this brief genuinely demands the same form (rare). Shared requirement ≠ shared solution: a loud brand may shout its wordmark in the footer; a restraint/vitrine brand must not — its scale moment is the object or the editorial system.
+This reads siblings to DIVERGE, never to reuse — it accumulates no corpus, so it does not reintroduce the library bias. (Replaces the old per-project "decisions-log check"; the ledger is gone, the divergence check stays.)
+
 ## Gate — GATE 2 then Checkpoint 2
 Render `$WORKSPACE/<project>/direction-specimen.html` (the actual display+body faces at real sizes, palette swatches in context, one key composition); CAPTURE it and LOOK — if it reads generic/AI-stock, the direction is wrong, fix it here. Verifier confirms GATE 2. Then present palette + the rendered specimen + the hero stance to the owner; on approval, record the date in `direction.md` and `$WORKSPACE/<slug>/PROGRESS.md`.

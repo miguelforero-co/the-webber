@@ -1,6 +1,33 @@
 # Brand Prompting Reference
 **For The Studio — brand-designer and illustrator agents**
-*~18 sources synthesized.*
+*~18 sources synthesized. Includes the owner correction on the brand-guide workflow.*
+
+---
+
+## 0. Brand identity workflow — OWNER LAW
+
+**The wrong approach (DO NOT DO):** build individual constrained prompts per mark element ("flat design", "stroke only", "no gradients"). This produces SVG-like outputs — the model reads the constraints as instructions to draw geometric primitives, not real brand work.
+
+**The correct approach:** give the model the FULL BRIEF and ask for a brand guide with many options. ONE call → complete brand guide sheet with multiple wordmarks, marks, and identity system elements. Let the model do the creative lifting.
+
+**Approved models for brand identity:**
+- `openai/gpt-image-2` — primary (requires OPENAI_API_KEY direct; NOT via fal.ai proxy which blocks spirits/alcohol content non-deterministically)
+- Nano Banana (fal-ai/nano-banana-2 or gemini-3-pro-image-preview) — fallback when gpt-image-2 unavailable
+- Other models ONLY for non-brand assets: video, 3D, motion — NOT for brand identity
+
+**The brand guide prompt pattern:**
+```
+Brand identity guide for [BRAND NAME], [one-line premise]. 
+Show [N] wordmark options and [N] logo mark options as a complete brand board.
+[key visual direction: style, mood, references]
+[color palette with hex values]
+[typography vibe]
+Include marks on both dark and light backgrounds.
+```
+
+One call returns a board. Owner reviews and picks. No construction of individual prompts per mark variant.
+
+---
 
 ---
 

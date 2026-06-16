@@ -22,3 +22,12 @@ Devoción resolves it: editorial chapters AND unambiguous Shopify-grade commerce
 - [ ] Does every commerce CTA pass the "looks pressable" squint test?
 - [ ] Is the purchasable lineup visible as a list/grid somewhere on the home?
 - [ ] Does the nav show cart + shop at all times?
+
+## Functional-flow verification (critique step — a store must WORK, not just look like one)
+The evaluator and critic both noted that **stills cannot prove commerce works** — a store that screenshots like a store can still have a dead cart. For any project with a cart/PDP, the critique runs a headless interaction pass (Playwright) BEFORE the gate, asserting the real flow:
+- open a product (PDP/drawer) → the size/variant picker requires a choice (add without a size does NOT add);
+- add-to-cart increments the persistent bag count and the subtotal is correct;
+- the cart/checkout CTA enables when the bag is non-empty;
+- a SOLD-OUT unit is genuinely inert (not clickable, no add);
+- zero console errors through the flow.
+Run from the harness dir so `playwright` resolves (`node <script>.mjs` with the dev/file URL). A commerce build that passes the slop/craft pass but fails this flow is NOT done — the failure is a blocking finding, same as a missing artifact. (Companion: high-motion projects (animation ≥4/5) should also run `scripts/motion-capture.ts` so the brief's weighted motion is reviewed on frames, not assumed from stills.)

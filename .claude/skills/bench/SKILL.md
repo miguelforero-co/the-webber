@@ -24,10 +24,11 @@ The owner's loved references from the brief ALWAYS enter the winner set. Select 
 
 ## 3. Ingest each winner — 5 dimensions, into the PROJECT workspace
 Fresh references live with the project, NEVER in this organism (no accumulation). Write everything under `$WORKSPACE/<slug>/bench/refs/<site>/`:
-- `mechanic`: `node scripts/capture.ts --url <u> --name <site> --out $WORKSPACE/<slug>/bench/refs/<site>/screenshots` + `node scripts/extract.ts --url <u> --name <site> --out $WORKSPACE/<slug>/bench/refs/<site>` (dembrandt tokens → `DESIGN.md`; on failure → screenshots-only, mark `visual estimate`).
-- For the 2-3 sites whose MOTION/system you intend to steal: `designlang <url>` for real easings/icon-system stats. **Budget rule:** designlang is the bench long pole (8-16 min/site) — winners-only.
+- `mechanic`: `node scripts/capture.ts --url <u> --name <site> --out $WORKSPACE/<slug>/bench/refs/<site>/screenshots` (use a UNIQUE `--out` per site — `--name` does not create a subdir).
+- **Token reading is multimodal-from-screenshots BY DEFAULT** (owner-approved 2026-06-14): the analyst derives type/color/spacing from the captured pixels and marks values `(visual estimate)`. `scripts/extract.ts` (dembrandt) is the bench long pole AND fails to multimodal on most SPA/e-commerce sites anyway, so it is now OPTIONAL — run it only for a site whose EXACT CSS tokens you specifically need and that you expect dembrandt can read (mostly-static sites). Don't run it across the whole winner set by reflex.
+- For the 2-3 sites whose MOTION/system you intend to steal: `designlang <url>` for real easings/icon-system stats. **Budget rule:** designlang is a long pole (8-16 min/site) — winners-only.
 - **Code-theft (standard when motion/shader/3D is the value):** fetch the live JS bundles (curl/Playwright/Apify for bot-walled sites), identify the stack, extract the rebuildable technique (`doctrine/pipeline.md` §B, dimension 2).
-- Then ONE `analyst` per site writes the 5-dimensional `analysis.md` into that site's folder (`.claude/agents/analyst.md`). Agents write incrementally; the orchestrator verifies file existence at each completion.
+- Then ONE `analyst` per site writes the 5-dimensional `analysis.md` into that site's folder (`.claude/agents/analyst.md`). **Dispatch all winners in ONE wave (up to 8 concurrent — analysts are the owner-approved exception to the ≤5 cap, `doctrine/orchestration.md`)**, not in staggered waves. Agents write incrementally; the orchestrator verifies file existence at each completion (and persists any analysis the sandbox blocked the subagent from writing).
 
 Component & motion benchmark (every project): pull component-level patterns (Magic MCP / 21st.dev, shadcn, React Bits — `primitives/sources.md`) for the specific components the site needs; audit anything stolen against the owner's `slop-tells.md` BEFORE it enters the project.
 
