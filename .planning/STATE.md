@@ -4,8 +4,8 @@ milestone: v1.0
 milestone_name: milestone
 status: verifying
 stopped_at: Completed 07-02-PLAN.md (codex descriptor + --codex/--all registry + optional Stop-hook; DIST-03 GREEN; full suite GREEN)
-last_updated: "2026-06-15T23:23:16.415Z"
-last_activity: 2026-06-15
+last_updated: "2026-06-16T00:07:11.410Z"
+last_activity: 2026-06-16
 progress:
   total_phases: 7
   completed_phases: 7
@@ -21,22 +21,22 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-15)
 
 **Core value:** Zero accumulative state — delete every project/run artifact and the harness is still intact, runnable, with gates enforced; no run ever writes sediment back into the harness.
-**Current focus:** Phase 07 — invocable-distribution
+**Current focus:** Milestone v1.0 complete — all 7 phases shipped; harness packaged + invocable.
 
 ## Current Position
 
-Phase: 07 (invocable-distribution) — EXECUTING
-Plan: 2 of 2
-Status: Phase complete — ready for verification
-Last activity: 2026-06-15
+Phase: 07 (invocable-distribution) — last phase COMPLETE
+Plan: 2 of 2 complete
+Status: Milestone v1.0 complete (7/7 phases, 14/14 plans). Outstanding: live cold-invoke under a real Codex CLI (07-HUMAN-UAT.md) — deferred, owner is Claude-only.
+Last activity: 2026-06-16
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 0
+- Total plans completed: 2
 - Average duration: — min
 - Total execution time: 0.0 hours
 
@@ -44,7 +44,7 @@ Progress: [░░░░░░░░░░] 0%
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 07 | 2 | - | - |
 
 **Recent Trend:**
 

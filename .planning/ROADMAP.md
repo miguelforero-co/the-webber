@@ -12,13 +12,13 @@ A brownfield, surgical restructure of The Webber into a clean, non-accumulative 
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
-- [ ] **Phase 1: Gate Repair** - Restore deterministic gate enforcement and a non-dangling session entrypoint
-- [ ] **Phase 2: State Externalization** - Move all per-project/run state out of the harness into `$WORKSPACE/<project>/`; pass the clean test
-- [ ] **Phase 3: Retro De-accumulation** - Sever the write-back loop; learnings go to the project, spec edits become reviewed diffs
-- [ ] **Phase 4: Spec-driven Design Contract** - Criterion as permeating instructions, de-historicized docs, one named contract
-- [ ] **Phase 5: Lean Skills & SSOT** - Thin skills via progressive disclosure; one canonical home per fact; zero dead links
-- [ ] **Phase 6: Hygiene & Orphans** - Archive build/run history, de-date references, resolve the image-model contradiction, wire-or-remove orphans
-- [ ] **Phase 7: Invocable Distribution** - Package the harness so it installs to a runtime home and runs its full pipeline when invoked in ANY project (like GSD), state in the project workspace
+- [x] **Phase 1: Gate Repair** - Restore deterministic gate enforcement and a non-dangling session entrypoint
+- [x] **Phase 2: State Externalization** - Move all per-project/run state out of the harness into `$WORKSPACE/<project>/`; pass the clean test
+- [x] **Phase 3: Retro De-accumulation** - Sever the write-back loop; learnings go to the project, spec edits become reviewed diffs
+- [x] **Phase 4: Spec-driven Design Contract** - Criterion as permeating instructions, de-historicized docs, one named contract
+- [x] **Phase 5: Lean Skills & SSOT** - Thin skills via progressive disclosure; one canonical home per fact; zero dead links
+- [x] **Phase 6: Hygiene & Orphans** - Archive build/run history, de-date references, resolve the image-model contradiction, wire-or-remove orphans
+- [x] **Phase 7: Invocable Distribution** - Package the harness so it installs to a runtime home and runs its full pipeline when invoked in ANY project (like GSD), state in the project workspace
 
 ## Phase Details
 
@@ -127,12 +127,12 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Gate Repair | 2/2 | ✓ Complete | 2026-06-15 |
-| 2. State Externalization | 0/2 | Not started | - |
-| 3. Retro De-accumulation | 0/2 | Not started | - |
-| 4. Spec-driven Design Contract | 0/2 | Not started | - |
-| 5. Lean Skills & SSOT | 0/TBD | Not started | - |
+| 2. State Externalization | 2/2 | ✓ Complete | 2026-06-15 |
+| 3. Retro De-accumulation | 2/2 | ✓ Complete | 2026-06-15 |
+| 4. Spec-driven Design Contract | 2/2 | ✓ Complete | 2026-06-15 |
+| 5. Lean Skills & SSOT | 2/2 | ✓ Complete | 2026-06-15 |
 | 6. Hygiene & Orphans | 2/2 | ✓ Complete | 2026-06-15 |
-| 7. Invocable Distribution | 0/TBD | Not started | - |
+| 7. Invocable Distribution | 2/2 | ✓ Complete | 2026-06-15 |
 
 ## Locked — do not regress
 
